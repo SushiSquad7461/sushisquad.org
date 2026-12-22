@@ -19,7 +19,16 @@ export const site = {
   },
 
   /** The subteams on our application form. Shown in the Join section. */
-  subteams: ['Mechanical', 'Electrical', 'Programming', 'Design', 'Business', 'Imagery', 'Outreach', 'Strategy'],
+  subteams: [
+    { name: 'Mechanical', text: 'Making parts and putting the robot together' },
+    { name: 'Electrical', text: 'Wiring, motors and pneumatics' },
+    { name: 'Programming', text: 'Robot code in Java, and our own team apps' },
+    { name: 'Design', text: 'Working out the robot in CAD' },
+    { name: 'Business', text: 'Budget, grants and sponsorships' },
+    { name: 'Imagery', text: 'Branding, merch and social media' },
+    { name: 'Outreach', text: 'Community events and talks' },
+    { name: 'Strategy', text: 'Scouting other teams and planning matches' },
+  ],
 
   /** What a year on the team looks like. From the mentor hub FAQ. */
   year: [

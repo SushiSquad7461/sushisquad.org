@@ -75,7 +75,7 @@ const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
   .title-full,
   .title-compact {
     /* White on the pink is hard to read on its own; the black edge makes the letters stand out. */
-    text-shadow: 0.035em 0.035em 0 #000;
+    text-shadow: max(3px, 0.035em) max(3px, 0.035em) 0 #000;
   }
   .title-compact {
     font-size: clamp(3rem, 6.4vw, 5.75rem);
