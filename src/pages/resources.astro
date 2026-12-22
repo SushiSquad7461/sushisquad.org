@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { Image } from 'astro:assets';
 import LinkCards from '../components/LinkCards.astro';
 import { site } from '../data/site';
-import pitCode from '../assets/photos/2026-pit-code.jpg';
+import pitLaptops from '../assets/photos/2026-pit-laptops.jpg';
 import pitTeam from '../assets/photos/2026-pit-team.jpg';
 
 const groups = [
@@ -28,16 +28,22 @@ const groups = [
     ],
   },
   {
-    title: 'For the community',
+    title: 'Follow our work',
+    color: 'bg-salmon',
+    columns: 2,
+    items: [
+      { label: 'GitHub', desc: 'Our robot code and projects', href: site.links.github },
+      { label: 'Instagram', desc: 'Behind the scenes from the shop and competitions', href: site.links.instagram },
+    ],
+  },
+  {
+    title: 'Archive',
     color: 'bg-white',
     columns: 3,
     items: [
-      { label: 'Camps', desc: 'Robotics camps run by the team', href: '/camps' },
       { label: 'PPE resources', desc: 'How to build face shields with robotics materials', href: '/ppe-resources' },
       { label: '2019 documentation', desc: 'Our first-season documentation release on Chief Delphi', href: 'https://www.chiefdelphi.com/t/team-7461-documentation-release/360456' },
       { label: 'Kitbot on Steroids – 2020', desc: 'Our upgraded kitbot design on Chief Delphi', href: 'https://www.chiefdelphi.com/t/team-7461-kitbot-on-steroids-2020-edition/369079' },
-      { label: 'GitHub', desc: 'Our robot code and projects', href: site.links.github },
-      { label: 'Instagram', desc: 'Behind the scenes from the shop and competitions', href: site.links.instagram },
     ],
   },
 ] as const;
@@ -47,13 +53,13 @@ const groups = [
   <PageHero title="Resources" subtitle="Guides, team links, and the documentation we've shared with the FRC community." photo={{ src: pitTeam, alt: 'Team members talking in the Sushi Squad pit', position: '50% 20%' }} />
 
   <div class="container-page space-y-14 py-10 sm:py-14">
-    <a href="/programming-onboarding" class="group grid overflow-hidden rounded-[2rem] bg-salmon text-black md:grid-cols-[1fr_1.1fr]">
+    <a href="/programming-onboarding" class="group grid overflow-hidden rounded-card bg-salmon text-black md:grid-cols-[1fr_1.1fr]">
       <span class="block self-center p-7 sm:p-10">
         <span class="block font-brand text-4xl leading-tight sm:text-5xl">Learn robot programming</span>
         <span class="mt-4 block text-2xl leading-snug">A free introduction to Java, Git and WPILib for anyone.</span>
         <span class="btn mt-7 group-hover:border-black group-hover:bg-slate group-hover:text-white">Start the guide</span>
       </span>
-      <Image src={pitCode} alt="" width={1100} widths={[480, 800, 1100]} sizes="(min-width: 768px) 570px, 92vw" class="aspect-[16/10] h-full w-full object-cover" />
+      <Image src={pitLaptops} alt="" width={1100} widths={[480, 800, 1100]} sizes="(min-width: 768px) 570px, 92vw" class="aspect-[16/10] h-full w-full object-cover" />
     </a>
     {
       groups.map((g) => (

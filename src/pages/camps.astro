@@ -4,11 +4,11 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import LinkCards from '../components/LinkCards.astro';
 import { site } from '../data/site';
-import tent from '../assets/photos/2026-outreach-tent.jpg';
+import youthEvent from '../assets/photos/youth-event.jpg';
 ---
 
 <BaseLayout title="Camps" description="Robotics camps run by Sushi Squad 7461.">
-  <PageHero title="Camps" subtitle="No camps are scheduled right now. Follow us on Instagram to hear about the next one first." photo={{ src: tent, alt: 'Visitors at the Sushi Squad tent at an outreach event', position: '60% 40%' }}>
+  <PageHero title="Camps" subtitle="No camps are scheduled right now. Follow us on Instagram to hear about the next one first." photo={{ src: youthEvent, alt: 'A team member in a Sushi Squad hoodie running a field at a youth robotics competition', position: '50% 30%' }}>
     <p class="mt-8">
       <a href={site.links.instagram} target="_blank" rel="noopener" class="btn">
         <Icon name="instagram" size={20} /> Follow @sushisquad7461
@@ -21,7 +21,7 @@ import tent from '../assets/photos/2026-outreach-tent.jpg';
       color="bg-sky"
       items={[
         { label: 'Learn robot programming', desc: 'A free introduction to Java, Git and WPILib for anyone', href: '/programming-onboarding' },
-        { label: 'See us at an event', desc: 'Our team calendar lists events and competitions', href: '/calendar' },
+        { label: 'Join the team', desc: 'For high school students in the greater Redmond area', href: '/#join' },
         { label: 'Invite us', desc: 'Running an event? Email us and we can talk about it', href: `mailto:${site.email.general}` },
       ]}
     />

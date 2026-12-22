@@ -25,12 +25,17 @@
   src: url('/fonts/Sushi-Sans.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
+  /* Only the characters the font really has. Its hyphen, apostrophe and others are blank, so those fall back to Mohave. */
+  unicode-range: U+20-21, U+23-26, U+28-2A, U+2E, U+30-39, U+40-5A, U+5E, U+61-7A, U+A0;
 }
 
 @theme {
   /* Mohave carries all running text and the nav; Sushi Sans is for headings and the wordmark. */
   --font-sans: 'Mohave', ui-sans-serif, system-ui, sans-serif;
   --font-brand: 'Sushi Sans', 'Mohave', ui-sans-serif, sans-serif;
+
+  /* One corner radius for cards and photos (`rounded-card`) */
+  --radius-card: 1.75rem;
 
   /* Brand palette, carried over from the original site */
   --color-salmon: #ff729f; /* hero pink */

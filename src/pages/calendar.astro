@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
-import pitCrew from '../assets/photos/pit-crew.jpg';
+import teamHangar from '../assets/photos/2026-team-hangar.jpg';
 ---
 
 <BaseLayout title="Calendar" description="Sushi Squad's team calendar, in case you need to know when events and meetings are!">
-  <PageHero title="Calendar" subtitle="Meetings, events and competitions." photo={{ src: pitCrew, alt: 'Team members in white Sushi Squad hoodies in the pit at a competition', position: '50% 40%' }}>
+  <PageHero title="Calendar" subtitle="Meetings, events and competitions." photo={{ src: teamHangar, alt: 'Team members in front of an aircraft hangar at an outreach event', position: '50% 80%' }}>
     <p class="mt-8">
       <a href={site.links.calendar} target="_blank" rel="noopener" class="btn">
         <Icon name="calendar" size={20} /> Open in Google Calendar
@@ -17,25 +17,18 @@ import pitCrew from '../assets/photos/pit-crew.jpg';
 
   <section class="py-8 sm:py-10">
     <div class="container-page">
-      <div class="relative overflow-hidden rounded-2xl bg-white text-ink">
-      {/* Google's calendar can take a few seconds; this sits behind it until it has loaded. */}
-      <p class="absolute inset-x-0 top-24 px-6 text-center text-xl text-slate">Loading the calendar from Google…</p>
-      <iframe
-        src={site.links.calendar}
-        title="Sushi Squad team calendar"
-        loading="lazy"
-        class="relative hidden h-[75vh] min-h-[32rem] w-full border-0 sm:block"></iframe>
-      {/* A month grid is too small to read on phones, so they get a list of events. */}
-      <iframe
-        src={`${site.links.calendar}&mode=AGENDA`}
-        title="Sushi Squad upcoming events"
-        loading="lazy"
-        class="relative h-[26rem] w-full border-0 sm:hidden"></iframe>
-      </div>
-      <p class="mt-5 text-xl text-white/85">
+      <p class="mb-6 text-2xl leading-snug">
         Nothing coming up? Follow us on{' '}
         <a href={site.links.instagram} target="_blank" rel="noopener" class="text-sky underline underline-offset-4 hover:text-white">Instagram</a> for news.
       </p>
+      <div class="relative overflow-hidden rounded-card bg-white text-ink">
+        {/* Google's calendar can take a few seconds; this sits behind it until it has loaded. */}
+        <p class="absolute inset-x-0 top-24 px-6 text-center text-xl text-slate">Loading the calendar from Google…</p>
+        <iframe
+          src={`${site.links.calendar}&mode=AGENDA`}
+          title="Upcoming Sushi Squad events"
+          class="relative h-[26rem] w-full border-0"></iframe>
+      </div>
     </div>
   </section>
 </BaseLayout>

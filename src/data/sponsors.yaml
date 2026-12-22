@@ -33,6 +33,7 @@
   tier: gigabyte
   url: https://www.apple.com/
   logo: apple_logo.png
+  showName: true
 
 - id: spacex
   name: SpaceX
@@ -63,6 +64,7 @@
   tier: megabyte
   url: https://www.notion.so/
   logo: notion_logo.png
+  showName: true
 
 - id: fabworks
   name: Fabworks
@@ -81,6 +83,7 @@
   tier: megabyte
   url: https://www.feryokclarkson.com/
   logo: feryok_clarkson_logo.png
+  showName: true
 
 - id: rmfg
   name: RMFG

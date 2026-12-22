@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { nav, site } from '../data/site';
+import { nav } from '../data/site';
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 // Pages reached from Resources keep that menu item highlighted.
@@ -16,7 +16,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
       <span class="font-brand text-2xl leading-none">Sushi Squad 7461</span>
     </a>
 
-    <ul class="hidden items-center gap-7 lg:flex">
+    <ul class="hidden items-center gap-6 lg:flex xl:gap-7">
       {
         nav.map((item) => (
           <li>
@@ -30,15 +30,6 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
             </a>
           </li>
         ))
-      }
-      {
-        site.recruiting.open && (
-          <li>
-            <a href={site.recruiting.formUrl} class="text-lg tracking-wide text-sky uppercase transition hover:text-white">
-              Join us!
-            </a>
-          </li>
-        )
       }
     </ul>
 
@@ -60,20 +51,16 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} {...external(item.href)} class="block py-3 text-xl tracking-wide uppercase hover:text-sky">
+            <a
+              href={item.href}
+              {...external(item.href)}
+              class:list={['block py-3 text-xl tracking-wide uppercase hover:text-sky', isActive(item.href) && 'text-sky']}
+              aria-current={item.href === current ? 'page' : undefined}
+            >
               {item.label}
             </a>
           </li>
         ))
-      }
-      {
-        site.recruiting.open && (
-          <li>
-            <a href={site.recruiting.formUrl} class="block py-3 text-xl tracking-wide text-sky uppercase">
-              Join us!
-            </a>
-          </li>
-        )
       }
     </ul>
   </div>
@@ -92,6 +79,12 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
       toggle.querySelector('.menu-close')?.classList.toggle('hidden', !open);
     };
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   }
 </script>

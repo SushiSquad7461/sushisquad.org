@@ -8,13 +8,17 @@ import Icon from '../components/Icon.astro';
 import matchWide from '../assets/photos/2026-match-wide.jpg';
 import reveal from '../assets/photos/2026-reveal.jpg';
 import champs2022 from '../assets/photos/2022-champs-team.jpg';
+import pit2022 from '../assets/photos/2022-pit.jpg';
 import kaiten from '../assets/photos/2020-kaiten.jpg';
 
-// One photo per year, for the years we have one.
-const photos: Record<number, { src: ImageMetadata; caption: string; position?: string }> = {
-  2026: { src: reveal, caption: 'Our robot reveal for Shiro Saba', position: '50% 100%' },
-  2022: { src: champs2022, caption: 'The team with Tsunami at the 2022 Pacific Northwest District Championship', position: '50% 70%' },
-  2020: { src: kaiten, caption: 'Kaiten on the field in 2020', position: '50% 75%' },
+// Photos for the years we have some: one wide photo, or two side by side.
+const photos: Record<number, { src: ImageMetadata; caption: string; position?: string }[]> = {
+  2026: [{ src: reveal, caption: 'Our robot reveal for Shiro Saba', position: '50% 100%' }],
+  2022: [
+    { src: champs2022, caption: 'The team with Tsunami at the Pacific Northwest District Championship', position: '50% 70%' },
+    { src: pit2022, caption: 'Our pit at the same event', position: '50% 60%' },
+  ],
+  2020: [{ src: kaiten, caption: 'Kaiten on the field in 2020', position: '50% 75%' }],
 };
 
 const entries = await getCollection('history');
@@ -22,7 +26,7 @@ const years = [...new Set(entries.map((e) => e.data.year))]
   .sort((a, b) => b - a)
   .map((year) => ({
     year,
-    photo: photos[year],
+    photos: photos[year] ?? [],
     // Season first, then the offseason that followed it.
     entries: entries.filter((e) => e.data.year === year).sort((a, b) => Number(a.data.offseason) - Number(b.data.offseason)),
   }));
@@ -54,41 +58,63 @@ const years = [...new Set(entries.map((e) => e.data.year))]
       years.map((y) => (
         <section id={`y${y.year}`} class="border-t border-white/25 py-10 first:border-0 sm:py-12 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-8">
           <h2 class="mb-6 text-6xl text-sky lg:sticky lg:top-24 lg:mb-0 lg:self-start">{y.year}</h2>
-          <div class="grid items-start gap-5 md:grid-cols-[1.6fr_1fr]">
-            {y.photo && (
-              <figure class:list={[y.entries.length > 1 ? 'md:col-span-2' : 'md:order-last']}>
-                <Image
-                  src={y.photo.src}
-                  alt=""
-                  width={1100}
-                  widths={[480, 800, 1100]}
-                  sizes="(min-width: 1024px) 880px, 92vw"
-                  class:list={['w-full rounded-2xl object-cover', y.entries.length > 1 ? 'aspect-[16/10] md:aspect-[37/20]' : 'aspect-[16/10]']}
-                  style={y.photo.position && `object-position: ${y.photo.position}`}
-                />
-                <figcaption class="mt-2 text-white/75">{y.photo.caption}</figcaption>
-              </figure>
+          <div class="space-y-5">
+            {y.photos.length > 0 && (
+              <div class:list={['grid gap-5', y.photos.length > 1 && 'sm:grid-cols-2']}>
+                {y.photos.map((p) => (
+                  <figure>
+                    <Image
+                      src={p.src}
+                      alt=""
+                      width={1100}
+                      widths={[480, 800, 1100]}
+                      sizes={y.photos.length > 1 ? '(min-width: 1024px) 430px, 92vw' : '(min-width: 1024px) 880px, 92vw'}
+                      class:list={['w-full rounded-card object-cover', y.photos.length > 1 ? 'aspect-[3/2]' : 'aspect-[16/10] md:aspect-[37/20]']}
+                      style={p.position && `object-position: ${p.position}`}
+                    />
+                    <figcaption class="mt-2 text-white/75">{p.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
             )}
             {y.entries.map((e) => (
-              <article class:list={['rounded-2xl p-6 text-ink sm:p-7', e.data.offseason ? 'bg-sakura' : 'bg-white']}>
-                <h3>
-                  <span class="block font-sans text-xl">
-                    {e.data.offseason ? 'Offseason' : 'Season'}
-                    {e.data.robot && <span class="sr-only">, robot:</span>}
-                  </span>
-                  {e.data.robot && <span class:list={['mt-1 block', e.data.offseason ? 'text-3xl' : 'text-4xl sm:text-5xl']}>{e.data.robot}</span>}
-                </h3>
-                {e.data.awards.length > 0 && (
-                  <ul class="mt-4 space-y-1.5">
-                    {e.data.awards.map((a) => (
-                      <li class="flex items-start gap-2.5 text-xl leading-snug font-bold">
-                        <Icon name="trophy" size={20} class="mt-0.5 shrink-0" />
-                        {a}
-                      </li>
+              <article
+                class:list={[
+                  'grid gap-x-10 gap-y-6 rounded-card p-6 text-black sm:p-8',
+                  e.data.results.length > 0 && 'md:grid-cols-[1.25fr_1fr]',
+                  e.data.offseason ? 'bg-sakura' : 'bg-white',
+                ]}
+              >
+                <div>
+                  <h3>
+                    <span class:list={['block', e.data.robot ? 'font-sans text-xl' : 'text-3xl']}>
+                      {e.data.offseason ? 'Offseason' : 'Season'}
+                      {e.data.robot && <span class="sr-only">, robot:</span>}
+                    </span>
+                    {e.data.robot && <span class:list={['mt-1 block', e.data.offseason ? 'text-3xl' : 'text-4xl sm:text-5xl']}>{e.data.robot}</span>}
+                  </h3>
+                  {e.data.awards.length > 0 && (
+                    <ul class="mt-4 space-y-1.5">
+                      {e.data.awards.map((a) => (
+                        <li class="flex items-start gap-2.5 text-xl leading-snug font-bold">
+                          <Icon name="trophy" size={20} class="mt-0.5 shrink-0" />
+                          {a}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {e.data.body && <p class="mt-4 max-w-[62ch] text-xl leading-snug">{e.data.body}</p>}
+                </div>
+                {e.data.results.length > 0 && (
+                  <dl class="self-start md:-mt-1">
+                    {e.data.results.map((r) => (
+                      <div class="border-black/25 py-3 not-first:border-t">
+                        <dt class="text-xl leading-tight font-bold">{r.event}</dt>
+                        <dd class="mt-0.5 text-lg leading-snug">{r.result}</dd>
+                      </div>
                     ))}
-                  </ul>
+                  </dl>
                 )}
-                <p class="mt-4 text-lg text-ink/85">{e.data.body}</p>
               </article>
             ))}
           </div>

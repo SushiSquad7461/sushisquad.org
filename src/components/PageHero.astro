@@ -24,7 +24,7 @@ const full = size === 'full';
 <section class:list={['hero-curve bg-salmon', full ? 'is-full' : 'is-compact']}>
   {
     full ? (
-      <div class="container-page pt-12 sm:pt-16">
+      <div class="container-page pt-10 sm:pt-12">
         <div class="relative">
           <h1 class="title-full text-white uppercase" aria-label={title}>
             {(titleLines ?? [title]).map((line) => (
@@ -54,7 +54,7 @@ const full = size === 'full';
             width={1000}
             widths={[480, 720, 1000]}
             sizes="(min-width: 1024px) 500px, 92vw"
-            class="photo-ring aspect-[16/10] w-full rounded-[2rem] object-cover"
+            class="photo-ring aspect-[16/10] w-full rounded-card object-cover"
             style={photo.position && `object-position: ${photo.position}`}
             loading="eager"
           />
@@ -67,8 +67,10 @@ const full = size === 'full';
 <style>
   /* Big enough that "Sushi Squad" nearly fills the line at every width. */
   .title-full {
-    font-size: clamp(3rem, 13vw, 10rem);
+    font-size: clamp(2.75rem, 13.6vw, 10.9rem);
     line-height: 0.9;
+    /* White on the pink is hard to read on its own; the black edge makes the letters stand out. */
+    text-shadow: 0.035em 0.035em 0 #000;
   }
   .title-compact {
     font-size: clamp(2.5rem, 5vw, 4.25rem);

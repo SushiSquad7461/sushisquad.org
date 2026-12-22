@@ -10,9 +10,9 @@ import teamRocket from '../assets/photos/2026-team-rocket-engine.jpg';
 import match2026 from '../assets/photos/2026-match.jpg';
 import pitRepair from '../assets/photos/2026-pit-repair.jpg';
 import shooting from '../assets/photos/2026-shooting.jpg';
-import youthEvent from '../assets/photos/youth-event.jpg';
+import presenting from '../assets/photos/presenting.jpg';
 import robotArt from '../assets/photos/2026-robot-art.jpg';
-import teamHangar from '../assets/photos/2026-team-hangar.jpg';
+import pitCrew from '../assets/photos/pit-crew.jpg';
 import pitHoodies from '../assets/photos/2026-pit-hoodies.jpg';
 import pitWiring from '../assets/photos/pit-wiring.jpg';
 import team1 from '../assets/photos/team-1.jpg';
@@ -25,6 +25,7 @@ const work = [
     src: pitRepair,
     alt: 'Team members working on Shiro Saba in the pit',
     color: 'bg-salmon',
+    link: { label: 'Meet Shiro Saba, our 2026 robot', href: '/history#y2026' },
   },
   {
     title: 'We compete',
@@ -36,21 +37,23 @@ const work = [
   {
     title: 'We share',
     text: 'We bring our robots to community events so kids and families can see them up close and get into STEM.',
-    src: youthEvent,
-    alt: 'A team member in a Sushi Squad hoodie running a field at a youth robotics competition',
+    src: presenting,
+    alt: 'Three team members explaining the FIRST Robotics Competition to younger students',
+    position: '32% 50%',
     color: 'bg-sakura',
   },
 ];
 
-// Awards and milestones, newest first. Full details live in src/data/history.yaml.
+// The moments we're proudest of, then other awards, newest first. Full details live in src/data/history.yaml.
 const highlights = [
+  { year: '2023', title: 'Sammamish event winner', text: 'We won our district event as the 1st pick of Alliance 1.' },
+  { year: '2021', title: "FIRST Dean's List winner", text: 'One of the highest honors a student can earn in FIRST.' },
+  { year: '2019 & 2023', title: 'FIRST Championship', text: 'We made it to Houston in our first season, and again in 2023.' },
+];
+const awards = [
   { year: 2025, text: 'Gracious Professionalism Award' },
-  { year: 2023, text: 'Sammamish district event winner' },
-  { year: 2023, text: 'FIRST Championship, Galileo Division' },
   { year: 2022, text: 'District Engineering Inspiration Award' },
-  { year: 2021, text: "FIRST Dean's List Award winner" },
-  { year: 2019, text: 'Rookie All-Star Award in our first season' },
-  { year: 2019, text: 'FIRST Championship, Hopper Division' },
+  { year: 2019, text: 'Rookie All-Star Award' },
 ];
 
 // The first photo is shown at double size.
@@ -59,13 +62,13 @@ const photos = [
   { src: pitHoodies, alt: 'Two members in white team hoodies in front of the Sushi Squad pit', position: '0% 50%' },
   { src: team1, alt: 'Team members watching matches from the stands', position: '70% 50%' },
   { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba, our 2026 robot', position: '38% 40%' },
-  { src: teamHangar, alt: 'Team members in front of an aircraft hangar at an outreach event', position: '50% 85%' },
+  { src: pitCrew, alt: 'Team members in white Sushi Squad hoodies in the pit at a competition', position: '50% 45%' },
 ];
 
 const contacts = [
   { icon: 'instagram', label: '@sushisquad7461', detail: 'Follow us on Instagram', href: site.links.instagram },
   { icon: 'bag', label: 'shop.sushisquad.org', detail: 'Buy our merch', href: site.links.shop },
-  { icon: 'calendar', label: 'Team calendar', detail: 'See where to find us next', href: '/calendar' },
+  { icon: 'github', label: 'SushiSquad7461', detail: 'See our robot code on GitHub', href: site.links.github },
 ] as const;
 const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi%20Squad`;
 ---
@@ -73,7 +76,7 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
 <BaseLayout pattern={false}>
   <PageHero title="Sushi Squad 7461" titleLines={['Sushi Squad', '7461']} size="full">
     <div slot="beside" class="lg:flex lg:items-end lg:justify-between lg:gap-8">
-      <p class="max-w-[27ch] text-2xl leading-snug text-ink sm:text-3xl lg:text-[1.65rem]">
+      <p class="max-w-[27ch] text-2xl leading-snug text-ink sm:text-3xl lg:text-xl xl:text-[1.65rem] xl:leading-snug">
         A student-led FIRST Robotics Competition team from Redmond, Washington.
       </p>
       <div class="mt-6 flex shrink-0 flex-wrap gap-4 lg:mt-0">
@@ -82,18 +85,18 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
         {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-solid">Join us!</a>}
       </div>
     </div>
-    <figure class="relative mt-12 lg:mt-14">
+    <figure class="relative mt-10 lg:mt-12">
       <Image
         src={teamRocket}
         alt="The Sushi Squad team and members of team 1983, with both robots, in front of a rocket engine"
         width={2000}
         widths={[640, 1100, 1600, 2000]}
         sizes="(min-width: 1152px) 1088px, 92vw"
-        class="photo-ring aspect-[4/3] w-full rounded-[2rem] object-cover object-[center_100%] sm:aspect-[2/1] lg:rounded-[3rem]"
+        class="photo-ring aspect-[4/3] w-full rounded-card object-cover object-[center_88%] sm:aspect-[12/5] lg:rounded-[3rem]"
         loading="eager"
         fetchpriority="high"
       />
-      <figcaption class="mt-4 text-lg text-ink sm:absolute sm:right-6 sm:bottom-6 sm:mt-0 sm:rounded-full sm:bg-black sm:px-5 sm:py-1.5 sm:text-white">
+      <figcaption class="mt-4 text-lg text-ink sm:absolute sm:bottom-6 sm:left-6 sm:mt-0 sm:rounded-full sm:bg-black sm:px-5 sm:py-1.5 sm:text-white">
         With our friends from FRC Team 1983, 2026
       </figcaption>
     </figure>
@@ -120,14 +123,19 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
               <a href="/history" class="text-xl text-sky underline underline-offset-4 hover:text-white">Read our full history</a>
             </div>
           </div>
-          <Image
-            src={match2026}
-            alt="Shiro Saba, our 2026 robot, picking up yellow balls during a match"
-            width={1000}
-            widths={[480, 720, 1000]}
-            sizes="(min-width: 1024px) 460px, 92vw"
-            class="aspect-square w-full rounded-[2rem] object-cover object-[center_75%] lg:aspect-[4/5]"
-          />
+          <figure class="relative">
+            <Image
+              src={match2026}
+              alt="Our 2026 robot picking up yellow balls during a match"
+              width={1000}
+              widths={[480, 720, 1000]}
+              sizes="(min-width: 1024px) 460px, 92vw"
+              class="aspect-square w-full rounded-card object-cover object-[center_75%] lg:aspect-[4/5]"
+            />
+            <figcaption class="absolute bottom-5 left-5 rounded-full bg-black px-5 py-1.5 text-lg text-white">
+              Shiro Saba, our 2026 robot
+            </figcaption>
+          </figure>
         </div>
 
         <!-- What we do: photos with colour blocks, one big and two small -->
@@ -136,7 +144,7 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
             work.map((w, i) => (
               <li
                 class:list={[
-                  'grid overflow-hidden rounded-[2rem] text-black',
+                  'grid overflow-hidden rounded-card text-black',
                   w.color,
                   i === 0 ? 'lg:row-span-2 lg:grid-rows-[1fr_auto]' : 'sm:grid-cols-2',
                 ]}
@@ -147,11 +155,15 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
                   width={1200}
                   widths={[480, 800, 1200]}
                   sizes={i === 0 ? '(min-width: 1024px) 570px, 92vw' : '(min-width: 1024px) 250px, 92vw'}
+                  style={w.position && `object-position: ${w.position}`}
                   class:list={['h-full w-full object-cover', i === 0 ? 'aspect-[4/3] lg:aspect-auto lg:min-h-0' : 'aspect-[16/10] sm:aspect-square']}
                 />
                 <div class:list={['p-6 sm:p-7', i > 0 && 'self-center']}>
                   <h3 class:list={[i === 0 ? 'text-4xl sm:text-6xl' : 'text-4xl']}>{w.title}</h3>
                   <p class:list={['mt-3 leading-snug', i === 0 ? 'max-w-[40ch] text-xl sm:text-2xl' : 'text-xl']}>{w.text}</p>
+                  {w.link && (
+                    <a href={w.link.href} class="mt-4 inline-block text-xl underline underline-offset-4 hover:no-underline">{w.link.label}</a>
+                  )}
                 </div>
               </li>
             ))
@@ -159,15 +171,26 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
         </ul>
 
         <!-- Highlights beside a photo mosaic -->
-        <div class="mt-16 grid gap-12 sm:mt-24 lg:grid-cols-[1fr_1.45fr] lg:gap-14">
+        <div class="mt-16 grid gap-12 sm:mt-24 lg:grid-cols-[1.1fr_1.45fr] lg:gap-14">
           <div class="flex flex-col">
             <h3 class="text-4xl sm:text-5xl">Highlights</h3>
-            <ul class="mt-6 flex grow flex-col">
+            <ul class="mt-6 flex grow flex-col justify-between gap-6">
               {
                 highlights.map((h) => (
-                  <li class="flex grow items-center gap-5 border-t border-white/25 py-3.5">
-                    <span class="w-14 shrink-0 font-brand text-2xl text-salmon">{h.year}</span>
-                    <span class="text-xl leading-snug">{h.text}</span>
+                  <li class="border-l-4 border-salmon pl-5">
+                    <span class="block text-xl text-salmon">{h.year}</span>
+                    <span class="mt-0.5 block font-brand text-[1.75rem] leading-tight sm:text-4xl lg:text-3xl">{h.title}</span>
+                    <span class="mt-1 block text-xl leading-snug text-white/85">{h.text}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <ul class="mt-8 border-t border-white/25 pt-5">
+              {
+                awards.map((a) => (
+                  <li class="flex gap-4 py-1 text-xl leading-snug">
+                    <span class="w-11 shrink-0 text-salmon">{a.year}</span>
+                    {a.text}
                   </li>
                 ))
               }
@@ -183,7 +206,7 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
                     width={900}
                     widths={[300, 600, 900]}
                     sizes={i === 0 ? '(min-width: 1024px) 420px, 92vw' : '(min-width: 1024px) 280px, 46vw'}
-                    class:list={['h-full w-full rounded-2xl object-cover', i === 0 ? 'aspect-[4/3] lg:aspect-auto' : 'aspect-square lg:aspect-auto']}
+                    class:list={['h-full w-full rounded-card object-cover', i === 0 ? 'aspect-[4/3] lg:aspect-auto' : 'aspect-square lg:aspect-auto']}
                     style={`object-position: ${p.position}`}
                   />
                 </li>
@@ -224,12 +247,12 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
             <ul class="mt-5 grid grid-cols-2 gap-x-6">
               {site.subteams.map((t) => <li class="border-t-2 border-black py-3 font-brand text-2xl sm:text-[2rem]">{t}</li>)}
             </ul>
-            <p class="mt-3 text-xl">Not sure yet? You can say so when you apply.</p>
+            <p class="mt-3 text-xl">Not sure yet? That's an option on the application too.</p>
           </div>
         </div>
 
         <!-- What a year looks like -->
-        <ol class="mt-14 grid overflow-hidden rounded-[2rem] bg-black text-white sm:mt-16 lg:grid-cols-3" aria-label="A year on the team">
+        <ol class="mt-14 grid overflow-hidden rounded-card bg-black text-white sm:mt-16 lg:grid-cols-3" aria-label="A year on the team">
           {
             site.year.map((y) => (
               <li class="border-white/25 p-7 not-first:border-t sm:p-8 lg:not-first:border-t-0 lg:not-first:border-l">
@@ -294,14 +317,14 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
         <Sponsors />
         <h3 class="border-t-2 border-ink pt-9 text-3xl">Other ways to support us</h3>
         <ul class="mt-6 grid gap-5 text-black md:grid-cols-2">
-          <li class="flex flex-col items-start rounded-[2rem] bg-salmon p-7 sm:p-8">
+          <li class="flex flex-col items-start rounded-card bg-salmon p-7 sm:p-8">
             <h4 class="font-brand text-3xl sm:text-4xl">Donate</h4>
             <p class="mt-3 mb-6 text-xl leading-snug">
               Give through PayPal, or through Benevity if your employer uses it.
             </p>
             <a href={site.links.donate} target="_blank" rel="noopener" class="btn mt-auto">Donate with PayPal</a>
           </li>
-          <li class="flex flex-col items-start rounded-[2rem] bg-sky p-7 sm:p-8">
+          <li class="flex flex-col items-start rounded-card bg-sky p-7 sm:p-8">
             <h4 class="font-brand text-3xl sm:text-4xl">Order parts from Fabworks</h4>
             <p class="mt-3 mb-6 text-xl leading-snug">
               Use code <strong>FRC7461</strong> at checkout. Fabworks will donate a percentage of all orders using this

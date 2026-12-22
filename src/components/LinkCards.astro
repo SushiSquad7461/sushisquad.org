@@ -19,7 +19,7 @@ const isExternal = (href: string) => href.startsWith('http');
         <a
           href={item.href}
           {...(isExternal(item.href) ? { target: '_blank', rel: 'noopener' } : {})}
-          class:list={['group flex h-full flex-col rounded-2xl p-6 text-black transition duration-300 hover:-translate-y-1', color]}
+          class:list={['group flex h-full flex-col rounded-card p-6 text-black transition duration-300 hover:-translate-y-1', color]}
         >
           <span class="flex items-start justify-between gap-4">
             <span class="font-brand text-2xl leading-tight underline-offset-4 group-hover:underline sm:text-3xl">{item.label}</span>

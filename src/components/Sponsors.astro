@@ -13,7 +13,7 @@ const logoFor = (file: string) => {
 
 // `area` and `maxHeight` (in px) set the logo size for a tier; see logoWidth.
 const tiers = [
-  { id: 'terabyte', label: 'Terabyte', item: 'w-full sm:w-[31%]', box: 'h-28 sm:h-36', name: 'text-2xl', area: 24000, maxHeight: 128 },
+  { id: 'terabyte', label: 'Terabyte', item: 'w-[48%] sm:w-[31%]', box: 'h-24 sm:h-36', name: 'text-2xl', area: 24000, maxHeight: 128 },
   { id: 'gigabyte', label: 'Gigabyte', item: 'w-[46%] sm:w-[31%] lg:w-[18%]', box: 'h-24', name: 'text-xl', area: 9500, maxHeight: 84 },
   { id: 'megabyte', label: 'Megabyte', item: 'w-[30%] sm:w-[23%] lg:w-[12%]', box: 'h-16', name: 'text-lg', area: 4500, maxHeight: 54 },
 ] as const;
@@ -33,25 +33,27 @@ const groups = tiers
 <div>
   {
     groups.map((tier) => (
-      <div class="grid gap-x-10 gap-y-6 border-t-2 border-ink py-9 lg:grid-cols-[9rem_1fr]">
+      <div class="grid gap-x-10 gap-y-4 border-t-2 border-ink py-7 sm:py-8 lg:items-center lg:grid-cols-[9rem_1fr]">
         <h3 class="text-3xl">{tier.label}</h3>
-        <ul class="flex flex-wrap justify-center gap-x-[2%] gap-y-8">
+        <ul class="flex flex-wrap justify-center items-center gap-x-[2%] gap-y-6">
           {tier.sponsors.map((s) => (
             <li class={tier.item}>
               <a href={s.data.url} target="_blank" rel="noopener" class="group block text-center">
                 <span class:list={['flex items-center justify-center', tier.box]}>
                   <Image
                     src={logoFor(s.data.logo)}
-                    alt=""
+                    alt={s.data.showName ? '' : s.data.name}
                     width={440}
                     class="h-auto max-w-full transition duration-300 group-hover:scale-105"
                     style={`width: ${logoWidth(logoFor(s.data.logo), tier.area, tier.maxHeight)}px`}
                     loading="lazy"
                   />
                 </span>
-                <span class:list={['mt-2 block leading-tight text-ink underline-offset-4 group-hover:underline', tier.name]}>
-                  {s.data.name}
-                </span>
+                {s.data.showName && (
+                  <span class:list={['mt-1 block leading-tight text-ink underline-offset-4 group-hover:underline', tier.name]}>
+                    {s.data.name}
+                  </span>
+                )}
               </a>
             </li>
           ))}
