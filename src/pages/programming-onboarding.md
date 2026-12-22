@@ -70,7 +70,7 @@ To explore it yourself, clone the repository and open it in WPILib VS Code.
 
 - [SushiScout26](https://github.com/SushiSquad7461/SushiScout26) is our scouting app for FRC and FTC events, built with Flutter so it runs on any device.
 - [Sushi Sans](https://github.com/SushiSquad7461/sushi-sans) is the heading font we designed for our team, and the one used on this website.
-- This website is built with [Astro](https://astro.build/), and its code is in [sushisquad7461.github.io](https://github.com/SushiSquad7461/sushisquad7461.github.io).
+- This website is built with [Astro](https://astro.build/), and its code is in [sushisquad.org](https://github.com/SushiSquad7461/sushisquad.org).
 
 ## Lectures to watch
 
