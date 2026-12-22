@@ -21,7 +21,7 @@ const { title, subtitle, size = 'compact', titleLines, photo } = Astro.props;
 const full = size === 'full';
 ---
 
-<section class:list={['hero-curve bg-salmon', full && 'is-full']}>
+<section class:list={['hero-curve bg-salmon', full ? 'is-full' : 'is-compact']}>
   {
     full ? (
       <div class="container-page pt-12 sm:pt-16">
@@ -34,14 +34,14 @@ const full = size === 'full';
             ))}
           </h1>
           {/* Sits beside the last (short) title line on large screens, under the title on small ones. */}
-          <div class="mt-8 lg:absolute lg:right-0 lg:bottom-1 lg:mt-0 lg:w-[42%] lg:text-right">
+          <div class="mt-8 lg:absolute lg:right-0 lg:bottom-2 lg:mt-0 lg:w-[62%]">
             <slot name="beside" />
           </div>
         </div>
         <slot />
       </div>
     ) : (
-      <div class="container-page grid items-center gap-10 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+      <div class="container-page grid items-center gap-10 pt-10 sm:pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         <div class="text-ink">
           <h1 class="title-compact uppercase">{title}</h1>
           {subtitle && <p class="mt-5 max-w-[40ch] text-xl leading-snug sm:text-2xl">{subtitle}</p>}
@@ -96,6 +96,12 @@ const full = size === 'full';
       --curve: 300px;
       border-bottom-width: 56px;
       padding-bottom: 9rem;
+    }
+    /* Inner pages get a shallower curve so their content starts sooner. */
+    .hero-curve.is-compact {
+      --curve: 190px;
+      border-bottom-width: 48px;
+      padding-bottom: 5.5rem;
     }
   }
 </style>

@@ -5,14 +5,14 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import shiroSaba from '../assets/photos/2026-shooting.jpg';
-import robotArt from '../assets/photos/2026-robot-art.jpg';
+import matchWide from '../assets/photos/2026-match-wide.jpg';
+import reveal from '../assets/photos/2026-reveal.jpg';
 import champs2022 from '../assets/photos/2022-champs-team.jpg';
 import kaiten from '../assets/photos/2020-kaiten.jpg';
 
 // One photo per year, for the years we have one.
 const photos: Record<number, { src: ImageMetadata; caption: string; position?: string }> = {
-  2026: { src: robotArt, caption: 'The hand-painted side panel of Shiro Saba, our 2026 robot' },
+  2026: { src: reveal, caption: 'Our robot reveal for Shiro Saba', position: '50% 100%' },
   2022: { src: champs2022, caption: 'The team with Tsunami at the 2022 Pacific Northwest District Championship', position: '50% 70%' },
   2020: { src: kaiten, caption: 'Kaiten on the field in 2020', position: '50% 75%' },
 };
@@ -32,7 +32,7 @@ const years = [...new Set(entries.map((e) => e.data.year))]
   <PageHero
     title="History"
     subtitle="Every season, robot and award since we started in 2019."
-    photo={{ src: shiroSaba, alt: 'Shiro Saba, our 2026 robot, carrying balls during a match' }}
+    photo={{ src: matchWide, alt: 'Shiro Saba, our 2026 robot, surrounded by yellow balls during a match', position: '30% 60%' }}
   >
     <nav class="mt-7" aria-label="Jump to a year">
       <ul class="flex flex-wrap gap-2">
@@ -49,7 +49,7 @@ const years = [...new Set(entries.map((e) => e.data.year))]
     </nav>
   </PageHero>
 
-  <div class="container-page py-12 sm:py-16">
+  <div class="container-page py-6 sm:py-8">
     {
       years.map((y) => (
         <section id={`y${y.year}`} class="border-t border-white/25 py-10 first:border-0 sm:py-12 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-8">
@@ -63,7 +63,7 @@ const years = [...new Set(entries.map((e) => e.data.year))]
                   width={1100}
                   widths={[480, 800, 1100]}
                   sizes="(min-width: 1024px) 880px, 92vw"
-                  class:list={['w-full rounded-2xl object-cover', y.entries.length > 1 ? 'aspect-[16/10] md:aspect-[21/9]' : 'aspect-[16/10]']}
+                  class:list={['w-full rounded-2xl object-cover', y.entries.length > 1 ? 'aspect-[16/10] md:aspect-[37/20]' : 'aspect-[16/10]']}
                   style={y.photo.position && `object-position: ${y.photo.position}`}
                 />
                 <figcaption class="mt-2 text-white/75">{y.photo.caption}</figcaption>
@@ -71,8 +71,13 @@ const years = [...new Set(entries.map((e) => e.data.year))]
             )}
             {y.entries.map((e) => (
               <article class:list={['rounded-2xl p-6 text-ink sm:p-7', e.data.offseason ? 'bg-sakura' : 'bg-white']}>
-                <h3 class="text-3xl">{e.data.offseason ? 'Offseason' : 'Season'}</h3>
-                {e.data.robot && <p class="mt-1 text-xl">Robot: {e.data.robot}</p>}
+                <h3>
+                  <span class="block font-sans text-xl">
+                    {e.data.offseason ? 'Offseason' : 'Season'}
+                    {e.data.robot && <span class="sr-only">, robot:</span>}
+                  </span>
+                  {e.data.robot && <span class:list={['mt-1 block', e.data.offseason ? 'text-3xl' : 'text-4xl sm:text-5xl']}>{e.data.robot}</span>}
+                </h3>
                 {e.data.awards.length > 0 && (
                   <ul class="mt-4 space-y-1.5">
                     {e.data.awards.map((a) => (
@@ -83,7 +88,7 @@ const years = [...new Set(entries.map((e) => e.data.year))]
                     ))}
                   </ul>
                 )}
-                <p class="mt-4 text-lg text-slate">{e.data.body}</p>
+                <p class="mt-4 text-lg text-ink/85">{e.data.body}</p>
               </article>
             ))}
           </div>

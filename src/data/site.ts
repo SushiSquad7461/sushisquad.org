@@ -18,6 +18,28 @@ export const site = {
     closedMessage: 'Applications are currently closed and will reopen in June 2027.',
   },
 
+  /** The subteams on our application form. Shown in the Join section. */
+  subteams: ['Mechanical', 'Electrical', 'Programming', 'Design', 'Business', 'Imagery', 'Outreach', 'Strategy'],
+
+  /** What a year on the team looks like. From the mentor hub FAQ. */
+  year: [
+    {
+      months: 'January to April',
+      name: 'Season',
+      text: 'The new game is revealed. We design and build our robot, then compete. Up to five meetings a week.',
+    },
+    {
+      months: 'May to August',
+      name: 'Training',
+      text: 'New members learn the skills they need and new leaders settle in. About five hours a week.',
+    },
+    {
+      months: 'August to December',
+      name: 'Offseason',
+      text: 'We build and practice together, and usually go to two offseason competitions. About three meetings a week.',
+    },
+  ],
+
   email: {
     general: 'team@sushisquad.org',
     sponsorship: 'team7461@gmail.com',

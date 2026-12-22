@@ -3,7 +3,9 @@ import Icon from './Icon.astro';
 import { nav, site } from '../data/site';
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
-const isActive = (href: string) => !href.includes('#') && href === current;
+// Pages reached from Resources keep that menu item highlighted.
+const underResources = ['/programming-onboarding', '/ppe-resources', '/calendar', '/camps'];
+const isActive = (href: string) => href === current || (href === '/resources' && underResources.includes(current));
 const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 ---
 
@@ -22,7 +24,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
               href={item.href}
               {...external(item.href)}
               class:list={['text-lg tracking-wide uppercase transition hover:text-sky', isActive(item.href) ? 'text-sky' : 'text-white']}
-              aria-current={isActive(item.href) ? 'page' : undefined}
+              aria-current={item.href === current ? 'page' : undefined}
             >
               {item.label}
             </a>

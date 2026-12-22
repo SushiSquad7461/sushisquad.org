@@ -10,11 +10,11 @@ import teamRocket from '../assets/photos/2026-team-rocket-engine.jpg';
 import match2026 from '../assets/photos/2026-match.jpg';
 import pitRepair from '../assets/photos/2026-pit-repair.jpg';
 import shooting from '../assets/photos/2026-shooting.jpg';
-import outreachTent from '../assets/photos/2026-outreach-tent.jpg';
+import youthEvent from '../assets/photos/youth-event.jpg';
 import robotArt from '../assets/photos/2026-robot-art.jpg';
 import teamHangar from '../assets/photos/2026-team-hangar.jpg';
-import pitCode from '../assets/photos/2026-pit-code.jpg';
-import robotDisplay from '../assets/photos/2026-robot-display.jpg';
+import pitHoodies from '../assets/photos/2026-pit-hoodies.jpg';
+import pitWiring from '../assets/photos/pit-wiring.jpg';
 import team1 from '../assets/photos/team-1.jpg';
 
 // What the team does, each shown with a photo. The first one is the big one. Keep these short.
@@ -36,8 +36,8 @@ const work = [
   {
     title: 'We share',
     text: 'We bring our robots to community events so kids and families can see them up close and get into STEM.',
-    src: outreachTent,
-    alt: 'Visitors at the Sushi Squad tent at an outreach event',
+    src: youthEvent,
+    alt: 'A team member in a Sushi Squad hoodie running a field at a youth robotics competition',
     color: 'bg-sakura',
   },
 ];
@@ -55,29 +55,29 @@ const highlights = [
 
 // The first photo is shown at double size.
 const photos = [
-  { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba, our 2026 robot', position: '40% 50%' },
-  { src: teamHangar, alt: 'Team members in front of an aircraft hangar at an outreach event', position: '30% 85%' },
+  { src: pitWiring, alt: 'A team member in safety glasses working on a robot in the pit', position: '60% 50%' },
+  { src: pitHoodies, alt: 'Two members in white team hoodies in front of the Sushi Squad pit', position: '0% 50%' },
   { src: team1, alt: 'Team members watching matches from the stands', position: '70% 50%' },
-  { src: pitCode, alt: 'Team members working at laptops in the pit', position: '75% 60%' },
-  { src: robotDisplay, alt: 'Shiro Saba on display under a "For the benefit of Earth" mural', position: '40% 70%' },
+  { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba, our 2026 robot', position: '38% 40%' },
+  { src: teamHangar, alt: 'Team members in front of an aircraft hangar at an outreach event', position: '50% 85%' },
 ];
 
 const contacts = [
   { icon: 'instagram', label: '@sushisquad7461', detail: 'Follow us on Instagram', href: site.links.instagram },
   { icon: 'bag', label: 'shop.sushisquad.org', detail: 'Buy our merch', href: site.links.shop },
-  { icon: 'heart', label: 'Donate', detail: 'Support the team', href: site.links.donate },
+  { icon: 'calendar', label: 'Team calendar', detail: 'See where to find us next', href: '/calendar' },
 ] as const;
 const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi%20Squad`;
 ---
 
-<BaseLayout>
+<BaseLayout pattern={false}>
   <PageHero title="Sushi Squad 7461" titleLines={['Sushi Squad', '7461']} size="full">
-    <div slot="beside">
-      <p class="text-2xl leading-snug text-ink sm:text-3xl lg:text-[1.65rem]">
+    <div slot="beside" class="lg:flex lg:items-end lg:justify-between lg:gap-8">
+      <p class="max-w-[27ch] text-2xl leading-snug text-ink sm:text-3xl lg:text-[1.65rem]">
         A student-led FIRST Robotics Competition team from Redmond, Washington.
       </p>
-      <div class="mt-6 flex flex-wrap gap-4 lg:justify-end">
-        <a href="#about" class="btn">Learn more</a>
+      <div class="mt-6 flex shrink-0 flex-wrap gap-4 lg:mt-0">
+        <a href="#about" class="btn-solid">Learn more</a>
         <a href={site.links.donate} target="_blank" rel="noopener" class="btn">Donate</a>
         {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-solid">Join us!</a>}
       </div>
@@ -100,7 +100,7 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
   </PageHero>
 
   <!-- ABOUT: the most important section, so it gets the most room -->
-  <div class="bg-sakura text-ink">
+  <div class="bg-salmon text-ink">
     <section id="about" class="about-curve bg-black pt-16 pb-20 text-white sm:pt-24 sm:pb-28">
       <div class="container-page">
         <div class="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
@@ -112,11 +112,11 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
               season.
             </p>
             <p class="mt-6 max-w-[50ch] text-xl text-white/80">
-              Our members come from five different schools. The team is student led and runs on donations and
-              sponsorships.
+              Our members come from five different schools, and in a typical year there are 30 to 50 of us. The team is
+              student led and runs on donations and sponsorships.
             </p>
             <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <a href="#join" class="btn-solid">Join the team</a>
+              <a href="#join" class="btn-solid">How to join</a>
               <a href="/history" class="text-xl text-sky underline underline-offset-4 hover:text-white">Read our full history</a>
             </div>
           </div>
@@ -194,9 +194,58 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
       </div>
     </section>
 
+    <!-- JOIN -->
+    <section id="join" class="py-16 text-black sm:py-20">
+      <div class="container-page">
+        <div class="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div>
+            <h2 class="text-5xl sm:text-7xl">Join the team</h2>
+            <p class="mt-6 max-w-[38ch] text-2xl leading-snug sm:text-[1.7rem]">
+              Membership is open to all students in the greater Redmond area.
+              {site.recruiting.open ? ' Applications are open now!' : ` ${site.recruiting.closedMessage}`}
+            </p>
+            <p class="mt-8">
+              {
+                site.recruiting.open ? (
+                  <a href={site.recruiting.formUrl} class="btn">Apply to join</a>
+                ) : (
+                  <a href={`mailto:${site.email.general}?subject=Joining%20Sushi%20Squad`} class="btn">Ask about joining</a>
+                )
+              }
+            </p>
+            <p class="mt-8 max-w-[44ch] text-xl leading-snug">
+              Adults can help too. Our mentors work with us on everything from code to travel plans, and you don't need a
+              technical background.{' '}
+              <a href={site.links.mentorHub} target="_blank" rel="noopener" class="underline underline-offset-4 hover:no-underline">Become a mentor</a>
+            </p>
+          </div>
+          <div>
+            <h3 class="text-3xl">Pick a subteam</h3>
+            <ul class="mt-5 grid grid-cols-2 gap-x-6">
+              {site.subteams.map((t) => <li class="border-t-2 border-black py-3 font-brand text-2xl sm:text-[2rem]">{t}</li>)}
+            </ul>
+            <p class="mt-3 text-xl">Not sure yet? You can say so when you apply.</p>
+          </div>
+        </div>
+
+        <!-- What a year looks like -->
+        <ol class="mt-14 grid overflow-hidden rounded-[2rem] bg-black text-white sm:mt-16 lg:grid-cols-3" aria-label="A year on the team">
+          {
+            site.year.map((y) => (
+              <li class="border-white/25 p-7 not-first:border-t sm:p-8 lg:not-first:border-t-0 lg:not-first:border-l">
+                <p class="text-xl text-sky">{y.months}</p>
+                <h3 class="mt-1 text-4xl">{y.name}</h3>
+                <p class="mt-3 text-xl leading-snug text-white/85">{y.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
     <!-- CONTACT: above sponsors, since reaching us matters more -->
-    <section id="contact" class="py-16 sm:py-20">
-      <div class="container-page grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+    <section id="contact" class="bg-sakura py-16 sm:py-20">
+      <div class="container-page grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
           <h2 class="text-5xl sm:text-7xl">Contact us</h2>
           <p class="mt-5 text-xl sm:text-2xl">Questions, ideas or an event you'd like us at? Send us an email.</p>
@@ -206,41 +255,24 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
           >
             {site.email.general}
           </a>
-          <ul class="mt-10 flex flex-wrap gap-x-10 gap-y-5">
-            {
-              contacts.map((c) => (
-                <li>
-                  <a href={c.href} target="_blank" rel="noopener" class="group flex items-center gap-3">
-                    <span class="grid size-12 shrink-0 place-items-center rounded-full bg-black text-sky transition group-hover:bg-sky group-hover:text-black">
-                      <Icon name={c.icon} size={22} />
-                    </span>
-                    <span class="leading-tight">
-                      <span class="block text-xl group-hover:underline">{c.label}</span>
-                      <span class="block text-slate">{c.detail}</span>
-                    </span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
         </div>
-
-        <div id="join" class="scroll-mt-24 self-center rounded-[2rem] bg-salmon p-7 text-black sm:p-9">
-          <h3 class="text-4xl sm:text-5xl">Join the team</h3>
-          <p class="mt-4 text-xl leading-snug sm:text-2xl">
-            Membership is open to all students in the greater Redmond area.
-            {site.recruiting.open ? ' Applications are open now!' : ` ${site.recruiting.closedMessage}`}
-          </p>
-          <p class="mt-7">
-            {
-              site.recruiting.open ? (
-                <a href={site.recruiting.formUrl} class="btn">Apply to join</a>
-              ) : (
-                <a href={`mailto:${site.email.general}?subject=Joining%20Sushi%20Squad`} class="btn">Ask about joining</a>
-              )
-            }
-          </p>
-        </div>
+        <ul>
+          {
+            contacts.map((c) => (
+              <li class="border-ink/25 not-first:border-t">
+                <a href={c.href} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} class="group flex items-center gap-5 py-4">
+                  <span class="grid size-14 shrink-0 place-items-center rounded-full bg-black text-sky transition group-hover:bg-sky group-hover:text-black">
+                    <Icon name={c.icon} size={26} />
+                  </span>
+                  <span class="leading-tight">
+                    <span class="block text-2xl group-hover:underline">{c.label}</span>
+                    <span class="block text-lg text-slate">{c.detail}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
@@ -253,17 +285,31 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
           <div class="max-w-2xl">
             <h2 class="text-5xl sm:text-7xl">Sponsors</h2>
             <p class="mt-5 text-xl leading-snug sm:text-2xl">
-              We are incredibly grateful to the organizations that keep our team running.
+              We are incredibly grateful to the organizations that keep our team running. If yours would like to join
+              them, send us an email and we'll take it from there.
             </p>
           </div>
           <a href={sponsorMail} class="btn">Become a sponsor</a>
         </div>
         <Sponsors />
-        <p class="rounded-2xl bg-sky px-6 py-5 text-xl leading-snug text-black sm:px-8">
-          Ordering parts from <a href="https://www.fabworks.com/" target="_blank" rel="noopener" class="underline underline-offset-4">Fabworks</a>?
-          Use code <strong>FRC7461</strong> at checkout. Fabworks will donate a percentage of all orders using this code
-          to our team.
-        </p>
+        <h3 class="border-t-2 border-ink pt-9 text-3xl">Other ways to support us</h3>
+        <ul class="mt-6 grid gap-5 text-black md:grid-cols-2">
+          <li class="flex flex-col items-start rounded-[2rem] bg-salmon p-7 sm:p-8">
+            <h4 class="font-brand text-3xl sm:text-4xl">Donate</h4>
+            <p class="mt-3 mb-6 text-xl leading-snug">
+              Give through PayPal, or through Benevity if your employer uses it.
+            </p>
+            <a href={site.links.donate} target="_blank" rel="noopener" class="btn mt-auto">Donate with PayPal</a>
+          </li>
+          <li class="flex flex-col items-start rounded-[2rem] bg-sky p-7 sm:p-8">
+            <h4 class="font-brand text-3xl sm:text-4xl">Order parts from Fabworks</h4>
+            <p class="mt-3 mb-6 text-xl leading-snug">
+              Use code <strong>FRC7461</strong> at checkout. Fabworks will donate a percentage of all orders using this
+              code to our team.
+            </p>
+            <a href="https://www.fabworks.com/" target="_blank" rel="noopener" class="btn mt-auto">Go to Fabworks</a>
+          </li>
+        </ul>
       </div>
     </section>
   </div>

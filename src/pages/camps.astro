@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import LinkCards from '../components/LinkCards.astro';
 import { site } from '../data/site';
 import tent from '../assets/photos/2026-outreach-tent.jpg';
 ---
@@ -14,4 +15,15 @@ import tent from '../assets/photos/2026-outreach-tent.jpg';
       </a>
     </p>
   </PageHero>
+  <section class="container-page py-10 sm:py-14">
+    <h2 class="mb-6 text-4xl">While you wait</h2>
+    <LinkCards
+      color="bg-sky"
+      items={[
+        { label: 'Learn robot programming', desc: 'A free introduction to Java, Git and WPILib for anyone', href: '/programming-onboarding' },
+        { label: 'See us at an event', desc: 'Our team calendar lists events and competitions', href: '/calendar' },
+        { label: 'Invite us', desc: 'Running an event? Email us and we can talk about it', href: `mailto:${site.email.general}` },
+      ]}
+    />
+  </section>
 </BaseLayout>

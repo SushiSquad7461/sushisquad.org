@@ -1,0 +1,33 @@
+---
+/** A grid of link cards. Links that leave the site open in a new tab and get an arrow. */
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { label: string; desc: string; href: string }[];
+  /** Card color, e.g. `bg-sky`. */
+  color?: string;
+  columns?: 2 | 3;
+}
+const { items, color = 'bg-white', columns = 3 } = Astro.props;
+const isExternal = (href: string) => href.startsWith('http');
+---
+
+<ul class:list={['grid gap-4 sm:grid-cols-2 sm:gap-5', columns === 3 && 'lg:grid-cols-3']}>
+  {
+    items.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          {...(isExternal(item.href) ? { target: '_blank', rel: 'noopener' } : {})}
+          class:list={['group flex h-full flex-col rounded-2xl p-6 text-black transition duration-300 hover:-translate-y-1', color]}
+        >
+          <span class="flex items-start justify-between gap-4">
+            <span class="font-brand text-2xl leading-tight underline-offset-4 group-hover:underline sm:text-3xl">{item.label}</span>
+            <Icon name={isExternal(item.href) ? 'external' : 'arrow-right'} size={22} class="mt-1 shrink-0" />
+          </span>
+          <span class="mt-2 text-xl leading-snug">{item.desc}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

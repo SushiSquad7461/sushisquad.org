@@ -17,10 +17,10 @@ const { title, description, photo } = Astro.props.frontmatter;
 
 <BaseLayout title={title} description={description}>
   <PageHero title={title} subtitle={description} photo={photo && photos[photo]} />
-  <section class="py-14 sm:py-20">
+  <section class="py-10 sm:py-14">
     <div class="container-page">
       <article
-        class="prose prose-xl mx-auto max-w-3xl rounded-2xl bg-white px-6 py-10 text-ink sm:px-12 sm:py-14 prose-headings:font-brand prose-headings:font-normal prose-h2:text-4xl prose-h3:text-2xl prose-p:text-slate prose-li:text-slate prose-a:text-sky-ink prose-a:underline-offset-4 prose-strong:text-ink prose-code:rounded prose-code:bg-sakura/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:text-ink prose-code:before:content-none prose-code:after:content-none prose-img:rounded-2xl"
+        class="prose prose-xl mx-auto max-w-3xl rounded-2xl bg-white px-6 py-10 text-ink sm:px-12 sm:py-14 prose-headings:font-brand prose-headings:font-normal prose-headings:text-ink prose-h2:text-4xl prose-h3:text-2xl prose-p:text-slate prose-li:text-slate prose-a:text-sky-ink prose-a:underline-offset-4 prose-strong:text-ink prose-code:rounded prose-code:bg-sakura/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:text-ink prose-code:before:content-none prose-code:after:content-none prose-img:rounded-2xl"
       >
         <slot />
       </article>

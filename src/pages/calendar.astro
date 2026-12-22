@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
-import stands from '../assets/photos/team-1.jpg';
+import pitCrew from '../assets/photos/pit-crew.jpg';
 ---
 
 <BaseLayout title="Calendar" description="Sushi Squad's team calendar, in case you need to know when events and meetings are!">
-  <PageHero title="Calendar" subtitle="Meetings, events and competitions." photo={{ src: stands, alt: 'Team members watching matches from the stands' }}>
+  <PageHero title="Calendar" subtitle="Meetings, events and competitions." photo={{ src: pitCrew, alt: 'Team members in white Sushi Squad hoodies in the pit at a competition', position: '50% 40%' }}>
     <p class="mt-8">
       <a href={site.links.calendar} target="_blank" rel="noopener" class="btn">
         <Icon name="calendar" size={20} /> Open in Google Calendar
@@ -15,7 +15,7 @@ import stands from '../assets/photos/team-1.jpg';
     </p>
   </PageHero>
 
-  <section class="py-12 sm:py-16">
+  <section class="py-8 sm:py-10">
     <div class="container-page">
       <div class="relative overflow-hidden rounded-2xl bg-white text-ink">
       {/* Google's calendar can take a few seconds; this sits behind it until it has loaded. */}
@@ -23,8 +23,19 @@ import stands from '../assets/photos/team-1.jpg';
       <iframe
         src={site.links.calendar}
         title="Sushi Squad team calendar"
-        class="relative h-[75vh] min-h-[32rem] w-full border-0"></iframe>
+        loading="lazy"
+        class="relative hidden h-[75vh] min-h-[32rem] w-full border-0 sm:block"></iframe>
+      {/* A month grid is too small to read on phones, so they get a list of events. */}
+      <iframe
+        src={`${site.links.calendar}&mode=AGENDA`}
+        title="Sushi Squad upcoming events"
+        loading="lazy"
+        class="relative h-[26rem] w-full border-0 sm:hidden"></iframe>
       </div>
+      <p class="mt-5 text-xl text-white/85">
+        Nothing coming up? Follow us on{' '}
+        <a href={site.links.instagram} target="_blank" rel="noopener" class="text-sky underline underline-offset-4 hover:text-white">Instagram</a> for news.
+      </p>
     </div>
   </section>
 </BaseLayout>

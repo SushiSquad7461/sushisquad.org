@@ -1,11 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import robotArt from '../assets/photos/2026-robot-art.jpg';
+import LinkCards from '../components/LinkCards.astro';
+import robotDisplay from '../assets/photos/2026-robot-display.jpg';
 ---
 
 <BaseLayout title="Page not found">
-  <PageHero title="Page not found" subtitle="We couldn't find that page. It may have moved." photo={{ src: robotArt, alt: 'The hand-painted side panel of Shiro Saba, our 2026 robot' }}>
+  <PageHero title="Page not found" subtitle="We couldn't find that page. It may have moved." photo={{ src: robotDisplay, alt: 'Shiro Saba, our 2026 robot, in front of a mural of Earth', position: '40% 90%' }}>
     <p class="mt-8"><a href="/" class="btn">Back to home</a></p>
   </PageHero>
+  <section class="container-page py-10 sm:py-14">
+    <h2 class="mb-6 text-4xl">Try one of these</h2>
+    <LinkCards
+      color="bg-sky"
+      items={[
+        { label: 'About the team', desc: 'Who we are and what we do', href: '/#about' },
+        { label: 'History', desc: 'Every season, robot and award since 2019', href: '/history' },
+        { label: 'Resources', desc: 'Guides, team links and documentation', href: '/resources' },
+      ]}
+    />
+  </section>
 </BaseLayout>
