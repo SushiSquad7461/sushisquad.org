@@ -10,7 +10,7 @@ description: How to make face shields with common robotics materials.
 
 ![Polycarbonate sheets](../assets/ppe/1.jpg)
 
-Just four 12 × 24 polycarbonate sheets will be enough to create 6 sets of PPE. Our recommended source for polycarbonate is [here](https://www.robosource.net/covid-plastic-sheets/455-030-12-24-polycarbonate-sheet-coronavirus-face-shields-1-32.html).
+Just four 12 × 24 inch polycarbonate sheets, 1/32 inch thick, will be enough to create 6 sets of PPE. Hardware stores and online plastics suppliers sell them.
 
 ### Zip ties
 
