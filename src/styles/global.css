@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Brand fonts (self-hosted from /public/fonts) */
+@font-face {
+  font-family: 'Mohave';
+  src: url('/fonts/Mohave-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mohave';
+  src: url('/fonts/Mohave-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mohave';
+  src: url('/fonts/Mohave-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sushi Sans';
+  src: url('/fonts/Sushi-Sans.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  /* Only the characters the font really has. Its hyphen, apostrophe and others are blank, so those fall back to Mohave. */
+  unicode-range: U+20-21, U+23-26, U+28-2A, U+2E, U+30-39, U+40-5A, U+5E, U+61-7A, U+A0;
+}
+
+@theme {
+  /* Mohave carries all running text and the nav; Sushi Sans is for headings and the wordmark. */
+  --font-sans: 'Mohave', ui-sans-serif, system-ui, sans-serif;
+  --font-brand: 'Sushi Sans', 'Mohave', ui-sans-serif, sans-serif;
+
+  /* One corner radius for cards and photos (`rounded-card`) */
+  --radius-card: 1.75rem;
+
+  /* Brand palette, carried over from the original site */
+  --color-salmon: #ff729f; /* hero pink */
+  --color-sky: #56cbf9; /* curves, buttons, links */
+  --color-sakura: #fcd6f6; /* maki pink */
+  --color-mint: #81f4e1;
+  --color-ink: #212122; /* text on white */
+  --color-slate: #4f4f4f; /* muted text, button hover */
+  --color-sky-ink: #0a7fae; /* sky dark enough for links on white */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-black font-sans text-lg leading-relaxed text-white antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-brand leading-tight font-normal text-balance;
+  }
+  p,
+  li,
+  dd,
+  figcaption {
+    @apply text-pretty;
+  }
+  ::selection {
+    @apply bg-sky text-black;
+  }
+  :focus-visible {
+    /* Two-tone ring: the black shows on pink, blue and white, the white shows on black. */
+    outline: 3px solid #000;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px #fff;
+  }
+}
+
+/* The tiled sushi pattern on black that sat behind the original site. */
+@utility bg-sushi {
+  background-color: #000;
+  background-image: url('/images/maki-pattern.svg');
+  background-size: 150px auto;
+  background-repeat: repeat;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+/* The sakura outline around large photos. */
+@utility photo-ring {
+  box-shadow: 0 0 0 6px var(--color-sakura);
+}
+
+/* Black pill with a sky outline: the original hero button. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-sky bg-black px-8 py-3 text-xl text-sky transition duration-300 hover:border-black hover:bg-slate hover:text-white;
+}
+
+/* Sky-filled variant, for the one action that matters most in a section. */
+@utility btn-solid {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-sky bg-sky px-8 py-3 text-xl text-black transition duration-300 hover:border-black hover:bg-black hover:text-sky;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

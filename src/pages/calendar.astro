@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import YearStrip from '../components/YearStrip.astro';
+import { site } from '../data/site';
+import pitCrew from '../assets/photos/pit-crew.jpg';
+---
+
+<BaseLayout title="Calendar" description="Sushi Squad's team calendar, in case you need to know when events and meetings are!">
+  <PageHero title="Calendar" subtitle="Meetings, events and competitions." photo={{ src: pitCrew, alt: 'Team members in white Sushi Squad hoodies in the pit at a competition', position: '50% 40%' }}>
+    <p class="mt-8">
+      <a href={site.links.calendar} target="_blank" rel="noopener" class="btn">
+        <Icon name="calendar" size={20} /> Open in Google Calendar
+      </a>
+    </p>
+  </PageHero>
+
+  <section class="py-8 sm:py-10">
+    <div class="container-page">
+      <h2 class="mb-6 text-4xl">Our year</h2>
+      <YearStrip class="bg-sakura text-black" accent="text-black" />
+      {/* Folded away because Google shows a big blank box whenever nothing is scheduled. */}
+      <details class="group mt-8 overflow-hidden rounded-card bg-white text-black">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 font-brand text-2xl sm:px-8 sm:text-3xl">
+          See scheduled events
+          <Icon name="chevron-right" size={28} class="shrink-0 transition group-open:rotate-90" />
+        </summary>
+        <iframe
+          src={`${site.links.calendar}&mode=AGENDA`}
+          title="Scheduled Sushi Squad events"
+          loading="lazy"
+          class="h-[28rem] w-full border-0"></iframe>
+      </details>
+      <p class="mt-6 text-xl leading-snug">
+        For the latest news, follow us on{' '}
+        <a href={site.links.instagram} target="_blank" rel="noopener" class="text-sky underline underline-offset-4 hover:text-white">Instagram</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

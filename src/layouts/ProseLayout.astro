@@ -1,0 +1,29 @@
+---
+/** Layout for Markdown pages in src/pages/*.md. Set `title`, `description` and optionally `photo` in front matter. */
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import pitCode from '../assets/photos/2026-pit-code.jpg';
+
+// Photos a page can pick with `photo:` in its front matter.
+const photos = {
+  code: { src: pitCode, alt: 'Team members working on robot code in the pit in 2026' },
+};
+
+interface Props {
+  frontmatter: { title: string; description?: string; photo?: keyof typeof photos };
+}
+const { title, description, photo } = Astro.props.frontmatter;
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHero title={title} subtitle={description} photo={photo && photos[photo]} />
+  <section class="py-10 sm:py-14">
+    <div class="container-page">
+      <article
+        class="prose prose-xl mx-auto max-w-3xl rounded-card bg-white px-6 py-10 text-ink sm:px-12 sm:py-14 prose-headings:font-brand prose-headings:font-normal prose-headings:text-ink prose-h2:text-4xl prose-h3:text-2xl prose-p:leading-[1.55] prose-p:text-ink/85 prose-li:leading-[1.55] prose-li:text-ink/85 prose-a:text-sky-ink prose-a:underline-offset-4 prose-strong:text-ink prose-code:rounded prose-code:bg-sakura/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:text-ink prose-code:before:content-none prose-code:after:content-none prose-img:rounded-card"
+      >
+        <slot />
+      </article>
+    </div>
+  </section>
+</BaseLayout>

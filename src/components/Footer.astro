@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+const links = [
+  { label: 'Calendar', href: '/calendar' },
+  { label: 'Parent hub', href: '/parents' },
+  { label: 'Mentor hub', href: '/mentors' },
+  { label: 'Donate', href: site.links.donate },
+];
+---
+
+<footer class="border-t-4 border-sky bg-black text-white">
+  <div class="container-page flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
+    <div class="flex items-center gap-4">
+      <img src="/tamago.svg" alt="" width="60" height="30" class="h-8 w-auto" />
+      <p class="leading-snug text-white/80">© {year} Sushi Squad<br />{site.team}</p>
+    </div>
+
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg tracking-wide uppercase">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="hover:text-sky" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-5">
+      <a href={`mailto:${site.email.general}`} class="hover:text-sky" aria-label="Email us"><Icon name="mail" size={24} /></a>
+      <a href={site.links.instagram} target="_blank" rel="noopener" class="hover:text-sky" aria-label="Instagram"><Icon name="instagram" size={24} /></a>
+      <a href={site.links.github} target="_blank" rel="noopener" class="hover:text-sky" aria-label="GitHub"><Icon name="github" size={24} /></a>
+      <span class="ml-2 font-brand text-xl text-salmon">See you at worlds!</span>
+    </div>
+  </div>
+</footer>

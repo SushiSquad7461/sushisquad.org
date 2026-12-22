@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+import { nav, site } from '../data/site';
+
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+// Pages reached from Resources keep that menu item highlighted.
+const underResources = ['/programming-onboarding', '/ppe-resources', '/calendar', '/camps'];
+const isActive = (href: string) => href === current || (href === '/resources' && underResources.includes(current));
+const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+---
+
+<header class="sticky top-0 z-50 bg-black text-white">
+  <nav class="container-page flex h-16 items-center justify-between gap-6" aria-label="Main">
+    <a href="/" class="group flex items-center gap-4">
+      <img src="/tamago.svg" alt="" width="60" height="30" class="h-8 w-auto transition group-hover:-rotate-6" />
+      <span class="font-brand text-2xl leading-none">Sushi Squad 7461</span>
+    </a>
+
+    <ul class="hidden items-center gap-5 lg:flex xl:gap-7">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              {...external(item.href)}
+              class:list={['text-lg tracking-wide uppercase transition hover:text-sky', isActive(item.href) ? 'text-sky' : 'text-white']}
+              aria-current={item.href === current ? 'page' : undefined}
+            >
+              {item.label}
+              {item.href.startsWith('http') && <Icon name="external" size={16} class="ml-1 inline align-[-1px]" />}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={site.links.donate} target="_blank" rel="noopener" class="block rounded-full bg-sky px-5 py-1 text-lg tracking-wide text-black uppercase transition hover:bg-white">
+          Donate
+        </a>
+      </li>
+    </ul>
+
+    <button
+      type="button"
+      class="-mr-2 rounded-full p-2 text-white hover:text-sky lg:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      data-menu-toggle
+    >
+      <span class="sr-only" data-menu-label>Open menu</span>
+      <Icon name="menu" size={28} class="menu-open" />
+      <Icon name="close" size={28} class="menu-close hidden" />
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t-4 border-sky lg:hidden" data-menu>
+    <ul class="container-page flex flex-col py-3">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              {...external(item.href)}
+              class:list={['block py-3 text-xl tracking-wide uppercase hover:text-sky', isActive(item.href) && 'text-sky']}
+              aria-current={item.href === current ? 'page' : undefined}
+            >
+              {item.label}
+              {item.href.startsWith('http') && <Icon name="external" size={16} class="ml-1 inline align-[-1px]" />}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={site.links.donate} target="_blank" rel="noopener" class="my-3 inline-block rounded-full bg-sky px-7 py-2 text-xl tracking-wide text-black uppercase">
+          Donate
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      const label = toggle.querySelector('[data-menu-label]');
+      if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+      toggle.querySelector('.menu-open')?.classList.toggle('hidden', open);
+      toggle.querySelector('.menu-close')?.classList.toggle('hidden', !open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+</script>

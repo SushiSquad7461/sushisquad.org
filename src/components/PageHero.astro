@@ -1,0 +1,117 @@
+---
+/**
+ * The pink hero from the original site, with a thick sky-blue curve sweeping across the bottom.
+ * `full` (home page) sets the title huge, one line per `titleLines` entry.
+ *   The `beside` slot sits next to the last title line; the default slot sits under the title.
+ * `compact` (inner pages) puts the title, subtitle and default slot on the left and a photo on the right.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  size?: 'full' | 'compact';
+  /** Full size only: break the title onto these lines. */
+  titleLines?: string[];
+  /** Compact size only: a photo for the right side. */
+  photo?: { src: ImageMetadata; alt: string; position?: string };
+}
+const { title, subtitle, size = 'compact', titleLines, photo } = Astro.props;
+const full = size === 'full';
+// Short titles can be set bigger without running into the photo.
+const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
+---
+
+<section class:list={['hero-curve bg-salmon', full ? 'is-full' : 'is-compact']}>
+  {
+    full ? (
+      <div class="container-page pt-10 sm:pt-12">
+        <div class="relative">
+          <h1 class="title-full text-white uppercase" aria-label={title}>
+            {(titleLines ?? [title]).map((line) => (
+              <span class="block" aria-hidden="true">
+                {line}
+              </span>
+            ))}
+          </h1>
+          {/* Sits beside the last (short) title line on large screens, under the title on small ones. */}
+          <div class="mt-8 lg:absolute lg:right-0 lg:bottom-2 lg:mt-0 lg:w-[62%]">
+            <slot name="beside" />
+          </div>
+        </div>
+        <slot />
+      </div>
+    ) : (
+      <div class="container-page grid items-center gap-10 pt-10 sm:pt-12 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+        <div class="text-ink">
+          <h1 class:list={['title-compact text-white uppercase', longWord && 'is-long']}>{title}</h1>
+          {subtitle && <p class="mt-5 max-w-[40ch] text-xl leading-snug sm:text-2xl">{subtitle}</p>}
+          <slot />
+        </div>
+        {photo && (
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={1000}
+            widths={[480, 720, 1000]}
+            sizes="(min-width: 1024px) 500px, 92vw"
+            class="photo-ring aspect-[16/10] w-full rounded-card object-cover"
+            style={photo.position && `object-position: ${photo.position}`}
+            loading="eager"
+          />
+        )}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  /* Big enough that "Sushi Squad" nearly fills the line at every width. */
+  .title-full {
+    font-size: clamp(2.75rem, 13.6vw, 10.9rem);
+    line-height: 0.9;
+  }
+  .title-full,
+  .title-compact {
+    /* White on the pink is hard to read on its own; the black edge makes the letters stand out. */
+    text-shadow: max(3px, 0.035em) max(3px, 0.035em) 0 #000;
+  }
+  .title-compact {
+    font-size: clamp(3rem, 6.4vw, 5.75rem);
+    line-height: 0.95;
+  }
+  .title-compact.is-long {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  /*
+   * The sweeping curve: a wide bottom-left radius plus a thick sky border. The bottom padding is
+   * sized so the curve always passes below the photo instead of cutting into it.
+   */
+  .hero-curve {
+    --curve: 110px;
+    border-bottom: 24px solid var(--color-sky);
+    border-bottom-left-radius: 100% var(--curve);
+    padding-bottom: 5rem;
+  }
+  @media (min-width: 640px) {
+    .hero-curve {
+      --curve: 220px;
+      border-bottom-width: 40px;
+      padding-bottom: 8rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-curve {
+      --curve: 240px;
+      border-bottom-width: 56px;
+      padding-bottom: 7.5rem;
+    }
+    /* Inner pages get a shallower curve so their content starts sooner. */
+    .hero-curve.is-compact {
+      --curve: 190px;
+      border-bottom-width: 48px;
+      padding-bottom: 5.5rem;
+    }
+  }
+</style>
