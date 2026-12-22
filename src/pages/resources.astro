@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { Image } from 'astro:assets';
+import Icon from '../components/Icon.astro';
 import LinkCards from '../components/LinkCards.astro';
 import { site } from '../data/site';
 import pitLaptops from '../assets/photos/2026-pit-laptops.jpg';
@@ -27,10 +28,12 @@ const groups = [
       { label: 'Mentor hub', desc: 'For prospective, onboarding and current mentors', href: site.links.mentorHub },
     ],
   },
+] as const;
+
+// Shown as plain lists under the cards.
+const lists = [
   {
     title: 'Follow our work',
-    color: 'bg-salmon',
-    columns: 2,
     items: [
       { label: 'GitHub', desc: 'Our robot code and projects', href: site.links.github },
       { label: 'Instagram', desc: 'Behind the scenes from the shop and competitions', href: site.links.instagram },
@@ -38,15 +41,13 @@ const groups = [
   },
   {
     title: 'Archive',
-    color: 'bg-white',
-    columns: 3,
     items: [
       { label: 'PPE resources', desc: 'How to build face shields with robotics materials', href: '/ppe-resources' },
       { label: '2019 documentation', desc: 'Our first-season documentation release on Chief Delphi', href: 'https://www.chiefdelphi.com/t/team-7461-documentation-release/360456' },
       { label: 'Kitbot on Steroids – 2020', desc: 'Our upgraded kitbot design on Chief Delphi', href: 'https://www.chiefdelphi.com/t/team-7461-kitbot-on-steroids-2020-edition/369079' },
     ],
   },
-] as const;
+];
 ---
 
 <BaseLayout title="Resources" description="Onboarding, safety, documentation and other resources from Sushi Squad 7461.">
@@ -69,5 +70,31 @@ const groups = [
         </section>
       ))
     }
+    <div class="grid gap-x-14 gap-y-12 lg:grid-cols-2">
+      {
+        lists.map((l) => (
+          <section>
+            <h2 class="mb-4 text-4xl">{l.title}</h2>
+            <ul>
+              {l.items.map((item) => (
+                <li class="border-t border-white/30">
+                  <a
+                    href={item.href}
+                    {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+                    class="group flex items-start justify-between gap-6 py-4"
+                  >
+                    <span>
+                      <span class="block text-2xl text-sky underline-offset-4 group-hover:underline">{item.label}</span>
+                      <span class="block text-xl leading-snug text-white/85">{item.desc}</span>
+                    </span>
+                    <Icon name={item.href.startsWith('http') ? 'external' : 'arrow-right'} size={22} class="mt-1.5 shrink-0 text-sky" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
   </div>
 </BaseLayout>

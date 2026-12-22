@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import YearStrip from '../components/YearStrip.astro';
 import { site } from '../data/site';
 import teamHangar from '../assets/photos/2026-team-hangar.jpg';
 ---
@@ -17,7 +18,10 @@ import teamHangar from '../assets/photos/2026-team-hangar.jpg';
 
   <section class="py-8 sm:py-10">
     <div class="container-page">
-      <p class="mb-6 text-2xl leading-snug">
+      <h2 class="mb-6 text-4xl">Our year</h2>
+      <YearStrip class="bg-sakura text-black" accent="text-black" />
+      <h2 class="mt-12 text-4xl">Upcoming events</h2>
+      <p class="mt-3 mb-6 text-xl leading-snug">
         Nothing coming up? Follow us on{' '}
         <a href={site.links.instagram} target="_blank" rel="noopener" class="text-sky underline underline-offset-4 hover:text-white">Instagram</a> for news.
       </p>
@@ -27,7 +31,7 @@ import teamHangar from '../assets/photos/2026-team-hangar.jpg';
         <iframe
           src={`${site.links.calendar}&mode=AGENDA`}
           title="Upcoming Sushi Squad events"
-          class="relative h-[26rem] w-full border-0"></iframe>
+          class="relative h-80 w-full border-0"></iframe>
       </div>
     </div>
   </section>

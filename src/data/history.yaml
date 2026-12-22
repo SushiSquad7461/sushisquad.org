@@ -29,11 +29,10 @@
   body: >-
     A huge rebuilding season. We worked on our technical abilities and trained over 20 new members. We built two
     offseason robots: Shopping Cart, our in-season robot stripped down to just a drivetrain and a hatch mechanism, and
-    Doggo.
+    Doggo, which also played at Robot Rewind.
   results:
     - { event: Peak Performance, result: 'Semifinals with Shopping Cart, 3rd pick of Alliance 3' }
     - { event: "Washington Girls' Generation", result: 'Finals with Doggo, 2nd pick of Alliance 1' }
-    - { event: Robot Rewind, result: Competed with Doggo }
 
 - id: 2020
   title: '2020'
@@ -74,7 +73,6 @@
   results:
     - { event: Glacier Peak, result: 'Ranked 2nd, finalist as captain of Alliance 2' }
     - { event: SunDome, result: 'Ranked 3rd, finalist as captain of Alliance 2' }
-    - { event: Pacific Northwest District Championship, result: Competed }
 
 - id: 2022-offseason
   title: 2022 Offseason
@@ -82,9 +80,8 @@
   offseason: true
   body: >-
     The biggest W in the PNW. We gained so many new members, and raised funds for our team by selling our merch at the
-    Summer and Winter Fests.
+    Summer and Winter Fests. We also played at Washington Girls' Generation.
   results:
-    - { event: "Washington Girls' Generation", result: Competed }
     - { event: PNW Block Party, result: 'Quarterfinals, 1st pick of Alliance 8' }
 
 - id: 2023
@@ -117,19 +114,18 @@
   awards: ["Dean's List Finalist, Anuj K"]
   body: >-
     A season of solid competition and major individual recognition. Anuj K was named a Dean's List Finalist at the
-    Pacific Northwest District Championship and represented our team at the FIRST Championship.
+    Pacific Northwest District Championship and represented our team at the FIRST Championship. We also played at Sammamish.
   results:
     - { event: Bonney Lake, result: 'Playoffs, 2nd pick of Alliance 3' }
-    - { event: Sammamish, result: Competed }
 
 - id: 2024-offseason
   title: 2024 Offseason
   year: 2024
   offseason: true
   body: >-
-    We got valuable match experience and tested new strategies against strong PNW teams.
+    We got valuable match experience and tested new strategies against strong PNW teams at PNW Block Party and
+    Bordie In Show.
   results:
-    - { event: PNW Block Party, result: Competed }
     - { event: Bordie In Show, result: 'Playoffs, 2nd pick of Alliance 2' }
 
 - id: 2025
@@ -141,7 +137,6 @@
     We rebuilt nearly 50% of our member base, joined the Bellevue Alliance and expanded our outreach. We started our
     very first CAD reviews with a team all the way from California, and were even featured on a Mexican team's podcast!
   results:
-    - { event: Glacier Peak, result: Competed }
     - { event: Bonney Lake, result: 'Ranked 8th, captain of Alliance 5 in the playoffs' }
 
 - id: 2025-offseason
@@ -149,9 +144,8 @@
   year: 2025
   offseason: true
   body: >-
-    We focused on competing and getting ready for the upcoming season.
+    We focused on competing and getting ready for the upcoming season, starting with Bordie at Sea.
   results:
-    - { event: Bordie at Sea, result: Competed }
     - { event: "Washington Girls' Generation", result: 'Playoffs, 2nd pick of Alliance 3' }
 
 - id: 2026

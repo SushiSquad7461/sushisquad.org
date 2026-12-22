@@ -26,7 +26,7 @@ export const site = {
     {
       months: 'January to April',
       name: 'Season',
-      text: 'The new game is revealed. We design and build our robot, then compete. Up to five meetings a week.',
+      text: 'The new game is revealed. We design and build our robot, then compete. Up to five meetings\u00a0a\u00a0week.',
     },
     {
       months: 'May to August',
@@ -36,7 +36,7 @@ export const site = {
     {
       months: 'August to December',
       name: 'Offseason',
-      text: 'We build and practice together, and usually go to two offseason competitions. About three meetings a week.',
+      text: 'We build and practice together, and usually go to two offseason competitions. About three meetings\u00a0a\u00a0week.',
     },
   ],
 
@@ -63,9 +63,9 @@ export const site = {
 export const nav = [
   { label: 'About', href: '/#about' },
   { label: 'Join', href: '/#join' },
-  { label: 'Shop', href: site.links.shop },
-  { label: 'Sponsors', href: '/#sponsors' },
   { label: 'History', href: '/history' },
   { label: 'Resources', href: '/resources' },
   { label: 'Contact', href: '/#contact' },
+  { label: 'Sponsors', href: '/#sponsors' },
+  { label: 'Shop', href: site.links.shop },
 ];

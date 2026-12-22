@@ -1,0 +1,26 @@
+---
+/** What a year on the team looks like. Data: `year` in src/data/site.ts */
+import { site } from '../data/site';
+
+interface Props {
+  /** Colors for the panel, e.g. `bg-black text-white`. */
+  class?: string;
+  /** Color for the months. */
+  accent?: string;
+}
+const { class: className = 'bg-black text-white', accent = 'text-sky' } = Astro.props;
+---
+
+<ol class:list={['grid overflow-hidden rounded-card lg:grid-cols-3', className]} aria-label="A year on the team">
+  {
+    site.year.map((y) => (
+      <li class="border-current/25 px-6 py-5 not-first:border-t sm:p-8 lg:not-first:border-t-0 lg:not-first:border-l">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 lg:block">
+          <p class:list={['order-last text-xl', accent]}>{y.months}</p>
+          <h3 class="text-3xl sm:text-4xl lg:mt-1">{y.name}</h3>
+        </div>
+        <p class="mt-2 text-xl leading-snug sm:mt-3">{y.text}</p>
+      </li>
+    ))
+  }
+</ol>

@@ -58,7 +58,13 @@
   h1,
   h2,
   h3 {
-    @apply font-brand leading-tight font-normal;
+    @apply font-brand leading-tight font-normal text-balance;
+  }
+  p,
+  li,
+  dd,
+  figcaption {
+    @apply text-pretty;
   }
   ::selection {
     @apply bg-sky text-black;

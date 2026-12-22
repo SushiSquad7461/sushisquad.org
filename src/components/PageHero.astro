@@ -19,6 +19,8 @@ interface Props {
 }
 const { title, subtitle, size = 'compact', titleLines, photo } = Astro.props;
 const full = size === 'full';
+// Short titles can be set bigger without running into the photo.
+const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
 ---
 
 <section class:list={['hero-curve bg-salmon', full ? 'is-full' : 'is-compact']}>
@@ -41,9 +43,9 @@ const full = size === 'full';
         <slot />
       </div>
     ) : (
-      <div class="container-page grid items-center gap-10 pt-10 sm:pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+      <div class="container-page grid items-center gap-10 pt-10 sm:pt-12 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
         <div class="text-ink">
-          <h1 class="title-compact uppercase">{title}</h1>
+          <h1 class:list={['title-compact text-white uppercase', longWord && 'is-long']}>{title}</h1>
           {subtitle && <p class="mt-5 max-w-[40ch] text-xl leading-snug sm:text-2xl">{subtitle}</p>}
           <slot />
         </div>
@@ -69,12 +71,18 @@ const full = size === 'full';
   .title-full {
     font-size: clamp(2.75rem, 13.6vw, 10.9rem);
     line-height: 0.9;
+  }
+  .title-full,
+  .title-compact {
     /* White on the pink is hard to read on its own; the black edge makes the letters stand out. */
     text-shadow: 0.035em 0.035em 0 #000;
   }
   .title-compact {
-    font-size: clamp(2.5rem, 5vw, 4.25rem);
-    line-height: 1;
+    font-size: clamp(3rem, 6.4vw, 5.75rem);
+    line-height: 0.95;
+  }
+  .title-compact.is-long {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
   }
   /*
    * The sweeping curve: a wide bottom-left radius plus a thick sky border. The bottom padding is
@@ -95,9 +103,9 @@ const full = size === 'full';
   }
   @media (min-width: 1024px) {
     .hero-curve {
-      --curve: 300px;
+      --curve: 240px;
       border-bottom-width: 56px;
-      padding-bottom: 9rem;
+      padding-bottom: 7.5rem;
     }
     /* Inner pages get a shallower curve so their content starts sooner. */
     .hero-curve.is-compact {

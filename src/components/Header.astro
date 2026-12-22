@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { nav } from '../data/site';
+import { nav, site } from '../data/site';
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 // Pages reached from Resources keep that menu item highlighted.
@@ -16,7 +16,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
       <span class="font-brand text-2xl leading-none">Sushi Squad 7461</span>
     </a>
 
-    <ul class="hidden items-center gap-6 lg:flex xl:gap-7">
+    <ul class="hidden items-center gap-5 lg:flex xl:gap-7">
       {
         nav.map((item) => (
           <li>
@@ -27,10 +27,16 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
               aria-current={item.href === current ? 'page' : undefined}
             >
               {item.label}
+              {item.href.startsWith('http') && <Icon name="external" size={16} class="ml-1 inline align-[-1px]" />}
             </a>
           </li>
         ))
       }
+      <li>
+        <a href={site.links.donate} target="_blank" rel="noopener" class="block rounded-full bg-sky px-5 py-1 text-lg tracking-wide text-black uppercase transition hover:bg-white">
+          Donate
+        </a>
+      </li>
     </ul>
 
     <button
@@ -58,10 +64,16 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
               aria-current={item.href === current ? 'page' : undefined}
             >
               {item.label}
+              {item.href.startsWith('http') && <Icon name="external" size={16} class="ml-1 inline align-[-1px]" />}
             </a>
           </li>
         ))
       }
+      <li>
+        <a href={site.links.donate} target="_blank" rel="noopener" class="my-3 inline-block rounded-full bg-sky px-7 py-2 text-xl tracking-wide text-black uppercase">
+          Donate
+        </a>
+      </li>
     </ul>
   </div>
 </header>
