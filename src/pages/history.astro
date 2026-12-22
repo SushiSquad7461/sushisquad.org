@@ -1,115 +1,94 @@
 ---
 import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import shiroSaba from '../assets/photos/2026-shooting.jpg';
+import robotArt from '../assets/photos/2026-robot-art.jpg';
+import champs2022 from '../assets/photos/2022-champs-team.jpg';
+import kaiten from '../assets/photos/2020-kaiten.jpg';
 
-// Oldest first, each season followed by its offseason.
-const entries = (await getCollection('history')).sort(
-  (a, b) => a.data.year - b.data.year || Number(a.data.offseason) - Number(b.data.offseason),
-);
+// One photo per year, for the years we have one.
+const photos: Record<number, { src: ImageMetadata; caption: string; position?: string }> = {
+  2026: { src: robotArt, caption: 'The hand-painted side panel of Shiro Saba, our 2026 robot' },
+  2022: { src: champs2022, caption: 'The team with Tsunami at the 2022 Pacific Northwest District Championship', position: '50% 70%' },
+  2020: { src: kaiten, caption: 'Kaiten on the field in 2020', position: '50% 75%' },
+};
+
+const entries = await getCollection('history');
+const years = [...new Set(entries.map((e) => e.data.year))]
+  .sort((a, b) => b - a)
+  .map((year) => ({
+    year,
+    photo: photos[year],
+    // Season first, then the offseason that followed it.
+    entries: entries.filter((e) => e.data.year === year).sort((a, b) => Number(a.data.offseason) - Number(b.data.offseason)),
+  }));
 ---
 
 <BaseLayout title="History" description="A timeline of Sushi Squad 7461's seasons, milestones and awards since 2019.">
-  <PageHero title="History" subtitle="A brief timeline of our milestones and achievements." />
+  <PageHero
+    title="History"
+    subtitle="Every season, robot and award since we started in 2019."
+    photo={{ src: shiroSaba, alt: 'Shiro Saba, our 2026 robot, carrying balls during a match' }}
+  >
+    <nav class="mt-7" aria-label="Jump to a year">
+      <ul class="flex flex-wrap gap-2">
+        {
+          years.map((y) => (
+            <li>
+              <a href={`#y${y.year}`} class="block rounded-full bg-black px-4 py-1 font-brand text-lg text-white transition hover:bg-sky hover:text-black">
+                {y.year}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </PageHero>
 
-  <section class="py-16 sm:py-24">
-    <ol class="timeline container-page relative">
-      {
-        entries.map((e, i) => (
-          <li class:list={['timeline-item relative pb-10 last:pb-0', i % 2 === 0 ? 'is-left' : 'is-right']}>
-            <span class:list={['timeline-dot', e.data.offseason ? 'border-salmon' : 'border-sky']} aria-hidden="true" />
-            <article class="timeline-card rounded-lg bg-white p-6 text-ink sm:p-8">
-              <h2 class="text-4xl">{e.data.title}</h2>
-              <p class="mt-3 text-xl text-slate">{e.data.body}</p>
-              {e.data.awards.length > 0 && (
-                <ul class="mt-5 flex flex-wrap gap-2">
-                  {e.data.awards.map((a) => (
-                    <li class:list={['inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-0.5 text-lg leading-snug', e.data.offseason ? 'border-salmon' : 'border-sky']}>
-                      <Icon name="trophy" size={16} />
-                      {a}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
+  <div class="container-page py-12 sm:py-16">
+    {
+      years.map((y) => (
+        <section id={`y${y.year}`} class="border-t border-white/25 py-10 first:border-0 sm:py-12 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-8">
+          <h2 class="mb-6 text-6xl text-sky lg:sticky lg:top-24 lg:mb-0 lg:self-start">{y.year}</h2>
+          <div class="grid items-start gap-5 md:grid-cols-[1.6fr_1fr]">
+            {y.photo && (
+              <figure class:list={[y.entries.length > 1 ? 'md:col-span-2' : 'md:order-last']}>
+                <Image
+                  src={y.photo.src}
+                  alt=""
+                  width={1100}
+                  widths={[480, 800, 1100]}
+                  sizes="(min-width: 1024px) 880px, 92vw"
+                  class:list={['w-full rounded-2xl object-cover', y.entries.length > 1 ? 'aspect-[16/10] md:aspect-[21/9]' : 'aspect-[16/10]']}
+                  style={y.photo.position && `object-position: ${y.photo.position}`}
+                />
+                <figcaption class="mt-2 text-white/75">{y.photo.caption}</figcaption>
+              </figure>
+            )}
+            {y.entries.map((e) => (
+              <article class:list={['rounded-2xl p-6 text-ink sm:p-7', e.data.offseason ? 'bg-sakura' : 'bg-white']}>
+                <h3 class="text-3xl">{e.data.offseason ? 'Offseason' : 'Season'}</h3>
+                {e.data.robot && <p class="mt-1 text-xl">Robot: {e.data.robot}</p>}
+                {e.data.awards.length > 0 && (
+                  <ul class="mt-4 space-y-1.5">
+                    {e.data.awards.map((a) => (
+                      <li class="flex items-start gap-2.5 text-xl leading-snug font-bold">
+                        <Icon name="trophy" size={20} class="mt-0.5 shrink-0" />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p class="mt-4 text-lg text-slate">{e.data.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
 </BaseLayout>
-
-<style>
-  /* A white spine down the middle on desktop and down the left on mobile, as on the original site. */
-  .timeline::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(1.25rem + 11px);
-    width: 6px;
-    background: #fff;
-  }
-  .timeline-item {
-    padding-left: 3.5rem;
-  }
-  .timeline-dot {
-    position: absolute;
-    top: 1.75rem;
-    left: 0.25rem;
-    width: 28px;
-    height: 28px;
-    border-width: 5px;
-    border-radius: 9999px;
-    background: #fff;
-    z-index: 1;
-  }
-  .timeline-card {
-    position: relative;
-  }
-  /* The little arrow pointing from each card to the spine */
-  .timeline-card::before {
-    content: '';
-    position: absolute;
-    top: 2rem;
-    left: -10px;
-    border: 10px solid transparent;
-    border-left: 0;
-    border-right-color: #fff;
-  }
-
-  @media (min-width: 768px) {
-    .timeline::before {
-      left: calc(50% - 3px);
-    }
-    .timeline-item {
-      width: 50%;
-      padding-left: 0;
-    }
-    .timeline-item.is-left {
-      padding-right: 3rem;
-    }
-    .timeline-item.is-right {
-      margin-left: 50%;
-      padding-left: 3rem;
-    }
-    .timeline-item.is-left .timeline-dot {
-      left: auto;
-      right: -14px;
-    }
-    .timeline-item.is-right .timeline-dot {
-      left: -14px;
-    }
-    .timeline-item.is-left .timeline-card::before {
-      left: auto;
-      right: -10px;
-      border-left: 10px solid #fff;
-      border-right: 0;
-    }
-    /* Pull the cards together so the zig-zag stays compact */
-    .timeline-item + .timeline-item {
-      margin-top: -4rem;
-    }
-  }
-</style>

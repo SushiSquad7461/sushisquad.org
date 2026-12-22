@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import pitTeam from '../assets/photos/2026-pit-team.jpg';
 
 const groups = [
   {
@@ -35,7 +36,7 @@ const groups = [
 ---
 
 <BaseLayout title="Resources" description="Onboarding, safety, documentation and other resources from Sushi Squad 7461.">
-  <PageHero title="Resources" subtitle="Guides, team links, and the documentation we've shared with the FRC community." />
+  <PageHero title="Resources" subtitle="Guides, team links, and the documentation we've shared with the FRC community." photo={{ src: pitTeam, alt: 'Team members talking in the Sushi Squad pit', position: '50% 20%' }} />
 
   <section class="py-16 sm:py-24">
     <div class="container-page space-y-14">
@@ -51,7 +52,7 @@ const groups = [
                     <a
                       href={item.href}
                       {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-                      class="group flex h-full flex-col rounded-lg border-2 border-transparent bg-white p-6 text-ink transition hover:border-sky"
+                      class="group flex h-full flex-col rounded-2xl border-2 border-transparent bg-white p-6 text-ink transition hover:border-sky"
                     >
                       <span class="flex items-start justify-between gap-4">
                         <span class="font-brand text-2xl leading-tight">{item.label}</span>

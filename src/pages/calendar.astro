@@ -3,11 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import stands from '../assets/photos/team-1.jpg';
 ---
 
 <BaseLayout title="Calendar" description="Sushi Squad's team calendar, in case you need to know when events and meetings are!">
-  <PageHero title="Calendar" subtitle="Meetings, events and competitions.">
-    <p class="mt-8 text-right">
+  <PageHero title="Calendar" subtitle="Meetings, events and competitions." photo={{ src: stands, alt: 'Team members watching matches from the stands' }}>
+    <p class="mt-8">
       <a href={site.links.calendar} target="_blank" rel="noopener" class="btn">
         <Icon name="calendar" size={20} /> Open in Google Calendar
       </a>
@@ -16,11 +17,14 @@ import { site } from '../data/site';
 
   <section class="py-12 sm:py-16">
     <div class="container-page">
+      <div class="relative overflow-hidden rounded-2xl bg-white text-ink">
+      {/* Google's calendar can take a few seconds; this sits behind it until it has loaded. */}
+      <p class="absolute inset-x-0 top-24 px-6 text-center text-xl text-slate">Loading the calendar from Google…</p>
       <iframe
         src={site.links.calendar}
         title="Sushi Squad team calendar"
-        class="h-[75vh] min-h-[32rem] w-full rounded-lg border-0 bg-white"
-        loading="lazy"></iframe>
+        class="relative h-[75vh] min-h-[32rem] w-full border-0"></iframe>
+      </div>
     </div>
   </section>
 </BaseLayout>

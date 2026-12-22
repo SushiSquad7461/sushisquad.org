@@ -2,6 +2,7 @@
 layout: ../layouts/ProseLayout.astro
 title: Learn robot programming
 description: A free introduction to Java, Git and WPILib for anyone who wants to program FRC robots, plus a look at how our own robot code works.
+photo: code
 ---
 
 Whether you've never written a line of code or you're getting ready for your first FIRST Robotics Competition season, this guide walks you through the same path our programmers take: learning Java, using Git to work with others, and writing robot code with WPILib. Everything here is free.

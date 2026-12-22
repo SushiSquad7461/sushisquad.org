@@ -5,12 +5,14 @@
 #   title:    heading shown on the card
 #   year:     the year, used for ordering
 #   offseason: true for offseason entries
-#   awards:   optional list, shown as badges
+#   robot:    optional, the robot (or robots) we competed with
+#   awards:   optional list, shown at the top of the card
 #   body:     a short paragraph
 
 - id: 2019
   title: '2019'
   year: 2019
+  robot: Antares
   awards: [Rookie All-Star Award, Highest Rookie Seed, Rookie Inspiration Award, FIRST Championship – Hopper Division]
   body: >-
     2019 was our first year as a team. As a small community team of 16 students with very little
@@ -23,6 +25,7 @@
   title: 2019 Offseason
   year: 2019
   offseason: true
+  robot: Shopping Cart and Doggo
   body: >-
     The 2019 offseason was a huge rebuilding season — we used it to focus on improving our technical
     abilities, while also training over 20 new members. We built two offseason robots: Shopping Cart, our
@@ -33,6 +36,7 @@
 - id: 2020
   title: '2020'
   year: 2020
+  robot: Kaiten
   body: >-
     In 2020, 7461 built our best robot yet, Kaiten. At the Glacier Peak district event in week 1, we reached the
     semifinals as the 2nd pick of Alliance 5. Our season was then cut short by the pandemic, and our
@@ -53,6 +57,7 @@
   title: 2021 Offseason
   year: 2021
   offseason: true
+  robot: Unagi
   body: >-
     In the 2021 offseason, we gained many new members and worked on improving our skills. We built our
     offseason robot, Unagi, and participated in offseason events such as Bordie Recharge and the PNW Block
@@ -61,6 +66,7 @@
 - id: 2022
   title: '2022'
   year: 2022
+  robot: Tsunami
   awards: [District Engineering Inspiration Award, Entrepreneurship Award, Glacier Peak Finalist, SunDome Finalist]
   body: >-
     The 2022 season was one of our best yet. Our robot Tsunami ranked 2nd at the Glacier Peak District
@@ -80,6 +86,7 @@
 - id: 2023
   title: '2023'
   year: 2023
+  robot: Temaki
   awards: [Sammamish District Event Winner, Excellence in Engineering Award, Innovation in Control Award, FIRST Championship – Galileo Division]
   body: >-
     The 2023 season highlighted Team 7461's competitiveness. With our robot Temaki, we received the
@@ -102,6 +109,7 @@
 - id: 2024
   title: '2024'
   year: 2024
+  robot: Oshi Yoshi
   awards: [Dean's List Finalist – Anuj K]
   body: >-
     The 2024 season combined solid competition with major individual recognition for Team 7461. With our
@@ -122,9 +130,10 @@
 - id: 2025
   title: '2025'
   year: 2025
+  robot: Takoyaki
   awards: [Gracious Professionalism Award, Dean's List Semi-Finalist – Aadarsh R]
   body: >-
-    This year, we rebuilt nearly 50% of our member base. We formally joined the Bellevue Alliance and
+    In 2025, we rebuilt nearly 50% of our member base. We formally joined the Bellevue Alliance and
     expanded our outreach effort, starting our very first CAD reviews with a team all the way from
     California. Our impact even went international, as we were featured on a Mexican team's podcast! We
     competed with our robot Takoyaki and won the Gracious Professionalism Award at Glacier Peak, and at
@@ -143,6 +152,7 @@
 - id: 2026
   title: '2026'
   year: 2026
+  robot: Shiro Saba
   awards: [FIRST Leadership Award Semi-Finalist – Akhil P]
   body: >-
     In 2026, our swerve-drive robot Shiro Saba used two Limelight cameras to track its position on the field, and a

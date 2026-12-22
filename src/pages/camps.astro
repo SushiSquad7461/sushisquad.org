@@ -3,11 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import tent from '../assets/photos/2026-outreach-tent.jpg';
 ---
 
 <BaseLayout title="Camps" description="Robotics camps run by Sushi Squad 7461.">
-  <PageHero title="Camps" subtitle="No camps are scheduled right now. Follow us on Instagram to hear about the next one first.">
-    <p class="mt-8 text-right">
+  <PageHero title="Camps" subtitle="No camps are scheduled right now. Follow us on Instagram to hear about the next one first." photo={{ src: tent, alt: 'Visitors at the Sushi Squad tent at an outreach event', position: '60% 40%' }}>
+    <p class="mt-8">
       <a href={site.links.instagram} target="_blank" rel="noopener" class="btn">
         <Icon name="instagram" size={20} /> Follow @sushisquad7461
       </a>

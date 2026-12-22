@@ -47,7 +47,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
       aria-expanded="false"
       data-menu-toggle
     >
-      <span class="sr-only">Open menu</span>
+      <span class="sr-only" data-menu-label>Open menu</span>
       <Icon name="menu" size={28} class="menu-open" />
       <Icon name="close" size={28} class="menu-close hidden" />
     </button>
@@ -84,6 +84,8 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
       menu.classList.toggle('hidden', !open);
+      const label = toggle.querySelector('[data-menu-label]');
+      if (label) label.textContent = open ? 'Close menu' : 'Open menu';
       toggle.querySelector('.menu-open')?.classList.toggle('hidden', open);
       toggle.querySelector('.menu-close')?.classList.toggle('hidden', !open);
     };
