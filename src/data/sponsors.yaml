@@ -13,7 +13,7 @@
 - id: gix
   name: Global Innovation Exchange
   tier: terabyte
-  url: https://gixnetwork.org/
+  url: https://gix.uw.edu/
   logo: gix_logo.png
 
 - id: gene-haas
