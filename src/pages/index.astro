@@ -9,7 +9,7 @@ import NextCompetition from '../components/NextCompetition.astro';
 import YearStrip from '../components/YearStrip.astro';
 import { site } from '../data/site';
 
-import teamRocket from '../assets/photos/2026-team-rocket-engine.jpg';
+import teamPhoto from '../assets/photos/team-outdoors.jpg';
 import stands from '../assets/photos/team-1.jpg';
 import laptops from '../assets/photos/2026-pit-laptops.jpg';
 import youthEvent from '../assets/photos/youth-event.jpg';
@@ -104,17 +104,17 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
     </div>
     <figure class="relative mt-9">
       <Image
-        src={teamRocket}
-        alt="The Sushi Squad team and members of team 1983, with both robots, in front of a rocket engine"
+        src={teamPhoto}
+        alt="Sushi Squad team members standing and kneeling together on a lawn in front of tall evergreen trees"
         width={2000}
         widths={[640, 1100, 1600, 2000]}
         sizes="(min-width: 1152px) 1088px, 92vw"
-        class="photo-ring aspect-[16/10] w-full rounded-card object-cover object-[center_100%] sm:aspect-[5/2] sm:object-[center_87%] lg:aspect-[2.45/1] lg:rounded-[3rem]"
+        class="photo-ring aspect-[16/10] w-full rounded-card object-cover sm:aspect-[5/2] lg:aspect-[2.45/1] lg:rounded-[3rem]"
         loading="eager"
         fetchpriority="high"
       />
-      <figcaption class="mt-4 text-lg text-ink sm:absolute sm:top-5 sm:left-5 sm:mt-0 sm:rounded-full sm:bg-black sm:px-5 sm:py-1.5 sm:text-white">
-        With our friends from FRC Team 1983, 2026
+      <figcaption class="mt-4 text-lg text-ink lg:absolute lg:top-5 lg:left-5 lg:mt-0 lg:rounded-full lg:bg-black lg:px-5 lg:py-1.5 lg:text-white">
+        The Sushi Squad team
       </figcaption>
     </figure>
   </PageHero>
