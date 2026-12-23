@@ -19,6 +19,8 @@
     Our first year as a team. We were a small community team of 16 students with very little mentorship, and we
     struggled a lot, but managed to pull through and made it to the FIRST Championship in our very first season.
   results:
+    - { event: Auburn Mountainview, result: 'Ranked 21st, the highest of the rookie teams' }
+    - { event: Glacier Peak, result: Won the Rookie Inspiration Award }
     - { event: 'FIRST Championship, Houston', result: Competed in the Hopper Division }
 
 - id: 2019-offseason
@@ -92,6 +94,7 @@
   body: >-
     We won the Sammamish District Event with Temaki, and went on to play at the FIRST Championship in Houston.
   results:
+    - { event: SunDome, result: 'Playoffs, 1st pick of Alliance 5' }
     - { event: Sammamish, result: 'Winner, ranked 3rd, 1st pick of Alliance 1' }
     - { event: Pacific Northwest District Championship, result: 'Playoffs, 1st pick of Alliance 2' }
     - { event: 'FIRST Championship, Galileo Division', result: 'Playoffs, 2nd pick of Alliance 3' }
@@ -137,6 +140,7 @@
     We rebuilt nearly 50% of our member base, joined the Bellevue Alliance and expanded our outreach. We started our
     very first CAD reviews with a team all the way from California, and were even featured on a Mexican team's podcast!
   results:
+    - { event: Glacier Peak, result: 'Ranked 21st, won the Gracious Professionalism Award' }
     - { event: Bonney Lake, result: 'Ranked 8th, captain of Alliance 5 in the playoffs' }
 
 - id: 2025-offseason

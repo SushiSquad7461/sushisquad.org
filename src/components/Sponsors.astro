@@ -13,9 +13,9 @@ const logoFor = (file: string) => {
 
 // `area` and `maxHeight` (in px) set the logo size for a tier; see logoWidth.
 const tiers = [
-  { id: 'terabyte', label: 'Terabyte', item: 'w-[48%] sm:w-[31%]', box: 'h-24 sm:h-36', name: 'text-2xl', area: 24000, maxHeight: 128 },
-  { id: 'gigabyte', label: 'Gigabyte', item: 'w-[46%] sm:w-[31%] lg:w-[18%]', box: 'h-24', name: 'text-xl', area: 9500, maxHeight: 84 },
-  { id: 'megabyte', label: 'Megabyte', item: 'w-[30%] sm:w-[23%] lg:w-[12%]', box: 'h-16', name: 'text-lg', area: 4500, maxHeight: 54 },
+  { id: 'terabyte', label: 'Terabyte', item: 'w-full sm:w-auto', box: 'h-24 sm:h-36', name: 'text-2xl', area: 22000, maxHeight: 104 },
+  { id: 'gigabyte', label: 'Gigabyte', item: 'w-[46%] sm:w-auto', box: 'h-24', name: 'text-xl', area: 9500, maxHeight: 84 },
+  { id: 'megabyte', label: 'Megabyte', item: 'w-[30%] sm:w-auto', box: 'h-16', name: 'text-lg sm:max-w-24', area: 4000, maxHeight: 50 },
 ] as const;
 
 /** Give wide and square logos about the same visual weight by matching their area, not their width. */
@@ -35,7 +35,7 @@ const groups = tiers
     groups.map((tier) => (
       <div class="grid gap-x-10 gap-y-4 border-t-2 border-ink py-7 sm:py-8 lg:items-center lg:grid-cols-[9rem_1fr]">
         <h3 class="text-3xl">{tier.label}</h3>
-        <ul class="flex flex-wrap justify-center items-center gap-x-[2%] gap-y-6">
+        <ul class="flex flex-wrap items-center justify-center gap-x-[2%] gap-y-6 sm:gap-x-5 md:justify-between md:gap-x-2.5 xl:gap-x-5">
           {tier.sponsors.map((s) => (
             <li class={tier.item}>
               <a href={s.data.url} target="_blank" rel="noopener" class="group block text-center">
@@ -44,8 +44,8 @@ const groups = tiers
                     src={logoFor(s.data.logo)}
                     alt={s.data.showName ? '' : s.data.name}
                     width={440}
-                    class="h-auto max-w-full transition duration-300 group-hover:scale-105"
-                    style={`width: ${logoWidth(logoFor(s.data.logo), tier.area, tier.maxHeight)}px`}
+                    class="h-auto w-(--logo) max-w-full md:w-[calc(var(--logo)*0.76)] xl:w-(--logo) transition duration-300 group-hover:scale-105"
+                    style={`--logo: ${logoWidth(logoFor(s.data.logo), tier.area, tier.maxHeight)}px`}
                     loading="lazy"
                   />
                 </span>

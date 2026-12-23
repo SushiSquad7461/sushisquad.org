@@ -15,9 +15,9 @@ const { class: className = 'bg-black text-white', accent = 'text-sky' } = Astro.
   {
     site.year.map((y) => (
       <li class="border-current/25 px-6 py-5 not-first:border-t sm:p-8 lg:not-first:border-t-0 lg:not-first:border-l">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-4 lg:block">
-          <p class:list={['order-last text-xl', accent]}>{y.months}</p>
-          <h3 class="text-3xl sm:text-4xl lg:mt-1">{y.name}</h3>
+        <div>
+          <p class:list={['text-xl', accent]}>{y.months}</p>
+          <h3 class="mt-0.5 text-3xl sm:text-4xl">{y.name}</h3>
         </div>
         <p class="mt-2 text-xl leading-snug sm:mt-3">{y.text}</p>
       </li>

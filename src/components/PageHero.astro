@@ -26,7 +26,7 @@ const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
 <section class:list={['hero-curve bg-salmon', full ? 'is-full' : 'is-compact']}>
   {
     full ? (
-      <div class="container-page pt-10 sm:pt-12">
+      <div class="container-page pt-10 sm:pt-12 lg:pt-8">
         <div class="relative">
           <h1 class="title-full text-white uppercase" aria-label={title}>
             {(titleLines ?? [title]).map((line) => (
@@ -72,6 +72,11 @@ const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
     font-size: clamp(2.75rem, 13.6vw, 10.9rem);
     line-height: 0.9;
   }
+  /* The home page photo sits on top of the curve, so the sky band shows beside and under it. */
+  .is-full > div {
+    position: relative;
+    z-index: 1;
+  }
   .title-full,
   .title-compact {
     /* White on the pink is hard to read on its own; the black edge makes the letters stand out. */
@@ -80,9 +85,10 @@ const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
   .title-compact {
     font-size: clamp(3rem, 6.4vw, 5.75rem);
     line-height: 0.95;
+    letter-spacing: 0.015em;
   }
   .title-compact.is-long {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-size: clamp(min(2.5rem, 10.2vw), 5vw, 4.5rem);
   }
   /*
    * The sweeping curve: a wide bottom-left radius plus a thick sky border. The bottom padding is
@@ -106,6 +112,10 @@ const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
       --curve: 240px;
       border-bottom-width: 56px;
       padding-bottom: 7.5rem;
+    }
+    .hero-curve.is-full {
+      --curve: 360px;
+      padding-bottom: 5.5rem;
     }
     /* Inner pages get a shallower curve so their content starts sooner. */
     .hero-curve.is-compact {

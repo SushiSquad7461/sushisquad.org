@@ -5,15 +5,23 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import shooting from '../assets/photos/2026-shooting.jpg';
-import reveal from '../assets/photos/2026-reveal.jpg';
+import match2026 from '../assets/photos/2026-match.jpg';
+import robotDisplay from '../assets/photos/2026-robot-display.jpg';
+import robotArt from '../assets/photos/2026-robot-art.jpg';
 import champs2022 from '../assets/photos/2022-champs-team.jpg';
+import tsunami from '../assets/photos/2022-tsunami.jpg';
 import kaiten from '../assets/photos/2020-kaiten.jpg';
 
 // Photos for the years we have some: one wide photo, or two side by side.
 const photos: Record<number, { src: ImageMetadata; alt: string; caption: string; position?: string }[]> = {
-  2026: [{ src: reveal, alt: 'Shiro Saba on a dark practice field with the text 2026 Robot Reveal', caption: 'Our robot reveal for Shiro Saba', position: '50% 100%' }],
-  2022: [{ src: champs2022, alt: 'The whole team around Tsunami on an indoor track', caption: 'The team with Tsunami at the Pacific Northwest District Championship', position: '50% 70%' }],
+  2026: [
+    { src: robotDisplay, alt: 'Shiro Saba in front of a mural of Earth', caption: 'Shiro Saba on display', position: '30% 95%' },
+    { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba', caption: 'Its hand-painted side panel', position: '38% 40%' },
+  ],
+  2022: [
+    { src: champs2022, alt: 'The whole team around Tsunami on an indoor track', caption: 'The team at the Pacific Northwest District Championship', position: '50% 70%' },
+    { src: tsunami, alt: 'Tsunami, with red bumpers, on the field between matches', caption: 'Tsunami at the District Championship' },
+  ],
   2020: [{ src: kaiten, alt: 'Kaiten, with red bumpers, driving past a metal barrier during a match', caption: 'Kaiten on the field in 2020', position: '50% 75%' }],
 };
 
@@ -26,13 +34,16 @@ const years = [...new Set(entries.map((e) => e.data.year))]
     // Season first, then the offseason that followed it.
     entries: entries.filter((e) => e.data.year === year).sort((a, b) => Number(a.data.offseason) - Number(b.data.offseason)),
   }));
+
+// Seasons where we won an event get a badge.
+const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result.startsWith('Winner'));
 ---
 
 <BaseLayout title="History" description="A timeline of Sushi Squad 7461's seasons, milestones and awards since 2019.">
   <PageHero
     title="History"
     subtitle="Every season, robot and award since we started in 2019."
-    photo={{ src: shooting, alt: 'Shiro Saba, our 2026 robot, full of yellow balls during a match' }}
+    photo={{ src: match2026, alt: 'Shiro Saba, our 2026 robot, picking up yellow balls during a match', position: '50% 82%' }}
   >
     <nav class="mt-7" aria-label="Jump to a year">
       <ul class="flex flex-wrap gap-2">
@@ -73,14 +84,19 @@ const years = [...new Set(entries.map((e) => e.data.year))]
                 ))}
               </div>
             )}
+            {/* One card per year: the season, with its offseason as a pink strip under it. */}
+            <div class="overflow-hidden rounded-card">
             {y.entries.map((e) => (
               <article
                 class:list={[
-                  'rounded-card p-6 text-black sm:p-8',
+                  'overflow-hidden p-6 text-black sm:p-8',
                   e.data.offseason ? 'bg-sakura' : 'bg-white',
+                  e.data.offseason && e.data.body && e.data.results.length > 0 && 'lg:grid lg:grid-cols-[1.1fr_1fr] lg:gap-10',
                 ]}
               >
                 <div>
+                  <div class:list={[!e.data.offseason && 'relative -mx-6 -mt-6 bg-sky px-6 pt-6 pb-5 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pt-8 sm:pb-6']}>
+                  {won(e) && <p class:list={['mb-3 inline-flex items-center gap-2 rounded-full bg-black px-4 py-1 text-lg text-white', !e.data.offseason && 'sm:absolute sm:top-8 sm:right-8']}><Icon name="trophy" size={18} /> Event winner</p>}
                   <h3>
                     <span class:list={['block', e.data.robot ? 'font-sans text-xl' : 'text-3xl']}>
                       {e.data.offseason ? `Offseason${e.data.robot ? (e.data.robot.includes(' and ') ? ' robots' : ' robot') : ''}` : e.data.robot ? 'Robot' : 'Season'}
@@ -97,10 +113,11 @@ const years = [...new Set(entries.map((e) => e.data.year))]
                       ))}
                     </ul>
                   )}
+                  </div>
                   {e.data.body && <p class="mt-4 max-w-[70ch] text-xl leading-snug">{e.data.body}</p>}
                 </div>
                 {e.data.results.length > 0 && (
-                  <dl class:list={['mt-6 grid gap-x-8 gap-y-4', e.data.results.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2']}>
+                  <dl class:list={['grid content-start gap-x-8 gap-y-4', e.data.offseason && e.data.body ? 'mt-6 sm:grid-cols-2 lg:mt-1 lg:grid-cols-1' : 'mt-6', e.data.offseason && e.data.body ? '' : e.data.results.length === 3 ? 'sm:grid-cols-3' : e.data.results.length > 1 && 'sm:grid-cols-2']}>
                     {e.data.results.map((r) => (
                       <div class="border-t-2 border-black/80 pt-3">
                         <dt class="text-xl leading-tight font-bold">{r.event}</dt>
@@ -114,6 +131,7 @@ const years = [...new Set(entries.map((e) => e.data.year))]
                 )}
               </article>
             ))}
+            </div>
           </div>
         </section>
       ))

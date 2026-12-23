@@ -1,0 +1,53 @@
+---
+/** Upcoming events. Data: `events` in src/data/site.ts. Past events hide themselves in the visitor's browser. */
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const month = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+const day = (iso: string) => Number(iso.slice(8));
+const days = (start: string, end: string) =>
+  start === end ? `${day(start)}` : month(start) === month(end) ? `${day(start)}–${day(end)}` : `${day(start)} – ${month(end)} ${day(end)}`;
+const events = [...site.events].sort((a, b) => a.start.localeCompare(b.start));
+---
+
+<ul class="space-y-4" data-events>
+  {
+    events.map((e) => (
+      <li
+        data-end={e.end}
+        class:list={[
+          'grid gap-x-10 gap-y-3 rounded-card p-6 text-black sm:px-8 md:grid-cols-[17rem_1fr_auto] md:items-center',
+          e.competition ? 'bg-salmon' : 'bg-white',
+        ]}
+      >
+        <p class="font-brand leading-none">
+          <time datetime={e.start} class="text-5xl whitespace-nowrap sm:text-6xl">
+            {month(e.start)} {days(e.start, e.end)}
+          </time>
+        </p>
+        <div>
+          <h3 class="text-3xl sm:text-4xl">{e.name}</h3>
+          <p class="mt-1 text-xl leading-snug">{e.text}</p>
+        </div>
+        <a href={e.url} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xl underline underline-offset-4 hover:no-underline">
+          {e.linkLabel} <Icon name="external" size={18} />
+        </a>
+      </li>
+    ))
+  }
+</ul>
+<p class:list={['rounded-card bg-white p-6 text-xl text-black sm:p-8', events.length > 0 && 'hidden']} data-no-events>
+  Nothing is scheduled right now. Follow us on Instagram to hear what's next.
+</p>
+
+<script>
+  const list = document.querySelector('[data-events]');
+  if (list) {
+    const now = new Date();
+    const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    list.querySelectorAll<HTMLElement>('[data-end]').forEach((li) => {
+      if ((li.dataset.end ?? '') < today) li.remove();
+    });
+    if (!list.children.length) document.querySelector('[data-no-events]')?.classList.remove('hidden');
+  }
+</script>

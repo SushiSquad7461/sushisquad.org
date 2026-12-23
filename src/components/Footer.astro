@@ -1,24 +1,25 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../data/site';
+import { nav, site } from '../data/site';
 
 const year = new Date().getFullYear();
 const links = [
-  { label: 'Calendar', href: '/calendar' },
+  ...nav,
   { label: 'Parent hub', href: '/parents' },
   { label: 'Mentor hub', href: '/mentors' },
+  { label: 'Shop', href: site.links.shop },
   { label: 'Donate', href: site.links.donate },
 ];
 ---
 
 <footer class="border-t-4 border-sky bg-black text-white">
-  <div class="container-page flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
-    <div class="flex items-center gap-4">
+  <div class="container-page flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex shrink-0 items-center gap-4">
       <img src="/tamago.svg" alt="" width="60" height="30" class="h-8 w-auto" />
       <p class="leading-snug text-white/80">© {year} Sushi Squad<br />{site.team}</p>
     </div>
 
-    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg tracking-wide uppercase">
+    <ul class="flex max-w-xl flex-wrap gap-x-6 gap-y-2 text-lg tracking-wide uppercase lg:justify-center">
       {
         links.map((l) => (
           <li>
@@ -30,7 +31,7 @@ const links = [
       }
     </ul>
 
-    <div class="flex items-center gap-5">
+    <div class="flex shrink-0 items-center gap-5">
       <a href={`mailto:${site.email.general}`} class="hover:text-sky" aria-label="Email us"><Icon name="mail" size={24} /></a>
       <a href={site.links.instagram} target="_blank" rel="noopener" class="hover:text-sky" aria-label="Instagram"><Icon name="instagram" size={24} /></a>
       <a href={site.links.github} target="_blank" rel="noopener" class="hover:text-sky" aria-label="GitHub"><Icon name="github" size={24} /></a>
