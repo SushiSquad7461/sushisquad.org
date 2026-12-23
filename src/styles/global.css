@@ -79,10 +79,11 @@
 
 /* The tiled sushi pattern on black that sat behind the original site. */
 @utility bg-sushi {
+  /* Fades to plain black further down, so the pattern stays an accent at the top of the page. */
   background-color: #000;
-  background-image: url('/images/maki-pattern.svg');
-  background-size: 150px auto;
-  background-repeat: repeat;
+  background-image: linear-gradient(transparent 32rem, #000 72rem), url('/images/maki-pattern.svg');
+  background-size: 100% 100%, 150px auto;
+  background-repeat: no-repeat, repeat;
 }
 
 @utility container-page {
@@ -92,6 +93,14 @@
 /* The sakura outline around large photos. */
 @utility photo-ring {
   box-shadow: 0 0 0 6px var(--color-sakura);
+}
+
+/* Big capitals with a hard offset shadow, for the section headings on the home page. Set the shadow color with `[--edge:...]`. */
+@utility section-title {
+  font-size: clamp(2.6rem, 11.4vw, 7.25rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-shadow: max(2.5px, 0.035em) max(2.5px, 0.035em) 0 var(--edge, #000);
 }
 
 /* Black pill with a sky outline: the original hero button. */

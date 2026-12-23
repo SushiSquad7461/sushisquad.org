@@ -21,12 +21,12 @@ export const site = {
   /** The subteams on our application form. Shown in the Join section. */
   subteams: [
     { name: 'Mechanical', text: 'Making parts and putting the robot together' },
-    { name: 'Electrical', text: 'Wiring, motors and pneumatics' },
     { name: 'Programming', text: 'Robot code in Java, and our own team apps' },
-    { name: 'Design', text: 'Working out the robot in CAD' },
-    { name: 'Business', text: 'Budget, grants and sponsorships' },
     { name: 'Imagery', text: 'Branding, merch and social media' },
     { name: 'Outreach', text: 'Community events and talks' },
+    { name: 'Electrical', text: 'Wiring, motors and pneumatics' },
+    { name: 'Design', text: 'Working out the robot in CAD' },
+    { name: 'Business', text: 'Budget, grants and sponsorships' },
     { name: 'Strategy', text: 'Scouting other teams and planning matches' },
   ],
 
@@ -46,6 +46,43 @@ export const site = {
       months: 'August to December',
       name: 'Offseason',
       text: 'We build and practice together, and usually go to two offseason competitions. About three meetings\u00a0a\u00a0week.',
+    },
+  ],
+
+  /**
+   * Events shown on the calendar page. Past ones hide themselves, so just add new ones.
+   * 2027 competitions are from The Blue Alliance: https://www.thebluealliance.com/team/7461/2027
+   */
+  events: [
+    {
+      start: '2027-01-09',
+      end: '2027-01-09',
+      name: 'Season kickoff',
+      place: '',
+      text: 'FIRST reveals the 2027 game, BIOCORE, and teams start building.',
+      url: 'https://www.firstinspires.org/robotics/frc/kickoff',
+      linkLabel: 'About kickoff',
+      competition: false,
+    },
+    {
+      start: '2027-03-12',
+      end: '2027-03-14',
+      name: 'Kentridge',
+      place: 'Kent, WA',
+      text: 'Our first district event of the season, at Kentridge High School in Kent, WA.',
+      url: 'https://www.thebluealliance.com/event/2027waken',
+      linkLabel: 'Event details',
+      competition: true,
+    },
+    {
+      start: '2027-04-02',
+      end: '2027-04-04',
+      name: 'Bonney Lake',
+      place: 'Bonney Lake, WA',
+      text: 'Our second district event, at Bonney Lake High School in Bonney Lake, WA.',
+      url: 'https://www.thebluealliance.com/event/2027wabon',
+      linkLabel: 'Event details',
+      competition: true,
     },
   ],
 
@@ -73,8 +110,8 @@ export const nav = [
   { label: 'About', href: '/#about' },
   { label: 'Join', href: '/#join' },
   { label: 'History', href: '/history' },
+  { label: 'Calendar', href: '/calendar' },
   { label: 'Resources', href: '/resources' },
   { label: 'Contact', href: '/#contact' },
   { label: 'Sponsors', href: '/#sponsors' },
-  { label: 'Shop', href: site.links.shop },
 ];

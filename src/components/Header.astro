@@ -4,7 +4,7 @@ import { nav, site } from '../data/site';
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 // Pages reached from Resources keep that menu item highlighted.
-const underResources = ['/programming-onboarding', '/ppe-resources', '/calendar', '/camps'];
+const underResources = ['/programming-onboarding', '/ppe-resources', '/camps'];
 const isActive = (href: string) => href === current || (href === '/resources' && underResources.includes(current));
 const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 ---
