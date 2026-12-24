@@ -96,6 +96,8 @@ export const site = {
     shop: 'https://shop.sushisquad.org/',
     instagram: 'https://www.instagram.com/sushisquad7461/',
     github: 'https://github.com/SushiSquad7461',
+    /** The download page for our scouting app, SushiScout. */
+    scouting: 'https://scout.sushisquad.org',
     calendar:
       'https://calendar.google.com/calendar/embed?src=c_dn187jjokiiprl9g7cvfu3m3ak%40group.calendar.google.com&ctz=America%2FLos_Angeles',
     mentorHub:
@@ -112,6 +114,7 @@ export const nav = [
   { label: 'History', href: '/history' },
   { label: 'Calendar', href: '/calendar' },
   { label: 'Resources', href: '/resources' },
+  { label: 'Scouting', href: site.links.scouting },
   { label: 'Contact', href: '/#contact' },
   { label: 'Sponsors', href: '/#sponsors' },
 ];

@@ -13,17 +13,17 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
   <nav class="container-page flex h-16 items-center justify-between gap-6" aria-label="Main">
     <a href="/" class="group flex items-center gap-4">
       <img src="/tamago.svg" alt="" width="60" height="30" class="h-8 w-auto transition group-hover:-rotate-6" />
-      <span class="font-brand text-2xl leading-none">Sushi Squad 7461</span>
+      <span class="font-brand text-2xl leading-none lg:text-xl lg:whitespace-nowrap min-[1100px]:text-2xl">Sushi Squad 7461</span>
     </a>
 
-    <ul class="hidden items-center gap-5 lg:flex xl:gap-7">
+    <ul class="hidden items-center gap-3 lg:flex min-[1180px]:gap-5">
       {
         nav.map((item) => (
           <li>
             <a
               href={item.href}
               {...external(item.href)}
-              class:list={['text-lg tracking-wide uppercase transition hover:text-sky', isActive(item.href) ? 'text-sky' : 'text-white']}
+              class:list={['whitespace-nowrap min-[1180px]:text-lg tracking-wide uppercase transition hover:text-sky', isActive(item.href) ? 'text-sky' : 'text-white']}
               aria-current={item.href === current ? 'page' : undefined}
             >
               {item.label}
@@ -33,7 +33,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
         ))
       }
       <li>
-        <a href={site.links.donate} target="_blank" rel="noopener" class="block rounded-full bg-sky px-5 py-1 text-lg tracking-wide text-black uppercase transition hover:bg-white">
+        <a href={site.links.donate} target="_blank" rel="noopener" class="block rounded-full bg-sky px-4 py-1 min-[1180px]:px-5 min-[1180px]:text-lg tracking-wide text-black uppercase transition hover:bg-white">
           Donate
         </a>
       </li>
