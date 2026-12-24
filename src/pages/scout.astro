@@ -1,0 +1,247 @@
+---
+/**
+ * The download page for SushiScout, our scouting app. It has its own look, to match the app.
+ * The Windows and Android buttons find the newest GitHub release by themselves, so a new release
+ * needs no change here, as long as it includes an .apk file and a Windows .zip file.
+ */
+import { site } from '../data/site';
+
+const url = 'https://sushisquad.org/scout';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SushiScout: scouting app for FRC and FTC</title>
+<meta name="description" content="Get SushiScout, the free FRC and FTC scouting app by Sushi Squad 7461. Download it for Windows or Android, or use it in your browser.">
+<meta name="theme-color" content="#81f4e1">
+<link rel="canonical" href={url}>
+<meta property="og:title" content="SushiScout">
+<meta property="og:description" content="Match scouting for FRC and FTC, by Sushi Squad 7461. For Windows, Android and the web.">
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:image" content="https://sushisquad.org/images/scout/icon-512.png">
+<link rel="icon" href="/images/scout/icon-192.png">
+<link rel="apple-touch-icon" href="/images/scout/icon-192.png">
+<link rel="preload" href="/fonts/Sushi-Sans.woff2" as="font" type="font/woff2" crossorigin>
+<style is:inline>
+@font-face { font-family: Mohave; src: url(/fonts/Mohave-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Mohave; src: url(/fonts/Mohave-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+/* Only the characters Sushi Sans really has. The rest fall back to Mohave. */
+@font-face { font-family: 'Sushi Sans'; src: url(/fonts/Sushi-Sans.woff2) format('woff2'); font-display: swap;
+  unicode-range: U+20-21, U+23-26, U+28-2A, U+2E, U+30-39, U+40-5A, U+5E, U+61-7A, U+A0; }
+
+:root {
+  --mint: #81f4e1; --sky: #56cbf9; --pink: #ff729f; --lilac: #fcd6f6;
+  --brand: 'Sushi Sans', Mohave, system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: #000; color: #fff; font: 400 1.25rem/1.45 Mohave, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--brand); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 8px #fff; }
+.wrap { max-width: 82rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+.top { background: #000; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.top a { display: inline-flex; align-items: center; gap: .75rem; padding-block: .6rem; text-decoration: none; }
+.top a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.top img { height: 1.75rem; width: auto; }
+
+.hero { background: var(--mint); color: #000; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(27rem, 34vw)); column-gap: 3rem; }
+.hero h1 { grid-column: 1 / -1; font-size: clamp(3.4rem, 17.2vw, 15.5rem); line-height: 1; letter-spacing: -.02em; margin-left: -.04em; padding-top: .12em; white-space: nowrap; }
+.pitch { padding-block: 1.25rem 4rem; }
+.pitch > p:first-child { font-size: clamp(1.5rem, 2.5vw, 2.1rem); line-height: 1.25; max-width: 24em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.75rem; padding: .7rem 1.9rem; background: #000; color: #fff; border: 2px solid #000; font: 400 1.35rem/1.2 var(--brand); text-align: center; text-decoration: none; transition: background-color .15s, color .15s; }
+.btn:hover { background: #fff; color: #000; }
+.pitch .btn { margin-top: 1.75rem; font-size: 1.6rem; min-height: 4.5rem; padding-inline: 2.4rem; }
+.pitch .meta { margin-top: .7rem; min-height: 1.45em; }
+.pitch .meta a { text-underline-offset: .2em; }
+.nori { align-self: end; width: 100%; height: auto; margin-bottom: -8%; animation: pop .7s cubic-bezier(.2, 1.3, .4, 1) .15s both; }
+@keyframes pop { from { transform: translateY(85%); } }
+.stripes { display: block; width: 100%; height: clamp(3.5rem, 9vw, 7.5rem); }
+
+.get { padding-block: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 0; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+.platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; margin-top: 2.25rem; }
+.platform { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
+.panel { display: grid; place-items: center; height: 13rem; padding: 1.5rem; }
+.panel img { max-width: 78%; height: 9.5rem; width: 100%; object-fit: contain; }
+.windows .panel { background: var(--sky); } .android .panel { background: var(--pink); } .web .panel { background: var(--lilac); }
+.platform h3 { font-size: 2.1rem; margin-top: 1.4rem; }
+.platform .for { margin-top: .4rem; color: #d6d6d6; }
+.act { margin-top: 1.2rem; }
+.act .btn { width: 100%; padding-inline: .75rem; background: #fff; color: #000; border-color: #fff; }
+.act .btn:hover { background: #000; color: #fff; }
+.act .meta { margin-top: .5rem; color: #c4c4c4; font-size: 1.1rem; min-height: 1.45em; }
+.setup { margin-top: 1.2rem; border-top: 2px solid #4f4f4f; padding-top: 1.1rem; }
+.setup ol { padding-left: 1.3em; display: grid; gap: .55rem; }
+.setup li::marker { font-family: var(--brand); }
+.setup p { margin-top: 1rem; }
+.setup a { color: var(--sky); text-underline-offset: .2em; }
+
+.what { background: #fff; color: #000; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.what .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.5rem 4rem; }
+.what dl { display: grid; gap: 1.6rem; }
+.what dt { font: 400 1.65rem/1.2 var(--brand); }
+.what dd { margin-top: .3rem; max-width: 38em; }
+
+footer { padding-block: 2.5rem; }
+footer .wrap { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+footer a { display: inline-block; padding-block: .35rem; text-underline-offset: .2em; }
+footer a:hover { color: var(--sky); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+
+@media (max-width: 60rem) {
+  .platforms { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .platform { display: block; }
+  .what .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 40.01rem) and (max-width: 60rem) {
+  /* Tablets: the picture sits beside the text. */
+  .platform { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: repeat(3, auto); grid-row: auto; column-gap: 2rem; }
+  .panel { grid-row: 1 / span 3; height: 100%; }
+  .platform h3 { margin-top: 0; }
+}
+@media (max-width: 48rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .pitch { padding-bottom: 1.5rem; }
+  .pitch .btn { width: 100%; padding-inline: 1rem; }
+  .nori { width: 62%; justify-self: end; margin-bottom: -5%; }
+}
+@media (max-width: 24rem) {
+  .top { font-size: 1.1rem; }
+  .top a { white-space: nowrap; gap: .5rem; }
+  .pitch .btn { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nori { animation: none; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/"><img src="/tamago.svg" alt="" width="60" height="30">Sushi Squad 7461</a>
+  <a href="https://github.com/SushiSquad7461/SushiScout">Source code</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <h1>sushiscout</h1>
+  <div class="pitch">
+    <p>Match scouting for FRC and FTC teams. It keeps saving when the venue wifi drops.</p>
+    <a class="btn" id="main" href="#get">Choose your device</a>
+    <p class="meta" id="main-meta">For Windows, Android, iPhone and the web.</p>
+  </div>
+  <img class="nori" src="/images/scout/nori.svg" alt="" width="538" height="491">
+</div></section>
+<svg class="stripes" viewBox="0 0 1280 110" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#81f4e1" d="M0 0H730L320 110H0Z"/><path fill="#56cbf9" d="M729 0H914L504 110H319Z"/><path fill="#ff729f" d="M913 0H1098L688 110H503Z"/><path fill="#fcd6f6" d="M1097 0H1280V1L872 110H687Z"/>
+</svg>
+
+<section class="get" id="get"><div class="wrap">
+  <h2>Get SushiScout</h2>
+  <div class="platforms">
+
+    <article class="platform windows">
+      <div class="panel"><img src="/images/scout/daimler.svg" alt=""></div>
+      <div><h3>Windows</h3><p class="for">For a laptop or desktop.</p></div>
+      <div class="act"><a class="btn" data-get="windows" href="https://github.com/SushiSquad7461/SushiScout/releases">Download for Windows</a><p class="meta" data-meta="windows">Zip file, from GitHub</p></div>
+      <div class="setup"><ol>
+        <li>Unzip the file and run <b>frontend.exe</b>.</li>
+        <li>If Windows says it protected your PC, select <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>If the app doesn’t start, install <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft’s Visual C++ package</a> and try again.</li>
+      </ol>
+      <p>New to SushiScout? Sign in with Google on Android or the web first. Then enter the same email on Windows and select <b>Forgot Password?</b> to set a password.</p></div>
+    </article>
+
+    <article class="platform android">
+      <div class="panel"><img src="/images/scout/sparkie.svg" alt=""></div>
+      <div><h3>Android</h3><p class="for">For a phone or tablet.</p></div>
+      <div class="act"><a class="btn" data-get="android" href="https://github.com/SushiSquad7461/SushiScout/releases">Download for Android</a><p class="meta" data-meta="android">APK file, from GitHub</p></div>
+      <div class="setup"><ol>
+        <li>Open the downloaded file.</li>
+        <li>If Android asks, allow installs from your browser.</li>
+        <li>Open SushiScout and sign in with Google.</li>
+      </ol></div>
+    </article>
+
+    <article class="platform web">
+      <div class="panel"><img src="/images/scout/peepo.svg" alt=""></div>
+      <div><h3>Web app</h3><p class="for">For iPhone, iPad, Mac or anything with a browser.</p></div>
+      <div class="act"><a class="btn" href="https://sushiscout26-a8f5d.web.app">Open the web app</a><p class="meta">Nothing to install</p></div>
+      <div class="setup"><ol>
+        <li>Open it and sign in with Google.</li>
+        <li>On an iPhone or iPad, tap <b>Share</b>, then <b>Add to Home Screen</b> to use it like an app.</li>
+      </ol>
+      <p>The web app needs a connection to open. At a competition, open it before you lose wifi and keep it open.</p></div>
+    </article>
+
+  </div>
+</div></section>
+
+<section class="what"><div class="wrap">
+  <h2>What it does for your team</h2>
+  <dl>
+    <div><dt>Saves every match right away</dt><dd>Matches save on the device first and upload when you’re back online. Each one shows whether it has synced.</dd></div>
+    <div><dt>Fills in your Google Sheet</dt><dd>Connect a sheet and every match appears in it, with one tab per event. You can also export to CSV, Excel or PDF.</dd></div>
+    <div><dt>Knows both games</dt><dd>The app opens the right form for your event, FRC or FTC, with a match timer built in.</dd></div>
+    <div><dt>Keeps your data with your team</dt><dd>Scouts join with an invite code. Other teams can’t see your matches, even at the same event.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Made by Sushi Squad, FRC Team 7461.</p>
+  <nav aria-label="More links"><a href="https://github.com/SushiSquad7461/SushiScout/releases">All versions</a><a href={`mailto:${site.email.general}`}>Email us</a><a href="/">Main website</a></nav>
+</div></footer>
+
+<script is:inline>
+(() => {
+  const web = 'https://sushiscout26-a8f5d.web.app';
+  const main = document.getElementById('main'), meta = document.getElementById('main-meta');
+  const others = 'Or <a href="#get">choose another device</a>.';
+
+  // Offer the version for this device first.
+  const ua = navigator.userAgent;
+  const device = /android/i.test(ua) ? 'android' : /windows nt/i.test(ua) ? 'windows' : 'web';
+  const button = (d) => document.querySelector(`[data-get="${d}"]`);
+  if (device === 'web') {
+    main.textContent = 'Open the web app';
+    main.href = web;
+  } else {
+    main.textContent = button(device).textContent;
+    main.href = button(device).href;
+  }
+  meta.innerHTML = others;
+
+  // Point the buttons at the newest release. If this fails, they still open the list of versions on GitHub.
+  const files = { windows: /windows.*\.zip$/i, android: /\.apk$/i };
+  fetch('https://api.github.com/repos/SushiSquad7461/SushiScout/releases?per_page=30')
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((releases) => {
+      for (const d in files) {
+        const found = releases
+          .map((r) => ({ r, file: r.assets.find((a) => files[d].test(a.name)) }))
+          .filter((x) => x.file);
+        const pick = found.find((x) => !x.r.prerelease) || found[0];
+        if (!pick) continue;
+        const text = `${pick.r.prerelease ? 'Test version' : 'Version'} ${pick.r.tag_name.replace(/^v/, '')}, ${Math.round(pick.file.size / 1e6)} MB`;
+        button(d).href = pick.file.browser_download_url;
+        document.querySelector(`[data-meta="${d}"]`).textContent = text;
+        if (d === device) {
+          main.href = pick.file.browser_download_url;
+          meta.innerHTML = '<span></span>. ' + others;
+          meta.firstChild.textContent = text;
+        }
+      }
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
