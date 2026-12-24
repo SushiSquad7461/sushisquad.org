@@ -9,8 +9,9 @@ import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { stats } from '../data/stats';
 import shooting from '../assets/photos/2026-shooting.jpg';
-import pitCode from '../assets/photos/2026-pit-code.jpg';
+import teamPhoto from '../assets/photos/team-outdoors.jpg';
 import pit2022 from '../assets/photos/2022-pit.jpg';
+import banner2022 from '../assets/photos/2022-sponsor-banner.jpg';
 
 const mail = `mailto:${site.email.sponsorship}?subject=${encodeURIComponent('Sponsoring Sushi Squad')}&body=${encodeURIComponent("Company or name:\nWhat we'd like to know:\n")}`;
 const mentorMail = `mailto:${site.email.mentors}?subject=${encodeURIComponent("I'd like to mentor Sushi Squad")}`;
@@ -22,10 +23,10 @@ const costs = [
   { name: 'Registration', text: 'Entry fees for each competition' },
 ];
 
-// From the stand-up banner in our 2022 pit.
-const by2022 = [
-  { value: '2,000+', label: 'hours of outreach' },
-  { value: '$170k+', label: 'raised' },
+const steps = [
+  { title: 'Email us', text: 'Tell us who you are and what you have in mind.' },
+  { title: 'Pick a tier', text: "We'll go over the options with you." },
+  { title: 'See your logo', text: 'It goes on this website, with a link to yours.' },
 ];
 ---
 
@@ -42,18 +43,17 @@ const by2022 = [
   </PageHero>
 
   <div class="container-page space-y-16 py-10 sm:space-y-20 sm:py-14">
-    <section class="grid items-start gap-x-14 gap-y-8 lg:grid-cols-[1.15fr_1fr]">
-      <figure>
-        <Image
-          src={pitCode}
-          alt="Team members working around the robot and laptops in our pit"
-          width={1300}
-          widths={[480, 800, 1300]}
-          sizes="(min-width: 1024px) 560px, 92vw"
-          class="aspect-[4/3] w-full rounded-card object-cover object-[60%_50%]"
-        />
-        <figcaption class="mt-2 text-lg text-white/75">In our pit at a competition in 2026</figcaption>
-      </figure>
+    <section class="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[1.15fr_1fr] lg:gap-y-10">
+      <Image
+        src={teamPhoto}
+        alt="Our team standing and kneeling together on a lawn in front of evergreen trees"
+        width={1800}
+        format="avif"
+        quality={60}
+        widths={[640, 1000, 1400, 1800]}
+        sizes="(min-width: 1024px) 620px, 100vw"
+        class="aspect-[16/9] w-full rounded-card object-cover object-[50%_45%]"
+      />
       <div>
         <h2 class="text-4xl sm:text-5xl">Who you'd be backing</h2>
         <p class="mt-5 text-[1.35rem] leading-snug sm:text-2xl sm:leading-snug">
@@ -63,18 +63,17 @@ const by2022 = [
         <p class="mt-4 text-xl leading-snug text-white/85">
           Students run the team, including the budget. <a href="/history" class="text-sky underline underline-offset-4 hover:text-white">See every season and award</a>.
         </p>
-        <Stats
-          layout="half"
-          class="mt-8"
-          accent="text-salmon"
-          items={[
-            { value: '30–50', label: 'students in a typical year' },
-            { value: 5, label: 'schools today' },
-            { value: stats.awards, label: 'awards and honors since 2019' },
-            { value: stats.championships, label: 'trips to the FIRST Championship' },
-          ]}
-        />
       </div>
+      <Stats
+        class="border-t border-white/25 pt-8 lg:col-span-2"
+        accent="text-salmon"
+        items={[
+          { value: '30–50', label: 'students in a typical year' },
+          { value: 5, label: 'schools today' },
+          { value: stats.awards, label: 'awards and honors since 2019' },
+          { value: stats.championships, label: 'trips to the FIRST Championship' },
+        ]}
+      />
     </section>
 
     <section>
@@ -99,26 +98,36 @@ const by2022 = [
       photo={{
         src: pit2022,
         alt: 'Our 2022 pit. The banner over it says Sushi Squad 7461 and thank you to our sponsors, next to their logos. Our robot has a panel of sponsor logos on the front.',
-        class: 'object-[100%_20%] sm:object-[50%_4%] sm:aspect-[2/1]',
+        class: 'sm:object-[50%_4%] sm:aspect-[2/1]',
       }}
+      phonePhoto={banner2022}
     />
     <div class="container-page mt-9 grid gap-x-16 gap-y-8 sm:mt-12 lg:grid-cols-[1.35fr_1fr]">
-      <p class="text-[1.35rem] leading-snug sm:text-3xl sm:leading-[1.3]">
-        Every sponsor's logo goes on this website. In 2022, shown here, our sponsors were also on the banner over our pit and
-        on the front of our robot, where other teams, judges and visitors could see them.
-      </p>
       <div>
-        <h3 class="font-sans text-xl text-white/85">What we had done by 2022</h3>
-        <dl class="mt-4 grid gap-5">
+        <p class="text-[1.35rem] leading-snug sm:text-3xl sm:leading-[1.3]">
+          Every sponsor's logo goes on this website. In 2022, shown here, our sponsors were also on the banner over our pit
+          and on the front of our robot, where other teams, judges and visitors could see them.
+        </p>
+        <p class="mt-5 max-w-[52ch] text-xl leading-snug text-white/75">
+          By then the team had raised more than $170,000 and spent over 2,000 hours on outreach.
+        </p>
+        <p class="mt-8"><a href={mail} class="btn-solid">Become a sponsor</a></p>
+      </div>
+      <div>
+        <h3 class="text-3xl sm:text-4xl">How it works</h3>
+        <ol class="mt-5">
           {
-            by2022.map((s) => (
-              <div class="flex flex-col-reverse justify-end">
-                <dt class="mt-1 text-xl leading-tight">{s.label}</dt>
-                <dd class="font-brand text-5xl leading-none text-salmon sm:text-6xl">{s.value}</dd>
-              </div>
+            steps.map((s, i) => (
+              <li class="grid grid-cols-[3rem_1fr] border-t border-white/30 py-4">
+                <span class="font-brand text-4xl leading-none text-salmon" aria-hidden="true">{i + 1}</span>
+                <span class="text-xl leading-snug">
+                  <span class="block text-2xl leading-tight">{s.title}</span>
+                  <span class="mt-1 block text-white/85">{s.text}</span>
+                </span>
+              </li>
             ))
           }
-        </dl>
+        </ol>
       </div>
     </div>
   </section>
@@ -127,7 +136,7 @@ const by2022 = [
     <div class="container-page">
       <h2 class="text-4xl sm:text-5xl">Our sponsors</h2>
       <p class="mt-4 mb-9 max-w-[62ch] text-xl leading-snug">
-        Our tiers are named after computer storage, so Terabyte is the biggest. Email us and we'll go over the options with you.
+        Our tiers are named after computer storage, so Terabyte is the biggest.
       </p>
       <Sponsors />
       <div class="flex flex-wrap items-center gap-x-6 gap-y-4 border-t-2 border-ink pt-9">
@@ -145,7 +154,7 @@ const by2022 = [
         <p class="mt-3 mb-6 text-xl leading-snug">Give through PayPal, or through Benevity if your employer uses it.</p>
         <a href={site.links.donate} target="_blank" rel="noopener" class="btn mt-auto">Donate with PayPal <Icon name="external" size={18} /></a>
       </li>
-      <li class="flex flex-col items-start rounded-card bg-sakura p-7 sm:p-8">
+      <li id="mentor" class="flex scroll-mt-6 flex-col items-start rounded-card bg-sakura p-7 sm:p-8">
         <h3 class="text-3xl sm:text-4xl">Mentor</h3>
         <p class="mt-3 text-xl leading-snug">Adults help with everything from code to travel plans, and you don't need a technical background.</p>
         <p class="mt-3 mb-6 text-xl leading-snug">

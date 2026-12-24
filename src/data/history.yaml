@@ -48,8 +48,8 @@
   meaning: Kaiten sushi is the kind that comes around on a conveyor belt.
   code: 2020kaiten2
   body: >-
-    We built our best robot yet, Kaiten. Then our season was cut short by the pandemic, and our second event at
-    SunDome was cancelled.
+    We built Kaiten and took it to the semifinals at Glacier Peak. Then the pandemic cut our season short, and our
+    second event at SunDome was cancelled.
   results:
     - { event: Glacier Peak, result: 'Semifinals, 2nd pick of Alliance 5' }
 
@@ -77,7 +77,7 @@
   highlight: Finalists at both of our district events
   awards: ['District Engineering Inspiration Award, Glacier Peak', 'Entrepreneurship Award, SunDome']
   body: >-
-    One of our best seasons yet. We captained our alliance to the finals at both of our district events, and finished
+    We captained our alliance to the finals at both of our district events, and finished
     the season at the Pacific Northwest District Championship.
   results:
     - { event: Glacier Peak, result: 'Ranked 2nd, finalist as captain of Alliance 2' }

@@ -43,7 +43,7 @@ const groups = tiers
                   <Image
                     src={logoFor(s.data.logo)}
                     alt={s.data.showName ? '' : s.data.name}
-                    width={440}
+                    width={Math.min(logoFor(s.data.logo).width, 700)}
                     class="h-auto w-(--logo) max-w-[88%] object-contain max-sm:max-h-16 sm:max-w-full md:w-[calc(var(--logo)*0.76)] xl:w-(--logo) transition duration-300 group-hover:scale-105"
                     style={`--logo: ${logoWidth(logoFor(s.data.logo), tier.area, tier.maxHeight)}px`}
                     loading="lazy"

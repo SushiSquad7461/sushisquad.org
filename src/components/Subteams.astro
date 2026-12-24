@@ -34,9 +34,9 @@ const photos: Record<string, { src: ImageMetadata; alt: string; position: string
             <Image
               src={photo.src}
               alt={photo.alt}
-              width={700}
-              widths={[300, 500, 700]}
-              sizes="(min-width: 1152px) 257px, (min-width: 768px) 23vw, 45vw"
+              width={900}
+              widths={[300, 500, 700, 900]}
+              sizes="(min-width: 1600px) 460px, (min-width: 1152px) 400px, (min-width: 768px) 36vw, 70vw"
               class="mb-3 aspect-square w-full rounded-2xl object-cover sm:rounded-card"
               style={`object-position: ${photo.position}`}
             />

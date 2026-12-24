@@ -1,28 +1,57 @@
 ---
-/** A still from one of our YouTube videos that opens the video in a new tab. */
+/**
+ * A still from one of our YouTube videos. Clicking it plays the video right there.
+ * Nothing loads from YouTube until then, and without JavaScript it opens YouTube instead.
+ */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
 
 interface Props {
   src: ImageMetadata;
+  /** Shown under the video, like "Our 2025 robot reveal". */
   title: string;
+  /** The youtube.com/watch?v=... link. */
   href: string;
   sizes?: string;
   position?: string;
   /** Where the play button goes, so it doesn't cover the lettering in the still. */
   play?: 'left' | 'right';
+  /** The shape of the still. */
   class?: string;
 }
 const { src, title, href, sizes = '(min-width: 1024px) 430px, 92vw', position, play = 'left', class: className = 'aspect-[3/2]' } = Astro.props;
+const id = new URL(href).searchParams.get('v');
 ---
 
-<a href={href} target="_blank" rel="noopener" class="group block">
-  <span class="relative block overflow-hidden rounded-card">
+<div>
+  <a href={href} target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-card" data-video={id} data-title={title} aria-label={`Play video: ${title}`}>
     <Image src={src} alt="" width={1280} format="avif" quality={60} widths={[480, 800, 1280]} sizes={sizes} class:list={['w-full object-cover transition duration-500 group-hover:scale-[1.03]', className]} style={position && `object-position: ${position}`} />
-    <span class:list={['absolute bottom-4 grid size-14 place-items-center rounded-full border-2 border-sky bg-black text-sky transition group-hover:bg-sky group-hover:text-black', play === 'left' ? 'left-4' : 'right-4']}>
+    <span class:list={['absolute bottom-3 grid size-12 sm:bottom-4 sm:size-16 place-items-center rounded-full border-2 border-sky bg-black text-sky transition group-hover:bg-sky group-hover:text-black', play === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4']}>
       <Icon name="play-solid" size={26} />
     </span>
-  </span>
-  <span class="mt-2 block underline-offset-4 group-hover:underline">Watch {title} on YouTube <Icon name="external" size={16} class="inline align-[-2px]" /></span>
-</a>
+  </a>
+  <p class="mt-2 flex flex-wrap justify-between gap-x-6">
+    <span>{title}</span>
+    <a href={href} target="_blank" rel="noopener" class="text-white/75 underline underline-offset-4 hover:text-white" aria-label={`${title} on YouTube`}>YouTube <Icon name="external" size={16} class="inline align-[-2px]" /></a>
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-video]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`;
+      player.title = a.dataset.title ?? '';
+      player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.className = 'block w-full rounded-card bg-black';
+      // Same size as the still, so nothing on the page moves.
+      player.style.height = `${a.getBoundingClientRect().height}px`;
+      a.replaceWith(player);
+      player.focus();
+    }),
+  );
+</script>

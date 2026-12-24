@@ -14,24 +14,26 @@ interface Props {
   phonePhoto?: ImageMetadata;
 }
 const { title, size, photo, phonePhoto } = Astro.props;
-const shape = 'big-photo relative w-full object-cover';
+const shape = 'w-full object-cover';
 ---
 
 <div style={`--size: min(${size}vw, ${size * 0.788}rem)`}>
   <div class="container-page relative z-10">
     <h2 class="big-title text-white uppercase">{title}</h2>
   </div>
-  {phonePhoto && <Image src={phonePhoto} alt={photo.alt} width={1200} widths={[640, 900, 1200]} sizes="100vw" format="avif" quality={55} class={`${shape} aspect-[4/3] sm:hidden`} />}
-  <Image
-    src={photo.src}
-    alt={photo.alt}
-    width={2200}
-    widths={[640, 1100, 1600, 2200]}
-    sizes="(max-width: 639px) 130vw, 100vw"
-    format="avif"
-    quality={55}
-    class:list={[shape, phonePhoto ? 'hidden sm:block' : 'aspect-[4/3]', 'sm:aspect-[5/2]', photo.class]}
-  />
+  <div class="big-photo relative">
+    {phonePhoto && <Image src={phonePhoto} alt={photo.alt} width={1200} widths={[640, 900, 1200]} sizes="100vw" format="avif" quality={55} class={`${shape} aspect-[4/3] sm:hidden`} />}
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      width={2200}
+      widths={[640, 1100, 1600, 2200]}
+      sizes="(max-width: 639px) 130vw, 100vw"
+      format="avif"
+      quality={55}
+      class:list={[shape, phonePhoto ? 'hidden sm:block' : 'aspect-[4/3]', 'sm:aspect-[5/2]', photo.class]}
+    />
+  </div>
 </div>
 
 <style>
@@ -43,5 +45,13 @@ const shape = 'big-photo relative w-full object-cover';
   }
   .big-photo {
     margin-top: calc(var(--size) * -0.34);
+  }
+  /* Darker behind the letters, so they stay easy to read on any photo. */
+  .big-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--size) * 0.9);
+    background: linear-gradient(rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.55) 40%, transparent);
   }
 </style>
