@@ -11,11 +11,11 @@ const range = (start: string, end: string) => {
 const next = site.events.filter((e) => e.competition).sort((a, b) => a.start.localeCompare(b.start));
 ---
 
-{/* All of them are in the page; the script shows the first one that isn't over yet. */}
+{/* All of them are in the page with the first one showing; the script switches to the first one that isn't over yet. */}
 <div data-next-competition>
   {
-    next.map((e) => (
-      <a href="/calendar" hidden data-end={e.end} class="group mt-12 flex items-center justify-between gap-5 rounded-card border-2 border-sky px-6 py-5 transition hover:bg-sky hover:text-black sm:mt-14 sm:px-8 [&[hidden]]:hidden">
+    next.map((e, i) => (
+      <a href="/calendar" hidden={i > 0} data-end={e.end} class="group mt-12 flex items-center justify-between gap-5 rounded-card border-2 border-sky px-6 py-5 transition hover:bg-sky hover:text-black sm:mt-14 sm:px-8 [&[hidden]]:hidden">
         <span class="grid gap-x-10 gap-y-1 sm:flex sm:flex-wrap sm:items-baseline lg:gap-x-8">
           <span class="text-xl text-sky group-hover:text-black">Next competition</span>
           <span class="font-brand text-[1.7rem] leading-tight sm:text-3xl">{e.name} district event</span>
@@ -33,6 +33,7 @@ const next = site.events.filter((e) => e.competition).sort((a, b) => a.start.loc
 <script>
   const now = new Date();
   const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
-  const upcoming = [...document.querySelectorAll<HTMLElement>('[data-next-competition] [data-end]')].find((a) => (a.dataset.end ?? '') >= today);
-  if (upcoming) upcoming.hidden = false;
+  const all = [...document.querySelectorAll<HTMLElement>('[data-next-competition] [data-end]')];
+  const upcoming = all.find((a) => (a.dataset.end ?? '') >= today);
+  all.forEach((a) => (a.hidden = a !== upcoming));
 </script>

@@ -9,7 +9,7 @@ const isActive = (href: string) => href === current || (href === '/resources' &&
 const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 ---
 
-<header class="sticky top-0 z-50 bg-black text-white">
+<header class="sticky top-0 z-50 bg-black text-white short:not-has-[[aria-expanded=true]]:static">
   <nav class="container-page flex h-16 items-center justify-between gap-6" aria-label="Main">
     <a href="/" class="group flex items-center gap-4">
       <img src="/tamago.svg" alt="" width="60" height="30" class="h-8 w-auto transition group-hover:-rotate-6" />

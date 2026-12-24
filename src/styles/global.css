@@ -47,6 +47,9 @@
   --color-sky-ink: #0a7fae; /* sky dark enough for links on white */
 }
 
+/* Phones held sideways: the header scrolls away there, to leave room for the page. */
+@custom-variant short (@media (max-height: 480px));
+
 @layer base {
   html {
     scroll-behavior: smooth;

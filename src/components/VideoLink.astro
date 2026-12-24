@@ -19,7 +19,7 @@ const { src, title, href, sizes = '(min-width: 1024px) 430px, 92vw', position, p
 
 <a href={href} target="_blank" rel="noopener" class="group block">
   <span class="relative block overflow-hidden rounded-card">
-    <Image src={src} alt="" width={1280} widths={[480, 800, 1280]} sizes={sizes} class:list={['w-full object-cover transition duration-500 group-hover:scale-[1.03]', className]} style={position && `object-position: ${position}`} />
+    <Image src={src} alt="" width={1280} format="avif" quality={60} widths={[480, 800, 1280]} sizes={sizes} class:list={['w-full object-cover transition duration-500 group-hover:scale-[1.03]', className]} style={position && `object-position: ${position}`} />
     <span class:list={['absolute bottom-4 grid size-14 place-items-center rounded-full border-2 border-sky bg-black text-sky transition group-hover:bg-sky group-hover:text-black', play === 'left' ? 'left-4' : 'right-4']}>
       <Icon name="play-solid" size={26} />
     </span>

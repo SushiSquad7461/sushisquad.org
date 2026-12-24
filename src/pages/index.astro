@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import Sponsors from '../components/Sponsors.astro';
 import Icon from '../components/Icon.astro';
 import NextCompetition from '../components/NextCompetition.astro';
+import BigMoment from '../components/BigMoment.astro';
 import Stats from '../components/Stats.astro';
 import { shopOpen, site } from '../data/site';
 import { stats } from '../data/stats';
@@ -14,10 +15,11 @@ import stands from '../assets/photos/team-1.jpg';
 import kaiten from '../assets/photos/2020-kaiten.jpg';
 import pitRepair from '../assets/photos/2026-pit-repair.jpg';
 import matchWide from '../assets/photos/2026-match-wide.jpg';
+import matchPhone from '../assets/photos/2026-match-phone.jpg';
 import presenting from '../assets/photos/presenting.jpg';
 import teamDinner from '../assets/photos/team-dinner.jpg';
 import rocketEngine from '../assets/photos/2026-team-rocket-engine.jpg';
-import team2022 from '../assets/photos/2022-champs-team.jpg';
+import tsunami from '../assets/photos/2022-tsunami.jpg';
 
 // What the team does, each shown with a photo. The first one is the big one. Keep these short.
 const work = [
@@ -32,7 +34,7 @@ const work = [
   },
   {
     title: 'We compete',
-    text: 'In 2023 we won the Sammamish district event with our robot Temaki, and went on to the FIRST Championship in Houston.',
+    text: 'Six robots share the field in every match, three on each side. In between we fix, test and retune ours in the pit, then head to the stands to cheer.',
     src: stands,
     alt: 'Team members in white Sushi Squad hoodies watching matches from the stands',
     position: '60% 55%',
@@ -65,8 +67,8 @@ const awards = [
 // Shown under the highlights, oldest first.
 const photos = [
   { year: 2020, src: kaiten, alt: 'Kaiten, with red bumpers, during a match', caption: 'Kaiten on the field', position: '50% 75%' },
-  { year: 2022, src: team2022, alt: 'More than thirty team members around Tsunami, our 2022 robot', caption: 'The team at the district championship', position: '52% 60%' },
-  { year: 2026, src: rocketEngine, alt: 'Our team and members of Team 1983 with both robots, in front of a rocket engine', caption: 'With Team 1983 and a rocket engine', position: '50% 100%' },
+  { year: 2022, src: tsunami, alt: 'Tsunami, with red bumpers, on the field between matches', caption: 'Tsunami up close', position: '40% 60%' },
+  { year: 2026, src: rocketEngine, alt: 'Our team and members of Team 1983 with both robots, in front of a rocket engine', caption: 'With our friends from Team 1983', position: '50% 100%' },
 ];
 
 const contacts = [
@@ -108,18 +110,11 @@ const contacts = [
   <!-- ABOUT: the most important section, so it gets the most room -->
   <div class="bg-salmon text-ink">
     <section id="about" class="about-curve bg-black pt-10 pb-16 text-white sm:pt-12 sm:pb-28 lg:pt-8">
-      <div class="container-page relative z-10">
-        <h2 class="big-title uppercase">About us</h2>
-      </div>
-      <Image
-        src={matchWide}
-        format="avif"
-        quality={55}
-        alt="Shiro Saba, our 2026 robot, driving through dozens of yellow balls during a match"
-        width={2200}
-        widths={[640, 1100, 1600, 2200]}
-        sizes="(max-width: 639px) 130vw, 100vw"
-        class="big-title-photo aspect-[4/3] w-full object-cover object-[45%_50%] sm:aspect-[5/2] sm:object-[50%_52%] lg:aspect-[3.3/1] lg:object-[50%_43%]"
+      <BigMoment
+        title="About us"
+        size={17.8}
+        photo={{ src: matchWide, alt: 'Shiro Saba, our 2026 robot, driving through dozens of yellow balls during a match', class: 'sm:object-[50%_52%] lg:aspect-[3.3/1] lg:object-[50%_43%]' }}
+        phonePhoto={matchPhone}
       />
       <div class="container-page">
         <div class="mt-9 grid gap-x-16 gap-y-6 sm:mt-12 lg:grid-cols-[1.35fr_1fr]">
@@ -190,10 +185,10 @@ const contacts = [
         <ul class="mt-6 grid gap-x-10 sm:mt-8 lg:grid-cols-[1.35fr_1fr_1fr]">
           {
             highlights.map((h) => (
-              <li class="border-t-4 border-sky py-5 lg:pb-0">
-                <span class="block text-2xl text-salmon">{h.year}</span>
-                <span class="mt-1 block font-brand text-3xl leading-tight sm:text-4xl">{h.title}</span>
-                <span class="mt-2 block text-xl leading-snug text-white/85">{h.text}</span>
+              <li class="grid grid-cols-[4.5rem_1fr] gap-x-4 border-t-4 border-sky py-5 sm:block lg:pb-0">
+                <span class="row-span-2 block text-xl leading-tight text-salmon sm:text-2xl">{h.year}</span>
+                <span class="block font-brand text-[1.7rem] leading-tight sm:mt-1 sm:text-4xl">{h.title}</span>
+                <span class="mt-1 block text-xl leading-snug text-white/85 sm:mt-2">{h.text}</span>
               </li>
             ))
           }
@@ -205,17 +200,17 @@ const contacts = [
             ))
           }
         </ul>
-        <ul class="mt-9 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-5 lg:grid-cols-[1fr_1.45fr_1fr]" aria-label="Photos from past seasons">
+        <ul class="mt-9 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-5 lg:grid-cols-[1fr_1fr_1.45fr]" aria-label="Photos from past seasons">
           {
             photos.map((p, i) => (
-              <li class:list={[i === 1 && 'order-first col-span-2 lg:order-none lg:col-span-1']}>
+              <li class:list={[i === 2 && 'order-first col-span-2 lg:order-none lg:col-span-1']}>
                 <Image
                   src={p.src}
                   alt={p.alt}
                   width={1100}
                   widths={[300, 600, 900, 1100]}
-                  sizes={i === 1 ? '(min-width: 1024px) 440px, 92vw' : '(min-width: 1024px) 300px, 45vw'}
-                  class:list={['w-full rounded-2xl object-cover sm:rounded-card lg:aspect-auto lg:h-72', i === 1 ? 'aspect-[16/10]' : 'aspect-square']}
+                  sizes={i === 2 ? '(min-width: 1024px) 440px, 92vw' : '(min-width: 1024px) 300px, 45vw'}
+                  class:list={['w-full rounded-2xl object-cover sm:rounded-card lg:aspect-auto lg:h-72', i === 2 ? 'aspect-[16/10]' : 'aspect-square']}
                   style={`object-position: ${p.position}`}
                 />
                 <p class="mt-2 leading-snug"><span class="mr-2 font-brand text-2xl text-sky">{p.year}</span><span class="text-lg text-white/85">{p.caption}</span></p>
@@ -311,7 +306,7 @@ const contacts = [
           </p>
         </div>
         <Sponsors />
-        <div class="grid gap-x-10 gap-y-6 rounded-card bg-black p-6 text-white sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div class="mt-4 grid gap-x-10 gap-y-6 rounded-card bg-black p-6 text-white sm:mt-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <h3 class="text-3xl sm:text-4xl">Want to help out?</h3>
             <p class="mt-3 text-xl leading-snug text-white/85">See what your support pays for, and other ways to help, like mentoring.</p>
@@ -331,17 +326,6 @@ const contacts = [
   .about-curve {
     border-bottom: 16px solid var(--color-sky);
     border-bottom-right-radius: 40% 160px;
-  }
-  /* Same treatment as the page titles, in pink on black. The bottom of the letters sits on the photo. */
-  .big-title {
-    --size: clamp(3.5rem, 17.8vw, 14rem);
-    font-size: var(--size);
-    line-height: 0.9;
-    white-space: nowrap;
-    text-shadow: max(3px, 0.03em) max(3px, 0.03em) 0 var(--color-salmon);
-  }
-  .big-title-photo {
-    margin-top: calc(clamp(3.5rem, 17.8vw, 14rem) * -0.34);
   }
   /* Contact ends in the same curve as the hero. */
   .contact-curve {

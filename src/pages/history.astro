@@ -77,14 +77,14 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
       items={[
         { value: stats.seasons, label: 'seasons' },
         { value: stats.awards, label: 'awards and honors' },
-        { value: stats.eventWins, label: 'event wins' },
-        { value: stats.championships, label: 'FIRST Championships' },
+        { value: stats.eventWins, label: `event wins, ${stats.offseasonWins} in the offseason` },
+        { value: stats.championships, label: 'trips to the FIRST Championship' },
       ]}
     />
   </PageHero>
 
   {/* Stays under the header while you scroll, and marks the year you're reading. */}
-  <nav class="sticky top-16 z-40 mt-6 bg-black sm:mt-8" aria-label="Jump to a year" data-years>
+  <nav class="sticky top-16 z-40 short:top-0 mt-6 bg-black sm:mt-8" aria-label="Jump to a year" data-years>
     <ul class="container-page relative flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,#000_82%,transparent)] max-sm:pr-16">
       {
         years.map((y) => (
@@ -123,6 +123,8 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
                         src={p.src}
                         alt={p.alt}
                         width={1300}
+                        format="avif"
+                        quality={60}
                         widths={[480, 800, 1300]}
                         sizes={wide ? '(min-width: 1024px) 880px, 92vw' : '(min-width: 1024px) 430px, (min-width: 640px) 46vw, 92vw'}
                         class:list={['w-full rounded-card object-cover', wide ? 'aspect-[16/10] md:aspect-[37/20]' : 'aspect-[3/2]']}
