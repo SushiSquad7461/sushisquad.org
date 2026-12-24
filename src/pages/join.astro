@@ -6,7 +6,7 @@ import Subteams from '../components/Subteams.astro';
 import LinkCards from '../components/LinkCards.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
-import pitCode from '../assets/photos/2026-pit-code.jpg';
+import rocketEngine from '../assets/photos/2026-team-rocket-engine.jpg';
 import pitTeam from '../assets/photos/2026-pit-team.jpg';
 
 const { recruiting, email } = site;
@@ -58,7 +58,8 @@ const interestMail = `mailto:${email.general}?subject=${encodeURIComponent("I'd 
     <BigMoment
       title="Pick a subteam"
       size={10.8}
-      photo={{ src: pitCode, alt: 'Five team members in our pit in 2026, some planning and two working on robot code on their laptops', class: 'object-[70%_50%] sm:aspect-[2/1] sm:object-[50%_45%]' }}
+      photo={{ src: rocketEngine, alt: 'Our team and members of Team 1983 with both robots, in front of a rocket engine', class: 'object-bottom sm:object-[50%_92%]' }}
+      caption="With our friends from Team 1983 in 2026"
     />
     <div class="container-page pt-9 sm:pt-12"><Subteams /></div>
   </section>

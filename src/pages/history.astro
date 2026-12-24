@@ -26,7 +26,7 @@ import video2019 from '../assets/videos/2019-peak-performance.jpg';
 const photos: Record<number, { src: ImageMetadata; alt: string; caption: string; position?: string }[]> = {
   2026: [
     { src: reveal2026, alt: 'Shiro Saba on the practice field, with lettering that says 2026 Robot Reveal, Shiro-Saba', caption: 'Shiro Saba, our 2026 robot', position: '50% 88%' },
-    { src: robotDisplay, alt: 'Shiro Saba in front of a mural of Earth', caption: 'On display', position: '30% 95%' },
+    { src: robotDisplay, alt: 'Shiro Saba in front of a mural of Earth', caption: 'In front of a mural of Earth', position: '30% 95%' },
     { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba', caption: 'Its hand-painted side panel', position: '38% 40%' },
   ],
   2022: [
@@ -38,7 +38,7 @@ const photos: Record<number, { src: ImageMetadata; alt: string; caption: string;
 
 // Our YouTube videos, by year.
 const videos: Record<number, { src: ImageMetadata; title: string; href: string; play?: 'left' | 'right' }> = {
-  2025: { src: video2025, title: 'Our 2025 robot reveal', href: 'https://www.youtube.com/watch?v=Y9KuTpYHMp8', play: 'right' },
+  2025: { src: video2025, title: 'Our 2025 robot reveal', href: 'https://www.youtube.com/watch?v=Y9KuTpYHMp8' },
   2023: { src: video2023, title: 'The reveal of Temaki', href: 'https://www.youtube.com/watch?v=nDkH5f7Ipno' },
   2022: { src: video2022, title: 'Our 2022 robot reveal', href: 'https://www.youtube.com/watch?v=HcMXaF8GPPM' },
   2019: { src: video2019, title: 'Our Peak Performance recap', href: 'https://www.youtube.com/watch?v=rrlLeT-qW1c' },
@@ -110,7 +110,7 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
     </p>
     {
       years.map((y) => (
-        <section id={`y${y.year}`} class="scroll-mt-12 border-t border-white/25 py-10 first-of-type:border-0 sm:py-12 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-8">
+        <section id={`y${y.year}`} class="scroll-mt-16 border-t border-white/25 py-10 first-of-type:border-0 sm:py-12 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-8">
           <h2 class="mb-6 text-6xl text-sky lg:sticky lg:top-36 lg:mb-0 lg:self-start">{y.year}</h2>
           <div class="space-y-5">
             {(y.photos.length > 0 || y.video) && (

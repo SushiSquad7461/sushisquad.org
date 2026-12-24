@@ -132,7 +132,14 @@ const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
     .hero-curve.is-compact {
       --curve: 190px;
       border-bottom-width: 48px;
-      padding-bottom: 5.5rem;
+      padding-bottom: 7.25rem;
+    }
+  }
+  /* On laptops the text is about as tall as the photo, so it needs more room above the curve. */
+  @media (min-width: 1024px) and (max-width: 1439px) {
+    .hero-curve.is-compact {
+      --curve: 160px;
+      padding-bottom: 8rem;
     }
   }
 </style>

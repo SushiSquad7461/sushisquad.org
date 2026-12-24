@@ -53,7 +53,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
+  }
+  /* The header isn't sticky on phones held sideways. */
+  @media (max-height: 480px) {
+    html {
+      scroll-padding-top: 0;
+    }
   }
   /* Big monitors get everything a bit larger, so the page doesn't sit in a narrow strip. */
   @media (min-width: 1700px) {

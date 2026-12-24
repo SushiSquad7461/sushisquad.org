@@ -12,8 +12,9 @@ interface Props {
   photo: { src: ImageMetadata; alt: string; class?: string };
   /** A tighter crop for phones, if the wide photo doesn't work there. */
   phonePhoto?: ImageMetadata;
+  caption?: string;
 }
-const { title, size, photo, phonePhoto } = Astro.props;
+const { title, size, photo, phonePhoto, caption } = Astro.props;
 const shape = 'w-full object-cover';
 ---
 
@@ -31,9 +32,10 @@ const shape = 'w-full object-cover';
       sizes="(max-width: 639px) 130vw, 100vw"
       format="avif"
       quality={55}
-      class:list={[shape, phonePhoto ? 'hidden sm:block' : 'aspect-[4/3]', 'sm:aspect-[5/2]', photo.class]}
+      class:list={[shape, phonePhoto ? 'hidden sm:block' : 'aspect-[4/3]', !photo.class?.includes('sm:aspect') && 'sm:aspect-[5/2]', photo.class]}
     />
   </div>
+  {caption && <p class="container-page mt-3 text-lg text-white/75">{caption}</p>}
 </div>
 
 <style>

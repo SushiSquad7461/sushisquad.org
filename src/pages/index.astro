@@ -18,7 +18,7 @@ import matchWide from '../assets/photos/2026-match-wide.jpg';
 import matchPhone from '../assets/photos/2026-match-phone.jpg';
 import presenting from '../assets/photos/presenting.jpg';
 import teamDinner from '../assets/photos/team-dinner.jpg';
-import rocketEngine from '../assets/photos/2026-team-rocket-engine.jpg';
+import kaiten from '../assets/photos/2020-kaiten.jpg';
 import temaki from '../assets/videos/2023-temaki.jpg';
 
 // What the team does, each shown with a photo. The first one is the big one. Keep these short.
@@ -67,24 +67,23 @@ const awards = [
 const mailTo = (address: string, subject: string, body = '') =>
   `mailto:${address}?subject=${encodeURIComponent(subject)}${body && `&body=${encodeURIComponent(body)}`}`;
 
-// Who to write to, for the four reasons people contact us.
+// Who to write to, for the main reasons people contact us.
 const routes = [
-  { title: 'Ask us anything', text: 'Joining, our robots, or just to say hi.', email: site.email.general, href: `mailto:${site.email.general}` },
   {
-    title: 'Invite us',
-    text: 'We can come and talk about robotics at your school or event. Tell us when, where and for what ages.',
+    title: 'Ask or invite us',
+    text: 'Ask us anything, or have us come and talk about robotics at your school or event. Tell us when, where and for what ages.',
     email: site.email.general,
-    href: mailTo(site.email.general, 'Inviting Sushi Squad to an event', 'What the event is:\nDate and place:\nAges:\n'),
+    href: `mailto:${site.email.general}`,
   },
   { title: 'Sponsor us', text: 'Help pay for our next robot.', more: { label: 'How sponsoring works', href: '/sponsors' }, email: site.email.sponsorship, href: mailTo(site.email.sponsorship, 'Sponsoring Sushi Squad') },
   { title: 'Mentor us', text: 'No technical background needed.', more: { label: 'What mentors do', href: '/sponsors#mentor' }, email: site.email.mentors, href: mailTo(site.email.mentors, "I'd like to mentor Sushi Squad") },
 ];
 
 const contacts = [
-  { icon: 'instagram', label: '@sushisquad7461', detail: 'Follow us on Instagram', href: site.links.instagram },
-  { icon: 'youtube', label: 'Sushi Squad 7461', detail: 'Watch our robot reveals on YouTube', href: site.links.youtube },
-  { icon: 'github', label: 'SushiSquad7461', detail: 'See our robot code on GitHub', href: site.links.github },
-  ...(shopOpen ? [{ icon: 'bag', label: 'shop.sushisquad.org', detail: 'Buy our merch', href: site.links.shop } as const] : []),
+  { icon: 'instagram', label: '@sushisquad7461', site: 'Instagram', detail: 'Follow us on Instagram', href: site.links.instagram },
+  { icon: 'youtube', label: 'Sushi Squad 7461', site: 'YouTube', detail: 'Watch our robot reveals on YouTube', href: site.links.youtube },
+  { icon: 'github', label: 'SushiSquad7461', site: 'GitHub', detail: 'See our robot code on GitHub', href: site.links.github },
+  ...(shopOpen ? [{ icon: 'bag', label: 'shop.sushisquad.org', site: 'Shop', detail: 'Buy our merch', href: site.links.shop } as const] : []),
 ] as const;
 ---
 
@@ -109,7 +108,7 @@ const contacts = [
         width={2000}
         widths={[640, 1100, 1600, 2000]}
         sizes="(min-width: 1152px) 1088px, 92vw"
-        class="photo-ring aspect-[16/10] w-full rounded-card object-cover sm:aspect-[5/2] lg:aspect-[2.45/1] lg:rounded-[3rem]"
+        class="photo-ring aspect-[16/10] w-full rounded-card bg-[#2f4020] object-cover sm:aspect-[5/2] lg:aspect-[2.45/1] lg:rounded-[3rem]"
         loading="eager"
         fetchpriority="high"
       />
@@ -220,15 +219,15 @@ const contacts = [
           <figure class="hidden flex-col sm:flex">
             <div class="relative flex-1">
               <Image
-                src={rocketEngine}
-                alt="Our team and members of Team 1983 with both robots, in front of a rocket engine"
+                src={kaiten}
+                alt="Kaiten, with red bumpers, driving past a metal barrier during a match"
                 width={1300}
                 widths={[640, 1000, 1300]}
                 sizes="(min-width: 1024px) 620px, 55vw"
-                class="absolute inset-0 h-full w-full rounded-card object-cover object-[50%_100%]"
+                class="absolute inset-0 h-full w-full rounded-card object-cover object-[50%_80%]"
               />
             </div>
-            <figcaption class="mt-2">With our friends from Team 1983 in 2026</figcaption>
+            <figcaption class="mt-2">Kaiten, our 2020 robot</figcaption>
           </figure>
         </div>
       </div>
@@ -275,18 +274,18 @@ const contacts = [
     <section id="contact" class="contact-curve bg-sakura pt-14 pb-20 text-ink sm:pt-20 sm:pb-28">
       <div class="container-page">
         <h2 class="section-title [--edge:var(--color-salmon)]">Contact us</h2>
-        <ul class="mt-8 grid gap-x-14 sm:mt-10 md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
+        <ul class="mt-8 grid gap-x-14 sm:mt-10 md:grid-cols-3 md:gap-x-6 lg:gap-x-10">
           {
             routes.map((c) => (
               <li class="flex flex-col items-start border-t-4 border-ink py-6 sm:pb-10">
-                <h3 class="text-3xl leading-tight sm:text-[2.75rem]">{c.title}</h3>
+                <h3 class="text-3xl leading-tight sm:text-4xl md:text-3xl lg:text-4xl">{c.title}</h3>
                 <p class="mt-2 mb-4 max-w-[40ch] text-xl leading-snug">
                   {c.text}{' '}
                   {c.more && <a href={c.more.href} class="underline underline-offset-4 hover:no-underline">{c.more.label}</a>}
                 </p>
                 <a
                   href={c.href}
-                  class="mt-auto text-[min(1.75rem,7.2vw)] leading-tight font-bold underline decoration-salmon decoration-[0.12em] underline-offset-[0.25em] [text-decoration-skip-ink:none] hover:decoration-black lg:text-4xl"
+                  class="mt-auto text-[min(1.75rem,7.2vw)] leading-tight font-bold md:text-[1.35rem] underline decoration-salmon decoration-[0.12em] underline-offset-[0.25em] [text-decoration-skip-ink:none] hover:decoration-black lg:text-[1.9rem]"
                 >
                   {c.email}
                 </a>
@@ -294,17 +293,18 @@ const contacts = [
             ))
           }
         </ul>
-        <ul class="grid gap-x-6 border-t-4 border-ink pt-4 md:grid-cols-3">
+        <ul class="grid auto-cols-fr grid-flow-col gap-x-6 border-t-4 border-ink pt-4 lg:gap-x-10">
           {
             contacts.map((c) => (
               <li>
-                <a href={c.href} target="_blank" rel="noopener" class="group flex items-center gap-4 py-2.5 sm:py-4">
+                <a href={c.href} target="_blank" rel="noopener" class="group flex flex-col gap-2 py-3 md:flex-row md:items-center md:gap-4 md:py-4">
                   <span class="grid size-12 shrink-0 place-items-center rounded-full bg-black text-sky transition group-hover:bg-sky group-hover:text-black">
                     <Icon name={c.icon} size={24} />
                   </span>
                   <span class="leading-tight">
-                    <span class="block text-2xl group-hover:underline">{c.label}</span>
-                    <span class="block text-lg text-slate">{c.detail}</span>
+                    <span class="block text-xl group-hover:underline md:hidden">{c.site}</span>
+                    <span class="hidden text-2xl group-hover:underline md:block">{c.label}</span>
+                    <span class="hidden text-lg text-slate md:block">{c.detail}</span>
                   </span>
                 </a>
               </li>
