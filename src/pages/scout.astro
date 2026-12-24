@@ -61,6 +61,9 @@ a { color: inherit; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.75rem; padding: .7rem 1.9rem; background: #000; color: #fff; border: 2px solid #000; font: 400 1.35rem/1.2 var(--brand); text-align: center; text-decoration: none; transition: background-color .15s, color .15s; }
 .btn:hover { background: #fff; color: #000; }
 .pitch .btn { margin-top: 1.75rem; font-size: 1.6rem; min-height: 4.5rem; padding-inline: 2.4rem; }
+.pitch .note { margin-top: 1.25rem; max-width: 32em; }
+.pitch .note a { text-underline-offset: .2em; }
+.pitch .note:not([hidden]) + .btn { margin-top: 1.1rem; }
 .pitch .meta { margin-top: .7rem; min-height: 1.45em; }
 .pitch .meta a { text-underline-offset: .2em; }
 .nori { align-self: end; width: 100%; height: auto; animation: pop .7s cubic-bezier(.2, 1.3, .4, 1) .15s both; }
@@ -76,6 +79,7 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
 .windows .panel { background: var(--sky); } .android .panel { background: var(--pink); } .web .panel { background: var(--lilac); }
 .platform h3 { font-size: 2.1rem; margin-top: 1.4rem; }
 .platform .for { margin-top: .4rem; color: #d6d6d6; }
+.platform .for a { color: var(--sky); text-underline-offset: .2em; }
 .act { margin-top: 1.2rem; }
 .act .btn { width: 100%; padding-inline: .75rem; background: #fff; color: #000; border-color: #fff; }
 .act .btn:hover { background: #000; color: #fff; }
@@ -111,6 +115,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
 }
 @media (max-width: 48rem) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { padding-top: 1.5rem; }
   .pitch { padding-bottom: 1.5rem; }
   .pitch .btn { width: 100%; padding-inline: 1rem; }
   .nori { width: 62%; justify-self: end; }
@@ -118,6 +123,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
 @media (max-width: 24rem) {
   .top { font-size: 1.1rem; }
   .top a { white-space: nowrap; gap: .5rem; }
+  .top .wrap { gap: .75rem; }
+  .top img { height: 1.25rem; }
   .pitch .btn { font-size: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nori { animation: none; } .btn { transition: none; } }
@@ -126,7 +133,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
 <body>
 <header class="top"><div class="wrap">
   <a href="/"><img src="/tamago.svg" alt="" width="60" height="30">Sushi Squad 7461</a>
-  <a href="https://github.com/SushiSquad7461/SushiScout">Source code</a>
+  <a href="/">Back to team site</a>
 </div></header>
 
 <main>
@@ -134,6 +141,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
   <h1>sushiscout</h1>
   <div class="pitch">
     <p>Match scouting for FRC and FTC teams. It keeps saving when the venue wifi drops.</p>
+    <p class="note" id="main-note" hidden>New to SushiScout? <a href="https://sushiscout26-a8f5d.web.app">Start with the web app</a>. The Windows app can’t create an account.</p>
     <a class="btn" id="main" href="#get">Choose your device</a>
     <p class="meta" id="main-meta">For Windows, Android, iPhone and the web.</p>
   </div>
@@ -149,14 +157,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
 
     <article class="platform windows">
       <div class="panel"><img src="/images/scout/daimler.svg" alt="" width="612" height="595" loading="lazy"></div>
-      <div><h3>Windows</h3><p class="for">For a laptop or desktop.</p></div>
+      <div><h3>Windows</h3><p class="for">For a laptop or desktop. New to SushiScout? <a href="https://sushiscout26-a8f5d.web.app">Start with the web app</a>, because this one can’t create an account.</p></div>
       <div class="act"><a class="btn" data-get="windows" href="https://github.com/SushiSquad7461/SushiScout/releases">Download for Windows</a><p class="meta" data-meta="windows">Zip file, from GitHub</p></div>
       <div class="setup"><ol>
         <li>Unzip the file and run <b>frontend.exe</b>.</li>
         <li>If Windows says it protected your PC, select <b>More info</b>, then <b>Run anyway</b>.</li>
         <li>If the app doesn’t start, install <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft’s Visual C++ package</a> and try again.</li>
       </ol>
-      <p>New to SushiScout? Sign in with Google on Android or the web first. Then enter the same email on Windows and select <b>Forgot Password?</b> to set a password.</p></div>
+      <p>Sign in with the email you use on Android or the web. The first time, enter it and select <b>Forgot Password?</b> to set a password.</p></div>
     </article>
 
     <article class="platform android">
@@ -197,14 +205,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
 
 <footer><div class="wrap">
   <p>Made by Sushi Squad, FRC Team 7461.</p>
-  <nav aria-label="More links"><a href="https://github.com/SushiSquad7461/SushiScout/releases">All versions</a><a href={`mailto:${site.email.general}`}>Email us</a><a href="/">Main website</a></nav>
+  <nav aria-label="More links"><a href="https://github.com/SushiSquad7461/SushiScout/releases">All versions</a><a href={`mailto:${site.email.general}`}>Email us</a><a href="https://github.com/SushiSquad7461/SushiScout">Source code</a><a href="/">Back to team site</a></nav>
 </div></footer>
 
 <script is:inline>
 (() => {
   const web = 'https://sushiscout26-a8f5d.web.app';
   const main = document.getElementById('main'), meta = document.getElementById('main-meta');
-  const others = 'Or <a href="#get">choose another device</a>.';
+  let others = 'Or <a href="#get">choose another device</a>.';
 
   // Offer the version for this device first.
   const ua = navigator.userAgent;
@@ -213,10 +221,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
   if (device === 'web') {
     main.textContent = 'Open the web app';
     main.href = web;
+    others = 'At a competition, open it before you lose wifi and keep it open. ' + others;
   } else {
     main.textContent = button(device).textContent;
     main.href = button(device).href;
   }
+  document.getElementById('main-note').hidden = device !== 'windows';
   meta.innerHTML = others;
 
   // Point the buttons at the newest release. If this fails, they still open the list of versions on GitHub.
