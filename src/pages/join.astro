@@ -56,7 +56,7 @@ const interestMail = `mailto:${email.general}?subject=${encodeURIComponent("I'd 
 
   <section class="bg-black pt-4">
     <BigMoment
-      title="Pick a subteam"
+      title={recruiting.open ? 'Pick a subteam' : 'Our subteams'}
       size={10.8}
       photo={{ src: rocketEngine, alt: 'Our team and members of Team 1983 with both robots, in front of a rocket engine', class: 'object-bottom sm:object-[50%_92%]' }}
       caption="With our friends from Team 1983 in 2026"
@@ -67,7 +67,7 @@ const interestMail = `mailto:${email.general}?subject=${encodeURIComponent("I'd 
   <div class="container-page py-14 sm:py-20">
 
     <section>
-      <h2 class="mb-6 text-4xl sm:text-5xl">Start now</h2>
+      <h2 class="mb-6 text-4xl sm:text-5xl">{recruiting.open ? 'Start now' : 'While you wait'}</h2>
       <LinkCards
         color="bg-sakura"
         items={[

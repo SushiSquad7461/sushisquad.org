@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
-  /** On phones, leave out the tier names and lines to save space. Used on the home page. */
+  /** Takes less space on phones. Used on the home page. */
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
@@ -39,8 +39,8 @@ const groups = tiers
 <div>
   {
     groups.map((tier) => (
-      <div class:list={['grid gap-x-10 gap-y-4 border-t-2 border-ink py-7 sm:py-8 lg:items-center lg:grid-cols-[9rem_1fr]', compact && 'max-sm:border-0 max-sm:py-2.5']}>
-        <h3 class:list={['text-3xl', compact && 'max-sm:sr-only']}>{tier.label}</h3>
+      <div class:list={['grid gap-x-10 gap-y-4 border-t-2 border-ink py-7 sm:py-8 lg:items-center lg:grid-cols-[9rem_1fr]', compact && 'max-sm:border-t max-sm:gap-y-1 max-sm:py-4']}>
+        <h3 class:list={['text-3xl', compact && 'max-sm:text-xl']}>{tier.label}</h3>
         <ul class="flex flex-wrap items-center justify-center gap-x-[2%] gap-y-5 sm:gap-y-6 sm:gap-x-5 md:justify-between md:gap-x-2.5 xl:gap-x-5">
           {tier.sponsors.map((s) => (
             <li class:list={[tier.item, compact && tier.id === 'gigabyte' && 'max-sm:w-[31%]']}>

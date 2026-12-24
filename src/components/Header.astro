@@ -16,14 +16,14 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
       <span class="font-brand text-[min(1.5rem,6.2vw)] leading-none whitespace-nowrap">Sushi Squad 7461</span>
     </a>
 
-    <ul class="hidden items-center gap-5 lg:flex xl:gap-7">
+    <ul class="hidden items-center gap-4 lg:flex xl:gap-7">
       {
         nav.map((item) => (
           <li>
             <a
               href={item.href}
               {...external(item.href)}
-              class:list={['text-lg tracking-wide uppercase transition hover:text-sky aria-[current]:text-sky', isActive(item.href) ? 'text-sky' : 'text-white']}
+              class:list={['inline-block py-1 text-lg tracking-wide uppercase transition hover:text-sky aria-[current]:text-sky', isActive(item.href) ? 'text-sky' : 'text-white']}
               aria-current={item.href === current ? 'page' : undefined}
             >
               {item.label}
@@ -33,7 +33,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
         ))
       }
       <li>
-        <a href={site.links.donate} target="_blank" rel="noopener" class="block rounded-full bg-sky px-5 py-1 text-lg tracking-wide text-black uppercase transition hover:bg-white">
+        <a href={site.links.donate} target="_blank" rel="noopener" class="block whitespace-nowrap rounded-full bg-sky px-5 py-1 text-lg tracking-wide text-black uppercase transition hover:bg-white">
           Donate <Icon name="external" size={16} class="inline align-[-1px]" />
         </a>
       </li>
@@ -99,6 +99,8 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
         toggle.focus();
       }
     });
+    // So does turning a tablet, once the full menu fits.
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
     // A tap outside the menu closes it.
     document.addEventListener('click', (e) => {
       if (e.target instanceof Node && !toggle.contains(e.target) && !menu.contains(e.target)) setOpen(false);

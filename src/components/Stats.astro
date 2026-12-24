@@ -17,7 +17,7 @@ const { items, accent = '', layout = 'wide', class: className } = Astro.props;
     items.map((s) => (
       <div class="flex flex-col-reverse justify-end">
         <dt class="mt-1 text-lg leading-tight sm:text-xl">{s.label}</dt>
-        <dd class:list={['font-brand text-[2.6rem] leading-none whitespace-nowrap md:text-5xl lg:text-6xl', accent]}>{s.value}</dd>
+        <dd class:list={['font-brand text-[min(2.6rem,11.5vw)] leading-none whitespace-nowrap md:text-5xl lg:text-6xl', accent]}>{s.value}</dd>
       </div>
     ))
   }
