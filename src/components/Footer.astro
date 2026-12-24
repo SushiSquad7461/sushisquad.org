@@ -5,8 +5,8 @@ import { nav, shopOpen, site } from '../data/site';
 const year = new Date().getFullYear();
 const links = [
   ...nav,
-  { label: 'Parent hub', href: '/parents' },
-  { label: 'Mentor hub', href: '/mentors' },
+  { label: 'Parent hub', href: site.links.parentHub },
+  { label: 'Mentor hub', href: site.links.mentorHub },
   ...(shopOpen ? [{ label: 'Shop', href: site.links.shop }] : []),
   { label: 'Donate', href: site.links.donate },
 ];
@@ -19,12 +19,12 @@ const links = [
       <p class="leading-snug text-white/80">© {year} Sushi Squad<br />{site.team}</p>
     </div>
 
-    <ul class="flex max-w-xl flex-wrap xl:max-w-2xl gap-x-6 text-lg lg:gap-x-5 tracking-wide uppercase lg:justify-center">
+    <ul class="flex max-w-xl flex-wrap xl:max-w-2xl gap-x-6 text-lg lg:gap-x-3.5 tracking-wide uppercase lg:justify-center">
       {
         links.map((l) => (
           <li>
             <a href={l.href} class="inline-block py-2 hover:text-sky lg:py-1" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
-              {l.label}
+              {l.label}{l.href.startsWith('http') && <Icon name="external" size={14} class="ml-1 inline align-[-1px]" />}
             </a>
           </li>
         ))

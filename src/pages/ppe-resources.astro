@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import LinkCards from '../components/LinkCards.astro';
+import VideoLink from '../components/VideoLink.astro';
+import faceShield from '../assets/videos/face-shield.jpg';
 
 const materials = [
   {
@@ -52,13 +54,13 @@ const materials = [
     <section>
       <h2 class="mb-6 text-4xl sm:text-5xl">Put one together</h2>
       <div class="grid gap-5 lg:grid-cols-[1.7fr_1fr]">
-        <iframe
-          class="aspect-video w-full rounded-card bg-slate"
-          src="https://www.youtube-nocookie.com/embed/n0AqmuvzXFM"
-          title="Our face shield assembly video"
-          loading="lazy"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
+        <VideoLink
+          src={faceShield}
+          title="How we make a face shield"
+          href="https://www.youtube.com/watch?v=n0AqmuvzXFM"
+          sizes="(min-width: 1024px) 680px, 92vw"
+          class="aspect-video"
+        />
         <LinkCards
           columns={1}
           items={[

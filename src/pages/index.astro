@@ -18,8 +18,8 @@ import matchWide from '../assets/photos/2026-match-wide.jpg';
 import matchPhone from '../assets/photos/2026-match-phone.jpg';
 import presenting from '../assets/photos/presenting.jpg';
 import teamDinner from '../assets/photos/team-dinner.jpg';
-import kaiten from '../assets/photos/2020-kaiten.jpg';
-import temaki from '../assets/videos/2023-temaki.jpg';
+import shooting from '../assets/photos/2026-shooting.jpg';
+import reveal2025 from '../assets/videos/2025-reveal.jpg';
 
 // What the team does, each shown with a photo. The first one is the big one. Keep these short.
 const work = [
@@ -54,14 +54,14 @@ const work = [
 
 // The moments we're proudest of, then other awards, newest first. Full details live in src/data/history.yaml.
 const highlights = [
-  { year: '2019 & 2023', title: 'Twice at the FIRST Championship', text: 'We qualified in our very first season, and again in 2023.' },
-  { year: '2023', title: 'Sammamish event winner', text: 'We won our district event together with our alliance partners.' },
+  { year: '2026', title: 'Alliance captain, twice', text: 'We led a playoff alliance at both of our district events.' },
+  { year: '2023', title: 'Sammamish event winner', text: 'We won our district event with our alliance partners, then played at the FIRST Championship.' },
   { year: '2021', title: "FIRST Dean's List winner", text: 'One of the highest honors a student can earn in FIRST.' },
 ];
 const awards = [
   { year: 2025, text: 'Gracious Professionalism Award' },
   { year: 2022, text: 'District Engineering Inspiration Award' },
-  { year: 2019, text: 'Rookie All-Star Award' },
+  { year: 2019, text: 'Rookie All-Star Award, and our first Championship' },
 ];
 
 const mailTo = (address: string, subject: string, body = '') =>
@@ -189,7 +189,7 @@ const contacts = [
 
         <!-- Highlights, then a video and a photo -->
         <h3 class="mt-16 text-5xl sm:mt-24 sm:text-6xl">Highlights</h3>
-        <ul class="mt-6 grid gap-x-10 sm:mt-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-[1.35fr_1fr_1fr] lg:gap-x-10">
+        <ul class="mt-6 grid gap-x-10 sm:mt-8 md:grid-cols-3 md:gap-x-5">
           {
             highlights.map((h) => (
               <li class="grid grid-cols-[4.5rem_1fr] gap-x-4 border-t-4 border-sky py-5 sm:block md:pb-0">
@@ -200,34 +200,34 @@ const contacts = [
             ))
           }
         </ul>
-        <ul class="mt-4 grid gap-x-10 gap-y-1 border-t border-white/25 pt-5 text-xl leading-snug sm:mt-9 md:grid-cols-3 md:gap-x-6 lg:grid-cols-[1.35fr_1fr_1fr] lg:gap-x-10">
+        <ul class="mt-4 grid gap-x-10 gap-y-1 border-t border-white/25 pt-5 text-xl leading-snug sm:mt-9 md:grid-cols-3 md:gap-x-5">
           {
             awards.map((a) => (
               <li><span class="mr-2 text-salmon md:mr-0 md:block">{a.year}</span>{a.text}</li>
             ))
           }
         </ul>
-        <div class="mt-9 grid gap-5 sm:mt-12 sm:grid-cols-[1.36fr_1fr]">
+        <div class="mt-9 grid gap-5 sm:mt-12 sm:grid-cols-2">
           <VideoLink
-            src={temaki}
-            title="The reveal of Temaki, our 2023 robot"
-            href="https://www.youtube.com/watch?v=nDkH5f7Ipno"
+            src={reveal2025}
+            title="The reveal of Takoyaki, our 2025 robot"
+            href="https://www.youtube.com/watch?v=Y9KuTpYHMp8"
             sizes="(min-width: 1024px) 620px, (min-width: 640px) 55vw, 92vw"
-            class="aspect-[16/9]"
+            class="aspect-[16/10]"
           />
           <!-- As tall as the video next to it. Left out on phones to keep the page short. -->
           <figure class="hidden flex-col sm:flex">
             <div class="relative flex-1">
               <Image
-                src={kaiten}
-                alt="Kaiten, with red bumpers, driving past a metal barrier during a match"
+                src={shooting}
+                alt="Shiro Saba, with blue bumpers, shooting a yellow ball during a match"
                 width={1300}
                 widths={[640, 1000, 1300]}
                 sizes="(min-width: 1024px) 620px, 55vw"
-                class="absolute inset-0 h-full w-full rounded-card object-cover object-[50%_80%]"
+                class="absolute inset-0 h-full w-full rounded-card object-cover object-[52%_50%]"
               />
             </div>
-            <figcaption class="mt-2">Kaiten, our 2020 robot</figcaption>
+            <figcaption class="mt-2">Shiro Saba at a 2026 event</figcaption>
           </figure>
         </div>
       </div>
@@ -244,7 +244,7 @@ const contacts = [
             width={1200}
             widths={[480, 800, 1200]}
             sizes="(min-width: 1024px) 500px, 92vw"
-            class="order-last aspect-[4/3] w-full rounded-card object-cover object-[50%_60%] lg:order-none lg:aspect-auto lg:h-full lg:min-h-0 lg:object-[50%_18%]"
+            class="order-last aspect-[4/3] w-full rounded-card object-cover object-[50%_12%] lg:order-none lg:aspect-auto lg:h-full lg:min-h-0 lg:object-[50%_18%]"
           />
           <div>
             <p class="text-[1.35rem] leading-snug sm:text-3xl sm:leading-[1.3]">
@@ -256,8 +256,7 @@ const contacts = [
                 {site.recruiting.open ? 'Applications are open now!' : site.recruiting.closedMessage}
               </p>
               <p class="mt-4 text-xl leading-snug">
-                {site.subteams.map((t) => t.name).slice(0, -1).join(', ')} or {site.subteams.at(-1)?.name}: see which subteam fits you, what it costs and how
-                much time it takes.
+                See which subteam fits you, what it costs and how much time it takes.
               </p>
               <p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a href="/join" class="btn-solid">All about joining</a>
@@ -274,7 +273,7 @@ const contacts = [
     <section id="contact" class="contact-curve bg-sakura pt-14 pb-20 text-ink sm:pt-20 sm:pb-28">
       <div class="container-page">
         <h2 class="section-title [--edge:var(--color-salmon)]">Contact us</h2>
-        <ul class="mt-8 grid gap-x-14 sm:mt-10 md:grid-cols-3 md:gap-x-6 lg:gap-x-10">
+        <ul class="mt-8 grid gap-x-14 sm:mt-10 md:grid-cols-3 md:gap-x-5">
           {
             routes.map((c) => (
               <li class="flex flex-col items-start border-t-4 border-ink py-6 sm:pb-10">
@@ -293,11 +292,11 @@ const contacts = [
             ))
           }
         </ul>
-        <ul class="grid auto-cols-fr grid-flow-col gap-x-6 border-t-4 border-ink pt-4 lg:gap-x-10">
+        <ul class="grid auto-cols-fr grid-flow-col gap-x-5 border-t-4 border-ink pt-4">
           {
             contacts.map((c) => (
               <li>
-                <a href={c.href} target="_blank" rel="noopener" class="group flex flex-col gap-2 py-3 md:flex-row md:items-center md:gap-4 md:py-4">
+                <a href={c.href} target="_blank" rel="noopener" class="group flex flex-col gap-2 py-3 md:flex-row md:gap-4 md:py-4 lg:items-center">
                   <span class="grid size-12 shrink-0 place-items-center rounded-full bg-black text-sky transition group-hover:bg-sky group-hover:text-black">
                     <Icon name={c.icon} size={24} />
                   </span>
@@ -327,7 +326,7 @@ const contacts = [
             Robots are expensive. These companies and organizations help us build ours.
           </p>
         </div>
-        <Sponsors />
+        <Sponsors compact />
         <p class="border-t-2 border-ink pt-8"><a href="/sponsors" class="btn">Become a sponsor</a></p>
       </div>
     </section>

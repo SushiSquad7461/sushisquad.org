@@ -8,7 +8,7 @@ import Stats from '../components/Stats.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { stats } from '../data/stats';
-import shooting from '../assets/photos/2026-shooting.jpg';
+import robotDisplay from '../assets/photos/2026-robot-display.jpg';
 import pitCode from '../assets/photos/2026-pit-code.jpg';
 import bannerWide from '../assets/photos/2022-sponsor-wide.jpg';
 import banner2022 from '../assets/photos/2022-sponsor-banner.jpg';
@@ -34,7 +34,7 @@ const steps = [
   <PageHero
     title="Sponsor us"
     subtitle="We're a community team, not a school team, so we run on sponsors, donations and member dues."
-    photo={{ src: shooting, alt: 'Shiro Saba, our 2026 robot, shooting a yellow ball during a match', position: '50% 55%' }}
+    photo={{ src: robotDisplay, alt: 'Shiro Saba, our 2026 robot, in front of a mural of Earth that says for the benefit of Earth', position: '50% 38%' }}
   >
     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
       <a href={mail} class="btn">Become a sponsor</a>
@@ -57,8 +57,8 @@ const steps = [
       <div>
         <h2 class="text-4xl sm:text-5xl">Who you'd be backing</h2>
         <p class="mt-5 text-[1.35rem] leading-snug sm:text-2xl sm:leading-snug">
-          In 2019 we were 16 students with very little mentorship, and we made it to the FIRST Championship in our first
-          season. In 2023 we won a district event and went back.
+          In 2023 we won a district event and went to the FIRST Championship for the second time. In 2026 we captained a
+          playoff alliance at both of our district events.
         </p>
         <p class="mt-4 text-xl leading-snug text-white/85">
           Students run the team, including the budget. <a href="/history" class="text-sky underline underline-offset-4 hover:text-white">See every season and award</a>.
@@ -69,9 +69,10 @@ const steps = [
         accent="text-salmon"
         items={[
           { value: '30–50', label: 'students in a typical year' },
-          { value: 5, label: 'schools today' },
           { value: stats.awards, label: 'awards and honors since 2019' },
-          { value: stats.championships, label: 'trips to the FIRST Championship' },
+          // These two are from the stand-up banner in our 2022 pit.
+          { value: '$170k+', label: 'raised by 2022' },
+          { value: '2,000+', label: 'hours of outreach by 2022' },
         ]}
       />
     </section>
@@ -84,6 +85,7 @@ const steps = [
         Our tiers are named after computer storage, so Terabyte is the biggest.
       </p>
       <Sponsors />
+      <p class="border-t-2 border-ink pt-8 pb-6"><a href={mail} class="btn">Become a sponsor</a></p>
     </div>
   </section>
 
@@ -109,7 +111,7 @@ const steps = [
       size={9.6}
       photo={{
         src: bannerWide,
-        alt: 'The banner over our 2022 pit, with sponsor logos and the words thank you to our sponsors',
+        alt: 'The banner over our 2022 pit. It says Sushi Squad 7461 and thank you to our sponsors, next to their logos',
         class: 'sm:object-bottom sm:aspect-[2/1]',
       }}
       phonePhoto={banner2022}
@@ -119,9 +121,6 @@ const steps = [
         <p class="text-[1.35rem] leading-snug sm:text-3xl sm:leading-[1.3]">
           Every sponsor's logo goes on this website. In 2022 our sponsors were also on the banner over our pit, shown here,
           and on the front of our robot, where other teams, judges and visitors could see them.
-        </p>
-        <p class="mt-6 text-[1.35rem] leading-snug text-salmon sm:text-2xl">
-          By 2022 we had raised more than $170,000 and put in over 2,000 hours of outreach.
         </p>
         <p class="mt-8"><a href={mail} class="btn-solid">Become a sponsor</a></p>
       </div>

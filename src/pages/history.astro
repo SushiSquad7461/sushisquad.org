@@ -11,7 +11,6 @@ import VideoLink from '../components/VideoLink.astro';
 import { site } from '../data/site';
 import { stats } from '../data/stats';
 import match2026 from '../assets/photos/2026-match.jpg';
-import reveal2026 from '../assets/photos/2026-reveal.jpg';
 import robotDisplay from '../assets/photos/2026-robot-display.jpg';
 import robotArt from '../assets/photos/2026-robot-art.jpg';
 import champs2022 from '../assets/photos/2022-champs-team.jpg';
@@ -25,8 +24,7 @@ import video2019 from '../assets/videos/2019-peak-performance.jpg';
 // Photos for the years we have some: one wide photo, or two side by side.
 const photos: Record<number, { src: ImageMetadata; alt: string; caption: string; position?: string }[]> = {
   2026: [
-    { src: reveal2026, alt: 'Shiro Saba on the practice field, with lettering that says 2026 Robot Reveal, Shiro-Saba', caption: 'Shiro Saba, our 2026 robot', position: '50% 88%' },
-    { src: robotDisplay, alt: 'Shiro Saba in front of a mural of Earth', caption: 'In front of a mural of Earth', position: '30% 95%' },
+    { src: robotDisplay, alt: 'Shiro Saba in front of a mural of Earth', caption: 'Shiro Saba in front of a mural of Earth', position: '30% 95%' },
     { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba', caption: 'Its hand-painted side panel', position: '38% 40%' },
   ],
   2022: [
@@ -87,7 +85,7 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
 
   {/* Stays under the header while you scroll, and marks the year you're reading. */}
   <nav class="sticky top-16 z-40 short:top-0 mt-6 bg-black sm:mt-8" aria-label="Jump to a year" data-years>
-    <ul class="container-page relative flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,#000_82%,transparent)] max-sm:pr-16">
+    <ul class="container-page relative flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,transparent,#000_5%,#000_82%,transparent)] max-sm:pr-16">
       {
         years.map((y) => (
           <li class="shrink-0">
