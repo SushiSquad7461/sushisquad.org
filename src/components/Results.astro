@@ -1,0 +1,32 @@
+---
+/** How we did at each event of a season. Used on the history page. */
+import Icon from './Icon.astro';
+
+interface Props {
+  results: { event: string; result: string }[];
+}
+const { results } = Astro.props;
+---
+
+{
+  results.length > 0 && (
+    <dl class:list={['mt-6 grid content-start gap-x-8 gap-y-4', results.length === 3 ? 'sm:grid-cols-3' : results.length > 1 && 'sm:grid-cols-2']}>
+      {results.map((r) => (
+        <div class="border-t-2 border-black/80 pt-3">
+          <dt class="text-xl leading-tight font-bold">{r.event}</dt>
+          <dd class="mt-0.5 text-lg leading-snug">
+            {r.result.startsWith('Winner') ? (
+              <>
+                <Icon name="trophy" size={18} class="mr-1.5 inline align-[-3px]" />
+                <strong>Winner</strong>
+                {r.result.slice(6)}
+              </>
+            ) : (
+              r.result
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

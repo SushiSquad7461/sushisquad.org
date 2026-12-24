@@ -18,7 +18,7 @@ export const site = {
     closedMessage: 'Applications are currently closed and will reopen in June 2027.',
   },
 
-  /** The subteams on our application form. Shown in the Join section. */
+  /** The subteams on our application form. Shown on the join page. */
   subteams: [
     { name: 'Mechanical', text: 'Making parts and putting the robot together' },
     { name: 'Programming', text: 'Robot code in Java, and our own team apps' },
@@ -30,12 +30,17 @@ export const site = {
     { name: 'Strategy', text: 'Scouting other teams and planning matches' },
   ],
 
-  /** Answers in the Join section to what students and parents ask first. Check the cost every summer. */
+  /** Answers on the join page to what students and parents ask first. Check the cost every summer. */
   joinFacts: [
     {
       question: 'What does it cost?',
       answer:
         'Dues were $750 for the 2025–26 season, with $100 off for every $1,000 a member helps raise. Financial aid is there for families who need it.',
+    },
+    {
+      question: 'How much time is it?',
+      answer:
+        'Up to five meetings a week in season (January to April), about five hours a week in summer, and about three meetings a week in the fall.',
     },
     {
       question: 'Do I need experience?',
@@ -87,7 +92,7 @@ export const site = {
       end: '2027-03-14',
       name: 'Kentridge',
       place: 'Kent, WA',
-      text: 'Our first district event of the season, at Kentridge High School in Kent, WA.',
+      text: 'Our first event of the season, at Kentridge High School in Kent, WA.',
       url: 'https://www.thebluealliance.com/event/2027waken',
       linkLabel: 'Event details',
       competition: true,
@@ -97,7 +102,7 @@ export const site = {
       end: '2027-04-04',
       name: 'Bonney Lake',
       place: 'Bonney Lake, WA',
-      text: 'Our second district event, at Bonney Lake High School in Bonney Lake, WA.',
+      text: 'Our second event of the season, at Bonney Lake High School in Bonney Lake, WA.',
       url: 'https://www.thebluealliance.com/event/2027wabon',
       linkLabel: 'Event details',
       competition: true,
@@ -107,13 +112,18 @@ export const site = {
   email: {
     general: 'team@sushisquad.org',
     sponsorship: 'team7461@gmail.com',
+    mentors: 'mentors@sushisquad.org',
   },
 
   links: {
     donate: 'https://www.paypal.com/donate?hosted_button_id=VTSBCU7UZFPLN',
+    /** Linked only while `shopOpen` is true, below. */
     shop: 'https://shop.sushisquad.org/',
+    youtube: 'https://www.youtube.com/@SushiSquad-nj7bz',
+    designClasses: 'https://www.youtube.com/watch?v=j3cD9Nhn_5s',
     instagram: 'https://www.instagram.com/sushisquad7461/',
     github: 'https://github.com/SushiSquad7461',
+    /** Linked only while `calendarUpToDate` is true, below. */
     calendar:
       'https://calendar.google.com/calendar/embed?src=c_dn187jjokiiprl9g7cvfu3m3ak%40group.calendar.google.com&ctz=America%2FLos_Angeles',
     mentorHub:
@@ -123,13 +133,19 @@ export const site = {
   },
 };
 
+/** Set to `true` once the shop has products in it again. It was empty in December 2026. */
+export const shopOpen = false;
+
+/** Set to `true` once the team's Google Calendar is kept up again. Its last event was in November 2024. */
+export const calendarUpToDate = false;
+
 /** Main navigation. `href` values starting with `/#` jump to a home page section. */
 export const nav = [
   { label: 'About', href: '/#about' },
-  { label: 'Join', href: '/#join' },
+  { label: 'Join', href: '/join' },
   { label: 'History', href: '/history' },
   { label: 'Calendar', href: '/calendar' },
   { label: 'Resources', href: '/resources' },
+  { label: 'Sponsors', href: '/sponsors' },
   { label: 'Contact', href: '/#contact' },
-  { label: 'Sponsors', href: '/#sponsors' },
 ];

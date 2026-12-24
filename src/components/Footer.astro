@@ -1,13 +1,13 @@
 ---
 import Icon from './Icon.astro';
-import { nav, site } from '../data/site';
+import { nav, shopOpen, site } from '../data/site';
 
 const year = new Date().getFullYear();
 const links = [
   ...nav,
   { label: 'Parent hub', href: '/parents' },
   { label: 'Mentor hub', href: '/mentors' },
-  { label: 'Shop', href: site.links.shop },
+  ...(shopOpen ? [{ label: 'Shop', href: site.links.shop }] : []),
   { label: 'Donate', href: site.links.donate },
 ];
 ---
@@ -19,7 +19,7 @@ const links = [
       <p class="leading-snug text-white/80">© {year} Sushi Squad<br />{site.team}</p>
     </div>
 
-    <ul class="flex max-w-xl flex-wrap gap-x-6 text-lg lg:gap-x-5 tracking-wide uppercase lg:justify-center">
+    <ul class="flex max-w-xl flex-wrap xl:max-w-2xl gap-x-6 text-lg lg:gap-x-5 tracking-wide uppercase lg:justify-center">
       {
         links.map((l) => (
           <li>
@@ -31,11 +31,12 @@ const links = [
       }
     </ul>
 
-    <div class="-ml-3 flex shrink-0 items-center gap-1 lg:ml-0">
-      <a href={`mailto:${site.email.general}`} class="p-3 hover:text-sky" aria-label="Email us"><Icon name="mail" size={24} /></a>
-      <a href={site.links.instagram} target="_blank" rel="noopener" class="p-3 hover:text-sky" aria-label="Instagram"><Icon name="instagram" size={24} /></a>
-      <a href={site.links.github} target="_blank" rel="noopener" class="p-3 hover:text-sky" aria-label="GitHub"><Icon name="github" size={24} /></a>
-      <span class="ml-2 font-brand text-xl text-salmon">See you at worlds!</span>
+    <div class="-ml-2.5 flex flex-wrap items-center lg:ml-0 lg:shrink-0">
+      <a href={`mailto:${site.email.general}`} class="p-2.5 hover:text-sky" aria-label="Email us"><Icon name="mail" size={24} /></a>
+      <a href={site.links.instagram} target="_blank" rel="noopener" class="p-2.5 hover:text-sky" aria-label="Instagram"><Icon name="instagram" size={24} /></a>
+      <a href={site.links.youtube} target="_blank" rel="noopener" class="p-2.5 hover:text-sky" aria-label="YouTube"><Icon name="youtube" size={24} /></a>
+      <a href={site.links.github} target="_blank" rel="noopener" class="p-2.5 hover:text-sky" aria-label="GitHub"><Icon name="github" size={24} /></a>
+      <span class="ml-2.5 font-brand text-xl whitespace-nowrap text-salmon">See you at worlds!</span>
     </div>
   </div>
 </footer>

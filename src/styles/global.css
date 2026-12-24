@@ -52,6 +52,12 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
+  /* Big monitors get everything a bit larger, so the page doesn't sit in a narrow strip. */
+  @media (min-width: 1700px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
   body {
     @apply bg-black font-sans text-lg leading-relaxed text-white antialiased;
   }

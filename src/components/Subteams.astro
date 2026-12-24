@@ -1,0 +1,50 @@
+---
+/** The subteams on our application form, each with a photo. Text: `subteams` in src/data/site.ts */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../data/site';
+import pitRepair from '../assets/photos/2026-pit-repair.jpg';
+import laptops from '../assets/photos/2026-pit-laptops.jpg';
+import robotArt from '../assets/photos/2026-robot-art.jpg';
+import youthEvent from '../assets/photos/youth-event.jpg';
+import pitWiring from '../assets/photos/pit-wiring.jpg';
+import designClass from '../assets/videos/design-cad.jpg';
+import sponsorBanner from '../assets/photos/2022-sponsor-banner.jpg';
+import stands from '../assets/photos/team-1.jpg';
+
+const photos: Record<string, { src: ImageMetadata; alt: string; position: string }> = {
+  Mechanical: { src: pitRepair, alt: 'A team member leaning over our 2026 robot in the pit', position: '72% 50%' },
+  Programming: { src: laptops, alt: 'Two programmers working on laptops in the pit', position: '40% 30%' },
+  Imagery: { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba, our 2026 robot', position: '38% 40%' },
+  Outreach: { src: youthEvent, alt: 'A team member running a field at a youth robotics competition', position: '80% 35%' },
+  Electrical: { src: pitWiring, alt: 'A team member in safety glasses working on the wiring of a robot', position: '55% 50%' },
+  Design: { src: designClass, alt: 'A 3D model of one of our robots, drawn in CAD', position: '50% 50%' },
+  Business: { src: sponsorBanner, alt: 'Sponsor logos on our 2022 pit banner', position: '100% 50%' },
+  Strategy: { src: stands, alt: 'Team members watching matches from the stands', position: '62% 55%' },
+};
+---
+
+<ul class="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 md:grid-cols-4">
+  {
+    site.subteams.map((t) => {
+      const photo = photos[t.name];
+      return (
+        <li>
+          {photo && (
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={700}
+              widths={[300, 500, 700]}
+              sizes="(min-width: 1152px) 257px, (min-width: 768px) 23vw, 45vw"
+              class="mb-3 aspect-square w-full rounded-2xl object-cover sm:rounded-card"
+              style={`object-position: ${photo.position}`}
+            />
+          )}
+          <h3 class="text-[min(1.5rem,6vw)] leading-tight lg:text-3xl">{t.name}</h3>
+          <p class="mt-1 text-lg leading-snug lg:text-xl">{t.text}</p>
+        </li>
+      );
+    })
+  }
+</ul>

@@ -20,11 +20,14 @@ npm run preview  # serve the built dist/ folder to double-check before pushing
 | ---------------------------------- | ------------------------------------------------------------------------------------- |
 | Open or close recruiting           | `src/data/site.ts`: set `recruiting.open` to `true`/`false`, update `closedMessage`   |
 | Change emails, donate/shop links   | `src/data/site.ts`                                                                    |
+| Show the shop or Google Calendar   | `src/data/site.ts`: set `shopOpen` or `calendarUpToDate` to `true` once they're filled |
+| Add a competition or event         | `events` in `src/data/site.ts` (also updates the calendar file people can download)   |
 | Add, remove or re-tier a sponsor   | `src/data/sponsors.yaml` (put the logo in `src/assets/sponsors/`)                     |
 | Add a season to the history page   | `src/data/history.yaml`                                                               |
 | Edit the programming guide         | `src/pages/programming-onboarding.md` (plain Markdown)                                |
 | Change dues, experience, location  | `joinFacts` in `src/data/site.ts`                                                     |
 | Change home page text or photos    | `src/pages/index.astro` (photos live in `src/assets/photos/`)                         |
+| Change the join or sponsor pages   | `src/pages/join.astro`, `src/pages/sponsors.astro`                                    |
 | Change the nav links               | `nav` in `src/data/site.ts`                                                           |
 
 Images in `src/assets/` are resized and converted to WebP automatically when the site is built, so

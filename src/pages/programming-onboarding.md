@@ -75,6 +75,7 @@ To explore it yourself, clone the repository and open it in WPILib VS Code.
 
 ## Lectures to watch
 
+- [Our intro to FRC programming](https://www.youtube.com/watch?v=DddxOPw_xQI), a class from our own team.
 - [A short introduction to PID control](https://www.youtube.com/watch?v=pTuPhJ0DJB8). WPILib and Phoenix 6 can do PID for you, but understanding how it works will help you tune your constants and debug issues.
 - [Trajectory tracking with WPILib](https://www.youtube.com/watch?v=wqJ4tY0u6IQ).
 - [How a robot project is structured](https://www.youtube.com/watch?v=wW_djLkD1B8). All the info is in the WPILib docs, but this is another way to learn it.

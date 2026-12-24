@@ -22,6 +22,7 @@ const history = defineCollection({
     year: z.number().int(),
     offseason: z.boolean().default(false),
     robot: z.string().optional(),
+    highlight: z.string().optional(),
     awards: z.array(z.string()).default([]),
     body: z.string().optional(),
     results: z.array(z.object({ event: z.string(), result: z.string() })).default([]),

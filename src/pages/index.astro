@@ -1,29 +1,23 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Sponsors from '../components/Sponsors.astro';
 import Icon from '../components/Icon.astro';
 import NextCompetition from '../components/NextCompetition.astro';
-import YearStrip from '../components/YearStrip.astro';
-import { site } from '../data/site';
+import Stats from '../components/Stats.astro';
+import { shopOpen, site } from '../data/site';
+import { stats } from '../data/stats';
 
 import teamPhoto from '../assets/photos/team-outdoors.jpg';
 import stands from '../assets/photos/team-1.jpg';
-import laptops from '../assets/photos/2026-pit-laptops.jpg';
-import youthEvent from '../assets/photos/youth-event.jpg';
 import kaiten from '../assets/photos/2020-kaiten.jpg';
 import pitRepair from '../assets/photos/2026-pit-repair.jpg';
 import matchWide from '../assets/photos/2026-match-wide.jpg';
 import presenting from '../assets/photos/presenting.jpg';
-import robotArt from '../assets/photos/2026-robot-art.jpg';
 import teamDinner from '../assets/photos/team-dinner.jpg';
-import pit2022 from '../assets/photos/2022-pit.jpg';
 import pitCode from '../assets/photos/2026-pit-code.jpg';
 import team2022 from '../assets/photos/2022-champs-team.jpg';
-import pitWiring from '../assets/photos/pit-wiring.jpg';
 
 // What the team does, each shown with a photo. The first one is the big one. Keep these short.
 const work = [
@@ -75,29 +69,12 @@ const photos = [
   { year: 2026, src: pitCode, alt: 'Team members working around the robot and laptops in our pit', caption: 'Working in our pit', position: '60% 50%' },
 ];
 
-// Photos for the subteams that have one, by name. The rest are listed in src/data/site.ts.
-const subteamPhotos: Record<string, { src: ImageMetadata; alt: string; position: string }> = {
-  Mechanical: { src: pitWiring, alt: 'A team member in safety glasses working on a robot', position: '55% 50%' },
-  Programming: { src: laptops, alt: 'Two programmers working on laptops in the pit', position: '40% 30%' },
-  Imagery: { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba, our 2026 robot', position: '38% 40%' },
-  Outreach: { src: youthEvent, alt: 'A team member running a field at a youth robotics competition', position: '80% 35%' },
-};
-
 const contacts = [
   { icon: 'instagram', label: '@sushisquad7461', detail: 'Follow us on Instagram', href: site.links.instagram },
-  { icon: 'bag', label: 'shop.sushisquad.org', detail: 'Buy our merch', href: site.links.shop },
+  { icon: 'youtube', label: 'Sushi Squad 7461', detail: 'Watch our robot reveals on YouTube', href: site.links.youtube },
   { icon: 'github', label: 'SushiSquad7461', detail: 'See our robot code on GitHub', href: site.links.github },
+  ...(shopOpen ? [{ icon: 'bag', label: 'shop.sushisquad.org', detail: 'Buy our merch', href: site.links.shop } as const] : []),
 ] as const;
-const history = await getCollection('history');
-const awardCount = history.reduce((n, h) => n + h.data.awards.length, 0);
-const proof = [
-  { value: '30–50', label: 'students in a typical year' },
-  { value: '5', label: 'schools they come from' },
-  { value: String(awardCount), label: 'awards and honors since 2019' },
-  { value: '2', label: 'trips to the FIRST Championship' },
-];
-
-const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi%20Squad`;
 ---
 
 <BaseLayout pattern={false}>
@@ -115,6 +92,8 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
     <div class="mt-9">
       <Image
         src={teamPhoto}
+        format="avif"
+        quality={55}
         alt="Sushi Squad team members standing and kneeling together on a lawn in front of tall evergreen trees"
         width={2000}
         widths={[640, 1100, 1600, 2000]}
@@ -134,6 +113,8 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
       </div>
       <Image
         src={matchWide}
+        format="avif"
+        quality={55}
         alt="Shiro Saba, our 2026 robot, driving through dozens of yellow balls during a match"
         width={2200}
         widths={[640, 1100, 1600, 2200]}
@@ -148,15 +129,26 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
           </p>
           <div>
             <p class="text-xl leading-snug text-white/85">
-              Our members come from five different schools, and in a typical year there are 30 to 50 of us. The team is
-              student led and runs on donations and sponsorships.
+              The team is student led and runs on donations and sponsorships. Students design, build and program the robot,
+              and handle the budget, branding and outreach too.
             </p>
             <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <a href="#join" class="btn-solid">How to join</a>
+              <a href="/join" class="btn-solid">How to join</a>
               <a href="/history" class="text-xl text-sky underline underline-offset-4 hover:text-white">Read our full history</a>
             </div>
           </div>
         </div>
+
+        <Stats
+          class="mt-11 border-t border-white/25 pt-8 sm:mt-14 sm:pt-10"
+          accent="text-salmon"
+          items={[
+            { value: '30–50', label: 'students in a typical year' },
+            { value: 5, label: 'schools they come from' },
+            { value: stats.seasons, label: 'seasons since 2019' },
+            { value: stats.awards, label: 'awards and honors' },
+          ]}
+        />
 
         <NextCompetition />
 
@@ -255,62 +247,17 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
               <p class="font-brand text-[1.7rem] leading-tight sm:text-3xl">
                 {site.recruiting.open ? 'Applications are open now!' : site.recruiting.closedMessage}
               </p>
-              <p class="mt-5">
-                {
-                  site.recruiting.open ? (
-                    <a href={site.recruiting.formUrl} class="btn-solid">Apply to join</a>
-                  ) : (
-                    <a href={`mailto:${site.email.general}?subject=${encodeURIComponent("I'd like to join Sushi Squad")}`} class="btn-solid">Tell us you're interested</a>
-                  )
-                }
+              <p class="mt-4 text-xl leading-snug">
+                {site.subteams.map((t) => t.name).slice(0, -1).join(', ')} or {site.subteams.at(-1)?.name}: see which subteam fits you, what it costs and how
+                much time it takes.
               </p>
-              <p class="mt-5 text-xl leading-snug">
-                {!site.recruiting.open && <>Or write to us at <a href={`mailto:${site.email.general}`} class="text-sky underline underline-offset-4 hover:text-white">{site.email.general}</a>.{' '}</>}
-                While you wait, try our <a href="/programming-onboarding" class="text-sky underline underline-offset-4 hover:text-white">free programming guide</a>{' '}
-                or <a href="/calendar" class="text-sky underline underline-offset-4 hover:text-white">come see us compete</a>.
+              <p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a href="/join" class="btn-solid">All about joining</a>
+                {site.recruiting.open && <a href={site.recruiting.formUrl} class="text-xl text-sky underline underline-offset-4 hover:text-white">Apply now</a>}
               </p>
             </div>
           </div>
         </div>
-
-        <!-- What students and parents ask first. The answers live in src/data/site.ts. -->
-        <h3 class="mt-14 text-4xl sm:mt-16 sm:text-5xl">Good to know</h3>
-        <dl class="mt-6 grid gap-5 lg:grid-cols-3">
-          {
-            site.joinFacts.map((f) => (
-              <div class="rounded-card bg-sakura p-6 sm:p-8">
-                <dt class="font-brand text-3xl leading-tight">{f.question}</dt>
-                <dd class="mt-3 text-xl leading-snug">{f.answer}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        <p class="mt-5 text-xl leading-snug">
-          Parents can find forms, payment options and more in the{' '}
-          <a href={site.links.parentHub} target="_blank" rel="noopener" class="underline underline-offset-4 hover:no-underline">parent hub <Icon name="external" size={18} class="inline align-[-2px]" /></a>.
-        </p>
-
-        <h3 class="mt-14 text-4xl sm:mt-16 sm:text-5xl">Pick a subteam</h3>
-        <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 lg:grid-cols-4">
-          {
-            site.subteams.map((t) => {
-              const photo = subteamPhotos[t.name];
-              return (
-                <li class:list={[!photo && 'border-t-2 border-black pt-3']}>
-                  {photo && (
-                    <Image src={photo.src} alt={photo.alt} width={700} widths={[300, 500, 700]} sizes="(min-width: 1152px) 257px, (min-width: 1024px) 23vw, 45vw" class="mb-3 aspect-square w-full rounded-2xl object-cover sm:rounded-card" style={`object-position: ${photo.position}`} />
-                  )}
-                  <span class="block font-brand text-[min(1.5rem,6vw)] leading-tight sm:text-3xl">{t.name}</span>
-                  <span class="mt-1 block text-lg leading-snug sm:text-xl">{t.text}</span>
-                </li>
-              );
-            })
-          }
-        </ul>
-        {site.recruiting.open && <p class="mt-6 text-xl">Not sure yet? That's an option on the application too.</p>}
-
-        <h3 class="mt-14 text-4xl sm:mt-16 sm:text-5xl">What a year looks like</h3>
-        <YearStrip class="mt-6 bg-black text-white" />
       </div>
     </section>
 
@@ -356,72 +303,23 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
       <!-- Old links pointed at #portfolio; keep that anchor working. -->
       <span id="portfolio" aria-hidden="true"></span>
       <div class="container-page">
-        <div class="grid items-center gap-x-14 gap-y-9 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <h2 class="section-title [--edge:var(--color-salmon)]">Sponsors</h2>
-            <p class="mt-6 text-[1.35rem] leading-snug sm:text-[1.7rem]">
-              We build a new robot from scratch every season, and our sponsors make that possible. Your support helps pay
-              for motors, electronics, raw materials, shop tools and competition registration.
-            </p>
-            <p class="mt-5 text-xl leading-snug">
-              Sponsors' logos go on this page, and have been on our robot and pit banner too. Our tiers are named after
-              computer storage, so Terabyte is the biggest. Email us and we'll go over the options with you.
-            </p>
-            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a href={sponsorMail} class="btn">Become a sponsor</a>
-              <a href={sponsorMail} class="text-xl underline underline-offset-4 hover:no-underline">{site.email.sponsorship}</a>
-            </div>
-          </div>
-          <figure>
-            <Image
-              src={pit2022}
-              alt="Our 2022 pit. A banner over it says Sushi Squad 7461 and thanks our sponsors, and our robot has a panel of sponsor logos on the front."
-              width={1200}
-              widths={[480, 800, 1200]}
-              sizes="(min-width: 1024px) 490px, 92vw"
-              class="aspect-[5/4] w-full rounded-card object-cover object-right"
-            />
-            <figcaption class="mt-2 text-lg text-slate">Sponsor logos on our banner and robot in 2022</figcaption>
-          </figure>
+        <div class="mb-10 grid items-end gap-x-14 gap-y-6 sm:mb-14 lg:grid-cols-[1.35fr_1fr]">
+          <h2 class="section-title [--edge:var(--color-salmon)]">Sponsors</h2>
+          <p class="text-[1.35rem] leading-snug sm:text-[1.6rem]">
+            We build a new robot from scratch every season. These are the people who make that possible.
+          </p>
         </div>
-
-        {/* What a sponsor is backing. All of these are said elsewhere on the site too. */}
-        <dl class="my-12 grid grid-cols-2 gap-x-6 gap-y-7 rounded-card bg-black p-7 text-white sm:my-14 sm:p-10 lg:grid-cols-4">
-          {
-            proof.map((p) => (
-              <div class="flex flex-col-reverse justify-end">
-                <dt class="mt-1 text-lg leading-snug sm:text-xl">{p.label}</dt>
-                <dd class="font-brand text-[2.6rem] leading-none whitespace-nowrap text-salmon sm:text-6xl">{p.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
         <Sponsors />
-        <h3 class="border-t-2 border-ink pt-9 text-3xl">Other ways to support us</h3>
-        <ul class="mt-6 grid gap-5 text-black lg:grid-cols-3">
-          <li class="flex flex-col items-start rounded-card bg-salmon p-7 sm:p-8">
-            <h4 class="font-brand text-3xl sm:text-4xl">Donate</h4>
-            <p class="mt-3 mb-6 text-xl leading-snug">
-              Give through PayPal, or through Benevity if your employer uses it.
-            </p>
-            <a href={site.links.donate} target="_blank" rel="noopener" class="btn mt-auto">Donate with PayPal <Icon name="external" size={18} /></a>
-          </li>
-          <li class="flex flex-col items-start rounded-card bg-sakura p-7 sm:p-8">
-            <h4 class="font-brand text-3xl sm:text-4xl">Mentor</h4>
-            <p class="mt-3 mb-6 text-xl leading-snug">
-              Adults help with everything from code to travel plans, and you don't need a technical background.
-            </p>
-            <a href={site.links.mentorHub} target="_blank" rel="noopener" class="btn mt-auto">Become a mentor <Icon name="external" size={18} /></a>
-          </li>
-          <li class="flex flex-col items-start rounded-card bg-sky p-7 sm:p-8">
-            <h4 class="font-brand text-3xl sm:text-4xl">Shop at Fabworks</h4>
-            <p class="mt-3 mb-6 text-xl leading-snug">
-              Use code <strong>FRC7461</strong> at checkout. Fabworks will donate a percentage of all orders using this
-              code to our team.
-            </p>
-            <a href="https://www.fabworks.com/" target="_blank" rel="noopener" class="btn mt-auto border-white">Go to Fabworks <Icon name="external" size={18} /></a>
-          </li>
-        </ul>
+        <div class="grid gap-x-10 gap-y-6 rounded-card bg-black p-6 text-white sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <h3 class="text-3xl sm:text-4xl">Want to help out?</h3>
+            <p class="mt-3 text-xl leading-snug text-white/85">See what your support pays for, and other ways to help, like mentoring.</p>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <a href="/sponsors" class="btn-solid">Sponsor us</a>
+            <a href="/sponsors#support" class="btn">Other ways to help</a>
+          </div>
+        </div>
       </div>
     </section>
   </div>

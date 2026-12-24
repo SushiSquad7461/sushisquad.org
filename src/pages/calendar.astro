@@ -4,16 +4,20 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import EventList from '../components/EventList.astro';
 import YearStrip from '../components/YearStrip.astro';
-import { site } from '../data/site';
+import { calendarUpToDate, site } from '../data/site';
 import pitCrew from '../assets/photos/pit-crew.jpg';
 ---
 
-<BaseLayout title="Calendar" description="Sushi Squad's team calendar, in case you need to know when events and meetings are!">
+<BaseLayout title="Calendar" description="Where to see Sushi Squad 7461 compete this season, and what a year on the team looks like.">
   <PageHero title="Calendar" subtitle="Where to find us this season, and what a year on the team looks like." photo={{ src: pitCrew, alt: 'Team members in white Sushi Squad hoodies in the pit at a competition', position: '50% 40%' }}>
     <p class="mt-8">
-      <a href={site.links.calendar} target="_blank" rel="noopener" class="btn">
-        <Icon name="calendar" size={20} /> Open in Google Calendar
-      </a>
+      {
+        calendarUpToDate ? (
+          <a href={site.links.calendar} target="_blank" rel="noopener" class="btn"><Icon name="calendar" size={20} /> Open in Google Calendar</a>
+        ) : (
+          <a href="/events.ics" download="sushi-squad-7461.ics" class="btn"><Icon name="calendar" size={20} /> Add these dates to my calendar</a>
+        )
+      }
     </p>
   </PageHero>
 

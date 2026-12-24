@@ -1,0 +1,20 @@
+---
+/** A row of big numbers with labels. Set the number color with `accent`. */
+interface Props {
+  items: { value: string | number; label: string }[];
+  accent?: string;
+  class?: string;
+}
+const { items, accent = '', class: className } = Astro.props;
+---
+
+<dl class:list={['grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4', className]}>
+  {
+    items.map((s) => (
+      <div class="flex flex-col-reverse justify-end">
+        <dt class="mt-1 text-lg leading-tight sm:text-xl">{s.label}</dt>
+        <dd class:list={['font-brand text-[2.6rem] leading-none whitespace-nowrap sm:text-5xl lg:text-6xl', accent]}>{s.value}</dd>
+      </div>
+    ))
+  }
+</dl>

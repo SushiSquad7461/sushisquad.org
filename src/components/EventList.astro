@@ -26,7 +26,7 @@ const events = [...site.events].sort((a, b) => a.start.localeCompare(b.start));
           </time>
         </p>
         <div>
-          <h3 class="text-3xl sm:text-4xl">{e.name}</h3>
+          <h3 class="text-3xl sm:text-4xl">{e.name}{e.competition && ' district event'}</h3>
           <p class="mt-1 text-xl leading-snug">{e.text}</p>
         </div>
         <a href={e.url} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xl md:col-start-2 lg:col-start-auto underline underline-offset-4 hover:no-underline">

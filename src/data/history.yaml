@@ -6,6 +6,7 @@
 #   year:      the year, used for ordering
 #   offseason: true for offseason entries
 #   robot:     optional, the robot (or robots) we competed with
+#   highlight: optional, the best moment of the season in a few words, shown big
 #   awards:    optional list, shown under the robot name
 #   body:      optional, two or three sentences about the season
 #   results:   optional list of events, each with how we did
@@ -14,6 +15,7 @@
   title: '2019'
   year: 2019
   robot: Antares
+  highlight: FIRST Championship in our first season
   awards: ['Rookie All-Star Award, Auburn Mountainview', 'Highest Rookie Seed, Auburn Mountainview', 'Rookie Inspiration Award, Glacier Peak']
   body: >-
     Our first year as a team. We were a small community team of 16 students with very little mentorship, and we
@@ -67,6 +69,7 @@
   title: '2022'
   year: 2022
   robot: Tsunami
+  highlight: Finalists at both of our district events
   awards: ['District Engineering Inspiration Award, Glacier Peak', 'Entrepreneurship Award, SunDome']
   body: >-
     One of our best seasons yet. We captained our alliance to the finals at both of our district events, and finished
@@ -80,7 +83,7 @@
   year: 2022
   offseason: true
   body: >-
-    The biggest W in the PNW. We gained so many new members, and raised funds for our team by selling our merch at the
+    We gained many new members, and raised funds for our team by selling our merch at the
     Summer and Winter Fests. We also played at Washington Girls' Generation.
   results:
     - { event: PNW Block Party, result: 'Quarterfinals, 1st pick of Alliance 8' }
@@ -89,6 +92,7 @@
   title: '2023'
   year: 2023
   robot: Temaki
+  highlight: Sammamish winners, then on to the FIRST Championship
   awards: ['Excellence in Engineering Award, Sammamish', 'Innovation in Control Award, SunDome']
   body: >-
     We won the Sammamish District Event with Temaki, and went on to play at the FIRST Championship in Houston.
@@ -103,8 +107,7 @@
   year: 2023
   offseason: true
   body: >-
-    Our offseason built on our growth and competitive success, and strengthened our team culture heading into the next
-    season.
+    We won Bordie Charged together with our alliance partners, and also played at PNW Block Party.
   results:
     - { event: Bordie Charged, result: 'Winner, 2nd pick of Alliance 1' }
     - { event: PNW Block Party, result: 'Playoffs, 1st pick of Alliance 7' }

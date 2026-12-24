@@ -1,0 +1,28 @@
+---
+/** A still from one of our YouTube videos that opens the video in a new tab. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  src: ImageMetadata;
+  title: string;
+  href: string;
+  sizes?: string;
+  position?: string;
+  /** Where the play button goes, so it doesn't cover the lettering in the still. */
+  play?: 'left' | 'right';
+  class?: string;
+}
+const { src, title, href, sizes = '(min-width: 1024px) 430px, 92vw', position, play = 'left', class: className = 'aspect-[3/2]' } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener" class="group block">
+  <span class="relative block overflow-hidden rounded-card">
+    <Image src={src} alt="" width={1280} widths={[480, 800, 1280]} sizes={sizes} class:list={['w-full object-cover transition duration-500 group-hover:scale-[1.03]', className]} style={position && `object-position: ${position}`} />
+    <span class:list={['absolute bottom-4 grid size-14 place-items-center rounded-full border-2 border-sky bg-black text-sky transition group-hover:bg-sky group-hover:text-black', play === 'left' ? 'left-4' : 'right-4']}>
+      <Icon name="play-solid" size={26} />
+    </span>
+  </span>
+  <span class="mt-2 block underline-offset-4 group-hover:underline">Watch: {title}</span>
+</a>

@@ -23,7 +23,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
             <a
               href={item.href}
               {...external(item.href)}
-              class:list={['text-lg tracking-wide uppercase transition hover:text-sky', isActive(item.href) ? 'text-sky' : 'text-white']}
+              class:list={['text-lg tracking-wide uppercase transition hover:text-sky aria-[current]:text-sky', isActive(item.href) ? 'text-sky' : 'text-white']}
               aria-current={item.href === current ? 'page' : undefined}
             >
               {item.label}
@@ -102,5 +102,24 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
       if (e.target instanceof Node && !toggle.contains(e.target) && !menu.contains(e.target)) setOpen(false);
     });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+
+  // On the home page, mark the menu item for the section you're reading.
+  const spied = [...document.querySelectorAll<HTMLAnchorElement>('header a[href^="/#"]')].filter(() => location.pathname === '/');
+  if (spied.length) {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          spied
+            .filter((a) => a.hash === `#${e.target.id}`)
+            .forEach((a) => (e.isIntersecting ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+        }
+      },
+      { rootMargin: '-45% 0px -54% 0px' },
+    );
+    new Set(spied.map((a) => a.hash)).forEach((hash) => {
+      const section = document.querySelector(hash);
+      if (section) seen.observe(section);
+    });
   }
 </script>
