@@ -20,7 +20,7 @@
     struggled a lot, but managed to pull through and made it to the FIRST Championship in our very first season.
   results:
     - { event: Auburn Mountainview, result: 'Ranked 21st, the highest of the rookie teams' }
-    - { event: Glacier Peak, result: Won the Rookie Inspiration Award }
+    - { event: Glacier Peak, result: Our second event }
     - { event: 'FIRST Championship, Houston', result: Competed in the Hopper Division }
 
 - id: 2019-offseason
@@ -52,8 +52,7 @@
   awards: ["FIRST Dean's List Award, Eric Z", 'Imagery Award, Game Design Challenge']
   body: >-
     Our season was virtual, but we stayed busy with the Infinite Recharge at Home challenge, the Innovation Challenge
-    and the Game Design Challenge. Eric Z won the FIRST Dean's List Award at the Championship, one of the highest
-    honors a student can earn in FIRST.
+    and the Game Design Challenge. The FIRST Dean's List Award is one of the highest honors a student can earn in FIRST.
 
 - id: 2021-offseason
   title: 2021 Offseason
@@ -140,7 +139,7 @@
     We rebuilt nearly 50% of our member base, joined the Bellevue Alliance and expanded our outreach. We started our
     very first CAD reviews with a team all the way from California, and were even featured on a Mexican team's podcast!
   results:
-    - { event: Glacier Peak, result: 'Ranked 21st, won the Gracious Professionalism Award' }
+    - { event: Glacier Peak, result: Ranked 21st }
     - { event: Bonney Lake, result: 'Ranked 8th, captain of Alliance 5 in the playoffs' }
 
 - id: 2025-offseason

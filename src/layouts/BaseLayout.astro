@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
-import ogImage from '../assets/photos/2026-team-rocket-engine.jpg';
+import ogImage from '../assets/brand/share-card.jpg';
 import { getImage } from 'astro:assets';
 
 interface Props {
@@ -16,6 +16,20 @@ interface Props {
 const { title, description = site.description, pattern = true } = Astro.props;
 const fullTitle = title ? `${title} | Sushi Squad 7461` : `Sushi Squad 7461 · ${site.team} in ${site.location}`;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
+// Tells search engines who we are. Only the home page needs it.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Sushi Squad 7461',
+  alternateName: [site.name, site.team],
+  description: site.description,
+  url: String(new URL('/', Astro.site)),
+  logo: String(new URL('/apple-touch-icon.png', Astro.site)),
+  email: site.email.general,
+  foundingDate: '2019',
+  location: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Redmond', addressRegion: 'WA', addressCountry: 'US' } },
+  sameAs: [site.links.instagram, site.links.github, 'https://www.thebluealliance.com/team/7461'],
+};
 const og = await getImage({ src: ogImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 ---
 
@@ -28,6 +42,7 @@ const og = await getImage({ src: ogImage, width: 1200, height: 630, fit: 'cover'
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/tamago.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href="/fonts/Mohave-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Sushi-Sans.woff2" as="font" type="font/woff2" crossorigin />
@@ -39,10 +54,14 @@ const og = await getImage({ src: ogImage, width: 1200, height: 630, fit: 'cover'
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sushi Squad 7461, with our 2026 robot driving through yellow balls during a match" />
     <meta name="twitter:card" content="summary_large_image" />
+    {!title && <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />}
   </head>
   <body class:list={['flex min-h-screen flex-col', pattern && 'bg-sushi']}>
-    <a href="#main" class="sr-only z-[60] rounded-full bg-sky px-4 py-2 text-black focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+    <a href="#main" class="sr-only z-[60] rounded-full bg-sky text-black focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-2">
       Skip to content
     </a>
     <Header />

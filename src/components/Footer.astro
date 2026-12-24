@@ -19,11 +19,11 @@ const links = [
       <p class="leading-snug text-white/80">© {year} Sushi Squad<br />{site.team}</p>
     </div>
 
-    <ul class="flex max-w-xl flex-wrap gap-x-6 gap-y-2 text-lg tracking-wide uppercase lg:justify-center">
+    <ul class="flex max-w-xl flex-wrap gap-x-6 text-lg lg:gap-x-5 tracking-wide uppercase lg:justify-center">
       {
         links.map((l) => (
           <li>
-            <a href={l.href} class="hover:text-sky" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+            <a href={l.href} class="inline-block py-2 hover:text-sky lg:py-1" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
               {l.label}
             </a>
           </li>
@@ -31,10 +31,10 @@ const links = [
       }
     </ul>
 
-    <div class="flex shrink-0 items-center gap-5">
-      <a href={`mailto:${site.email.general}`} class="hover:text-sky" aria-label="Email us"><Icon name="mail" size={24} /></a>
-      <a href={site.links.instagram} target="_blank" rel="noopener" class="hover:text-sky" aria-label="Instagram"><Icon name="instagram" size={24} /></a>
-      <a href={site.links.github} target="_blank" rel="noopener" class="hover:text-sky" aria-label="GitHub"><Icon name="github" size={24} /></a>
+    <div class="-ml-3 flex shrink-0 items-center gap-1 lg:ml-0">
+      <a href={`mailto:${site.email.general}`} class="p-3 hover:text-sky" aria-label="Email us"><Icon name="mail" size={24} /></a>
+      <a href={site.links.instagram} target="_blank" rel="noopener" class="p-3 hover:text-sky" aria-label="Instagram"><Icon name="instagram" size={24} /></a>
+      <a href={site.links.github} target="_blank" rel="noopener" class="p-3 hover:text-sky" aria-label="GitHub"><Icon name="github" size={24} /></a>
       <span class="ml-2 font-brand text-xl text-salmon">See you at worlds!</span>
     </div>
   </div>

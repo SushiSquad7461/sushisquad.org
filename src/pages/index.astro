@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -19,7 +20,7 @@ import matchWide from '../assets/photos/2026-match-wide.jpg';
 import presenting from '../assets/photos/presenting.jpg';
 import robotArt from '../assets/photos/2026-robot-art.jpg';
 import teamDinner from '../assets/photos/team-dinner.jpg';
-import sponsorBanner from '../assets/photos/2022-sponsor-banner.jpg';
+import pit2022 from '../assets/photos/2022-pit.jpg';
 import pitCode from '../assets/photos/2026-pit-code.jpg';
 import team2022 from '../assets/photos/2022-champs-team.jpg';
 import pitWiring from '../assets/photos/pit-wiring.jpg';
@@ -87,6 +88,15 @@ const contacts = [
   { icon: 'bag', label: 'shop.sushisquad.org', detail: 'Buy our merch', href: site.links.shop },
   { icon: 'github', label: 'SushiSquad7461', detail: 'See our robot code on GitHub', href: site.links.github },
 ] as const;
+const history = await getCollection('history');
+const awardCount = history.reduce((n, h) => n + h.data.awards.length, 0);
+const proof = [
+  { value: '30–50', label: 'students in a typical year' },
+  { value: '5', label: 'schools they come from' },
+  { value: String(awardCount), label: 'awards and honors since 2019' },
+  { value: '2', label: 'trips to the FIRST Championship' },
+];
+
 const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi%20Squad`;
 ---
 
@@ -97,12 +107,12 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
         A student-led FIRST Robotics Competition team from Redmond, Washington.
       </p>
       <div class="mt-6 flex shrink-0 flex-wrap gap-4 lg:mt-0">
-        <a href="#about" class="btn-solid">Learn more</a>
+        <a href="#about" class="btn-solid">Meet the team</a>
         <a href={site.links.donate} target="_blank" rel="noopener" class="btn">Donate</a>
         {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-solid">Join us!</a>}
       </div>
     </div>
-    <figure class="relative mt-9">
+    <div class="mt-9">
       <Image
         src={teamPhoto}
         alt="Sushi Squad team members standing and kneeling together on a lawn in front of tall evergreen trees"
@@ -113,15 +123,12 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
         loading="eager"
         fetchpriority="high"
       />
-      <figcaption class="mt-4 text-lg text-ink lg:absolute lg:top-5 lg:left-5 lg:mt-0 lg:rounded-full lg:bg-black lg:px-5 lg:py-1.5 lg:text-white">
-        The Sushi Squad team
-      </figcaption>
-    </figure>
+    </div>
   </PageHero>
 
   <!-- ABOUT: the most important section, so it gets the most room -->
   <div class="bg-salmon text-ink">
-    <section id="about" class="about-curve bg-black pt-12 pb-16 text-white sm:pt-16 sm:pb-28">
+    <section id="about" class="about-curve bg-black pt-10 pb-16 text-white sm:pt-12 sm:pb-28 lg:pt-8">
       <div class="container-page relative z-10">
         <h2 class="big-title uppercase">About us</h2>
       </div>
@@ -131,7 +138,7 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
         width={2200}
         widths={[640, 1100, 1600, 2200]}
         sizes="(max-width: 639px) 130vw, 100vw"
-        class="big-title-photo aspect-[4/3] w-full object-cover object-[45%_50%] sm:aspect-[5/2] sm:object-[50%_52%]"
+        class="big-title-photo aspect-[4/3] w-full object-cover object-[45%_50%] sm:aspect-[5/2] sm:object-[50%_52%] lg:aspect-[3.3/1] lg:object-[50%_43%]"
       />
       <div class="container-page">
         <div class="mt-9 grid gap-x-16 gap-y-6 sm:mt-12 lg:grid-cols-[1.35fr_1fr]">
@@ -231,24 +238,14 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
       <div class="container-page">
         <h2 class="section-title text-white">Join the team</h2>
         <div class="mt-8 grid gap-x-14 gap-y-9 sm:mt-10 lg:grid-cols-[1fr_1.1fr]">
-          <div class="order-last lg:order-none">
           <Image
             src={teamDinner}
             alt="Team members smiling around a long table at a team dinner"
             width={1200}
             widths={[480, 800, 1200]}
             sizes="(min-width: 1024px) 500px, 92vw"
-            class="aspect-[4/3] w-full rounded-card object-cover object-[50%_60%] lg:aspect-[3/2] lg:object-[50%_18%]"
+            class="order-last aspect-[4/3] w-full rounded-card object-cover object-[50%_60%] lg:order-none lg:aspect-auto lg:h-full lg:min-h-0 lg:object-[50%_18%]"
           />
-          <div class="mt-6 text-xl leading-snug">
-            <p>
-              <strong class="mb-1 block font-brand text-3xl font-normal">Cost</strong>
-              Members pay yearly dues. Fundraising brings them down, and financial aid is there for
-              families who need it. The{' '}
-              <a href={site.links.parentHub} target="_blank" rel="noopener" class="underline underline-offset-4 hover:no-underline">parent hub</a> has the details.
-            </p>
-          </div>
-          </div>
           <div>
             <p class="text-[1.35rem] leading-snug sm:text-3xl sm:leading-[1.3]">
               Membership is open to all high school students in the greater Redmond area. We're a community team, so your
@@ -268,12 +265,30 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
                 }
               </p>
               <p class="mt-5 text-xl leading-snug">
-                Until then, try our <a href="/programming-onboarding" class="text-sky underline underline-offset-4 hover:text-white">free programming guide</a>{' '}
+                {!site.recruiting.open && <>Or write to us at <a href={`mailto:${site.email.general}`} class="text-sky underline underline-offset-4 hover:text-white">{site.email.general}</a>.{' '}</>}
+                While you wait, try our <a href="/programming-onboarding" class="text-sky underline underline-offset-4 hover:text-white">free programming guide</a>{' '}
                 or <a href="/calendar" class="text-sky underline underline-offset-4 hover:text-white">come see us compete</a>.
               </p>
             </div>
           </div>
         </div>
+
+        <!-- What students and parents ask first. The answers live in src/data/site.ts. -->
+        <h3 class="mt-14 text-4xl sm:mt-16 sm:text-5xl">Good to know</h3>
+        <dl class="mt-6 grid gap-5 lg:grid-cols-3">
+          {
+            site.joinFacts.map((f) => (
+              <div class="rounded-card bg-sakura p-6 sm:p-8">
+                <dt class="font-brand text-3xl leading-tight">{f.question}</dt>
+                <dd class="mt-3 text-xl leading-snug">{f.answer}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="mt-5 text-xl leading-snug">
+          Parents can find forms, payment options and more in the{' '}
+          <a href={site.links.parentHub} target="_blank" rel="noopener" class="underline underline-offset-4 hover:no-underline">parent hub <Icon name="external" size={18} class="inline align-[-2px]" /></a>.
+        </p>
 
         <h3 class="mt-14 text-4xl sm:mt-16 sm:text-5xl">Pick a subteam</h3>
         <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 lg:grid-cols-4">
@@ -314,7 +329,7 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
         >
           {site.email.general}
         </a>
-        <ul class="mt-8 grid gap-x-8 sm:mt-12 md:grid-cols-3">
+        <ul class="mt-8 grid gap-x-8 sm:mt-12 lg:grid-cols-3">
           {
             contacts.map((c) => (
               <li>
@@ -341,7 +356,7 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
       <!-- Old links pointed at #portfolio; keep that anchor working. -->
       <span id="portfolio" aria-hidden="true"></span>
       <div class="container-page">
-        <div class="mb-12 grid items-stretch gap-x-14 gap-y-9 lg:grid-cols-[1.25fr_1fr]">
+        <div class="grid items-center gap-x-14 gap-y-9 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <h2 class="section-title [--edge:var(--color-salmon)]">Sponsors</h2>
             <p class="mt-6 text-[1.35rem] leading-snug sm:text-[1.7rem]">
@@ -349,23 +364,38 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
               for motors, electronics, raw materials, shop tools and competition registration.
             </p>
             <p class="mt-5 text-xl leading-snug">
-              Our tiers are named after computer storage, so Terabyte is the biggest. Email us and we'll go over the
-              options with you.
+              Sponsors' logos go on this page, and have been on our robot and pit banner too. Our tiers are named after
+              computer storage, so Terabyte is the biggest. Email us and we'll go over the options with you.
             </p>
-            <p class="mt-8"><a href={sponsorMail} class="btn">Become a sponsor</a></p>
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a href={sponsorMail} class="btn">Become a sponsor</a>
+              <a href={sponsorMail} class="text-xl underline underline-offset-4 hover:no-underline">{site.email.sponsorship}</a>
+            </div>
           </div>
           <figure>
             <Image
-              src={sponsorBanner}
-              alt="Part of our 2022 pit banner, with sponsor logos above the words thank you to our sponsors"
-              width={1100}
-              widths={[480, 800, 1100]}
-              sizes="(min-width: 1024px) 470px, 92vw"
+              src={pit2022}
+              alt="Our 2022 pit. A banner over it says Sushi Squad 7461 and thanks our sponsors, and our robot has a panel of sponsor logos on the front."
+              width={1200}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 1024px) 490px, 92vw"
               class="aspect-[5/4] w-full rounded-card object-cover object-right"
             />
-            <figcaption class="mt-2 text-lg text-slate">Our 2022 pit banner, thanking that season's sponsors</figcaption>
+            <figcaption class="mt-2 text-lg text-slate">Sponsor logos on our banner and robot in 2022</figcaption>
           </figure>
         </div>
+
+        {/* What a sponsor is backing. All of these are said elsewhere on the site too. */}
+        <dl class="my-12 grid grid-cols-2 gap-x-6 gap-y-7 rounded-card bg-black p-7 text-white sm:my-14 sm:p-10 lg:grid-cols-4">
+          {
+            proof.map((p) => (
+              <div class="flex flex-col-reverse justify-end">
+                <dt class="mt-1 text-lg leading-snug sm:text-xl">{p.label}</dt>
+                <dd class="font-brand text-[2.6rem] leading-none whitespace-nowrap text-salmon sm:text-6xl">{p.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
         <Sponsors />
         <h3 class="border-t-2 border-ink pt-9 text-3xl">Other ways to support us</h3>
         <ul class="mt-6 grid gap-5 text-black lg:grid-cols-3">
@@ -374,14 +404,14 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
             <p class="mt-3 mb-6 text-xl leading-snug">
               Give through PayPal, or through Benevity if your employer uses it.
             </p>
-            <a href={site.links.donate} target="_blank" rel="noopener" class="btn mt-auto">Donate with PayPal</a>
+            <a href={site.links.donate} target="_blank" rel="noopener" class="btn mt-auto">Donate with PayPal <Icon name="external" size={18} /></a>
           </li>
           <li class="flex flex-col items-start rounded-card bg-sakura p-7 sm:p-8">
             <h4 class="font-brand text-3xl sm:text-4xl">Mentor</h4>
             <p class="mt-3 mb-6 text-xl leading-snug">
               Adults help with everything from code to travel plans, and you don't need a technical background.
             </p>
-            <a href={site.links.mentorHub} target="_blank" rel="noopener" class="btn mt-auto">Become a mentor</a>
+            <a href={site.links.mentorHub} target="_blank" rel="noopener" class="btn mt-auto">Become a mentor <Icon name="external" size={18} /></a>
           </li>
           <li class="flex flex-col items-start rounded-card bg-sky p-7 sm:p-8">
             <h4 class="font-brand text-3xl sm:text-4xl">Shop at Fabworks</h4>
@@ -389,7 +419,7 @@ const sponsorMail = `mailto:${site.email.sponsorship}?subject=Sponsoring%20Sushi
               Use code <strong>FRC7461</strong> at checkout. Fabworks will donate a percentage of all orders using this
               code to our team.
             </p>
-            <a href="https://www.fabworks.com/" target="_blank" rel="noopener" class="btn mt-auto border-white">Go to Fabworks</a>
+            <a href="https://www.fabworks.com/" target="_blank" rel="noopener" class="btn mt-auto border-white">Go to Fabworks <Icon name="external" size={18} /></a>
           </li>
         </ul>
       </div>

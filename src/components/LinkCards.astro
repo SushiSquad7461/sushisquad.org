@@ -6,16 +6,16 @@ interface Props {
   items: { label: string; desc: string; href: string }[];
   /** Card color, e.g. `bg-sky`. */
   color?: string;
-  columns?: 2 | 3;
+  columns?: 1 | 2 | 3;
 }
 const { items, color = 'bg-white', columns = 3 } = Astro.props;
 const isExternal = (href: string) => href.startsWith('http');
 ---
 
-<ul class:list={['grid gap-4 sm:grid-cols-2 sm:gap-5', columns === 3 && 'lg:grid-cols-3']}>
+<ul class:list={['grid gap-4 sm:gap-5', columns > 1 && 'sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3']}>
   {
     items.map((item) => (
-      <li>
+      <li class:list={[columns === 3 && 'sm:max-lg:last:odd:col-span-2']}>
         <a
           href={item.href}
           {...(isExternal(item.href) ? { target: '_blank', rel: 'noopener' } : {})}

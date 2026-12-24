@@ -43,7 +43,7 @@ const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
         <slot />
       </div>
     ) : (
-      <div class="container-page grid items-center gap-10 pt-10 sm:pt-12 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+      <div class:list={['container-page grid items-center gap-10 pt-10 sm:pt-12 lg:gap-14', photo && 'lg:grid-cols-[1.2fr_1fr]']}>
         <div class="text-ink">
           <h1 class:list={['title-compact text-white uppercase', longWord && 'is-long']}>{title}</h1>
           {subtitle && <p class="mt-5 max-w-[40ch] text-xl leading-snug sm:text-2xl">{subtitle}</p>}

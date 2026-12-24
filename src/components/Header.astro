@@ -52,7 +52,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
     </button>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t-4 border-sky lg:hidden" data-menu>
+  <div id="mobile-menu" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t-4 border-sky lg:hidden" data-menu>
     <ul class="container-page flex flex-col py-3">
       {
         nav.map((item) => (
@@ -96,6 +96,10 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
         setOpen(false);
         toggle.focus();
       }
+    });
+    // A tap outside the menu closes it.
+    document.addEventListener('click', (e) => {
+      if (e.target instanceof Node && !toggle.contains(e.target) && !menu.contains(e.target)) setOpen(false);
     });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   }

@@ -22,7 +22,8 @@ npm run preview  # serve the built dist/ folder to double-check before pushing
 | Change emails, donate/shop links   | `src/data/site.ts`                                                                    |
 | Add, remove or re-tier a sponsor   | `src/data/sponsors.yaml` (put the logo in `src/assets/sponsors/`)                     |
 | Add a season to the history page   | `src/data/history.yaml`                                                               |
-| Edit the onboarding or PPE guides  | `src/pages/programming-onboarding.md`, `src/pages/ppe-resources.md` (plain Markdown)  |
+| Edit the programming guide         | `src/pages/programming-onboarding.md` (plain Markdown)                                |
+| Change dues, experience, location  | `joinFacts` in `src/data/site.ts`                                                     |
 | Change home page text or photos    | `src/pages/index.astro` (photos live in `src/assets/photos/`)                         |
 | Change the nav links               | `nav` in `src/data/site.ts`                                                           |
 

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import LinkCards from '../components/LinkCards.astro';
+
+const materials = [
+  {
+    amount: '4 sheets',
+    name: 'Polycarbonate',
+    text: '12 × 24 inches and 1/32 inch thick. Hardware stores and online plastics suppliers sell it.',
+    color: 'bg-sky',
+  },
+  {
+    amount: '36',
+    name: 'Zip ties',
+    text: 'Each shield needs six, so one pack is more than enough.',
+    link: { label: 'Natural nylon zip ties', href: 'https://www.cabletiesandmore.com/natural-zip-ties-nylon' },
+    color: 'bg-sakura',
+  },
+  {
+    amount: '1 pack',
+    name: 'Rubber bands',
+    text: 'Make sure they are latex free, since some people are allergic to latex.',
+    link: { label: 'Non-latex rubber bands', href: 'https://www.amazon.com/Alliance-37176-Non-Latex-Contains-Approx/dp/B008X09W26?th=1' },
+    color: 'bg-salmon',
+  },
+];
+---
+
+<BaseLayout title="PPE resources" description="How to make face shields with common robotics materials.">
+  <PageHero title="PPE resources" subtitle="How we made face shields from common robotics materials in 2020, and how you can too." />
+
+  <div class="container-page space-y-14 py-10 sm:py-14">
+    <section>
+      <h2 class="mb-6 text-4xl sm:text-5xl">What you need for six shields</h2>
+      <ul class="grid gap-5 text-black lg:grid-cols-3">
+        {
+          materials.map((m) => (
+            <li class:list={['flex flex-col items-start rounded-card p-6 sm:p-8', m.color]}>
+              <p class="font-brand text-5xl leading-none sm:text-6xl">{m.amount}</p>
+              <h3 class="mt-3 text-3xl">{m.name}</h3>
+              <p class="mt-2 text-xl leading-snug">{m.text}</p>
+              {m.link && (
+                <a href={m.link.href} target="_blank" rel="noopener" class="mt-4 text-xl underline underline-offset-4 hover:no-underline">{m.link.label}</a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="mb-6 text-4xl sm:text-5xl">Put one together</h2>
+      <div class="grid gap-5 lg:grid-cols-[1.7fr_1fr]">
+        <iframe
+          class="aspect-video w-full rounded-card bg-slate"
+          src="https://www.youtube-nocookie.com/embed/n0AqmuvzXFM"
+          title="Our face shield assembly video"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+        <LinkCards
+          columns={1}
+          items={[
+            { label: 'Printable patterns', desc: 'The shapes to cut out (PDF)', href: 'https://content.vexrobotics.com/docs/RobotShieldDIY20200406.pdf' },
+            { label: 'Written instructions', desc: 'Assembly guide with pictures (PDF)', href: 'https://content.vexrobotics.com/docs/RobotShield-BI-5.pdf' },
+          ]}
+        />
+      </div>
+      <p class="mt-5 text-xl leading-snug text-white/85">Thanks to Innovation FIRST International for the designs!</p>
+    </section>
+  </div>
+</BaseLayout>

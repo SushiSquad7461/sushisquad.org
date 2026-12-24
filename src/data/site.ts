@@ -30,6 +30,24 @@ export const site = {
     { name: 'Strategy', text: 'Scouting other teams and planning matches' },
   ],
 
+  /** Answers in the Join section to what students and parents ask first. Check the cost every summer. */
+  joinFacts: [
+    {
+      question: 'What does it cost?',
+      answer:
+        'Dues were $750 for the 2025–26 season, with $100 off for every $1,000 a member helps raise. Financial aid is there for families who need it.',
+    },
+    {
+      question: 'Do I need experience?',
+      answer:
+        'New members learn the skills they need in summer training. The application asks about any experience you do have, so tell us, especially if you want to program.',
+    },
+    {
+      question: 'Where do you meet?',
+      answer: 'In the Redmond area. Email us and we can tell you where we are meeting now and when you could visit.',
+    },
+  ],
+
   /** What a year on the team looks like. From the mentor hub FAQ. */
   year: [
     {

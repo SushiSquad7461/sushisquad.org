@@ -16,12 +16,12 @@ const events = [...site.events].sort((a, b) => a.start.localeCompare(b.start));
       <li
         data-end={e.end}
         class:list={[
-          'grid gap-x-10 gap-y-3 rounded-card p-6 text-black sm:px-8 md:grid-cols-[17rem_1fr_auto] md:items-center',
+          'grid gap-x-10 gap-y-3 rounded-card p-6 text-black sm:px-8 md:grid-cols-[14rem_1fr] lg:grid-cols-[17rem_1fr_auto] lg:items-center',
           e.competition ? 'bg-salmon' : 'bg-white',
         ]}
       >
         <p class="font-brand leading-none">
-          <time datetime={e.start} class="text-5xl whitespace-nowrap sm:text-6xl">
+          <time datetime={e.start} class="text-5xl whitespace-nowrap lg:text-6xl">
             {month(e.start)} {days(e.start, e.end)}
           </time>
         </p>
@@ -29,7 +29,7 @@ const events = [...site.events].sort((a, b) => a.start.localeCompare(b.start));
           <h3 class="text-3xl sm:text-4xl">{e.name}</h3>
           <p class="mt-1 text-xl leading-snug">{e.text}</p>
         </div>
-        <a href={e.url} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xl underline underline-offset-4 hover:no-underline">
+        <a href={e.url} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xl md:col-start-2 lg:col-start-auto underline underline-offset-4 hover:no-underline">
           {e.linkLabel} <Icon name="external" size={18} />
         </a>
       </li>

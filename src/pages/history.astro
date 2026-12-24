@@ -35,6 +35,16 @@ const years = [...new Set(entries.map((e) => e.data.year))]
     entries: entries.filter((e) => e.data.year === year).sort((a, b) => Number(a.data.offseason) - Number(b.data.offseason)),
   }));
 
+// The numbers in the pink header, counted from src/data/history.yaml.
+const seasons = entries.filter((e) => !e.data.offseason);
+const count = (test: (r: { event: string; result: string }) => boolean) => entries.flatMap((e) => e.data.results).filter(test).length;
+const totals = [
+  { value: seasons.length, label: 'seasons' },
+  { value: entries.reduce((n, e) => n + e.data.awards.length, 0), label: 'awards and honors' },
+  { value: count((r) => r.result.startsWith('Winner')), label: 'event wins' },
+  { value: count((r) => r.event.startsWith('FIRST Championship')), label: 'FIRST Championships' },
+];
+
 // Seasons where we won an event get a badge.
 const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result.startsWith('Winner'));
 ---
@@ -45,26 +55,45 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
     subtitle="Every season, robot and award since we started in 2019."
     photo={{ src: match2026, alt: 'Shiro Saba, our 2026 robot, picking up yellow balls during a match', position: '50% 82%' }}
   >
-    <nav class="mt-7" aria-label="Jump to a year">
-      <ul class="flex flex-wrap gap-2">
-        {
-          years.map((y) => (
-            <li>
-              <a href={`#y${y.year}`} class="block rounded-full bg-black px-4 py-1 font-brand text-lg text-white transition hover:bg-sky hover:text-black">
-                {y.year}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <dl class="mt-7 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+      {
+        totals.map((t) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="mt-1 text-lg leading-tight">{t.label}</dt>
+            <dd class="font-brand text-5xl leading-none sm:text-6xl">{t.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </PageHero>
 
-  <div class="container-page py-6 sm:py-8">
+  {/* Stays under the header while you scroll, and marks the year you're reading. */}
+  <nav class="sticky top-16 z-40 mt-6 bg-black sm:mt-8" aria-label="Jump to a year" data-years>
+    <ul class="container-page relative flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
+      {
+        years.map((y) => (
+          <li class="shrink-0">
+            <a
+              href={`#y${y.year}`}
+              class="block rounded-full border-2 border-sky px-4 py-1 font-brand text-lg text-sky transition hover:bg-white hover:text-black aria-[current]:bg-sky aria-[current]:text-black"
+            >
+              {y.year}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="container-page pb-6 sm:pb-8">
+    <p class="mt-6 max-w-[62ch] text-xl leading-snug text-white/85">
+      <strong class="font-normal text-sky">New to FRC?</strong> Robots play in alliances of three. For the playoffs, the
+      best-ranked teams become captains and pick partners, so Alliance 1 is the one led by the top-ranked team.
+    </p>
     {
       years.map((y) => (
-        <section id={`y${y.year}`} class="border-t border-white/25 py-10 first:border-0 sm:py-12 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-8">
-          <h2 class="mb-6 text-6xl text-sky lg:sticky lg:top-24 lg:mb-0 lg:self-start">{y.year}</h2>
+        <section id={`y${y.year}`} class="scroll-mt-32 border-t border-white/25 py-10 first-of-type:border-0 sm:py-12 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-8">
+          <h2 class="mb-6 text-6xl text-sky lg:sticky lg:top-36 lg:mb-0 lg:self-start">{y.year}</h2>
           <div class="space-y-5">
             {y.photos.length > 0 && (
               <div class:list={['grid gap-5', y.photos.length > 1 && 'sm:grid-cols-2']}>
@@ -138,3 +167,22 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
     }
   </div>
 </BaseLayout>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-years]');
+  const links = nav ? [...nav.querySelectorAll<HTMLAnchorElement>('a')] : [];
+  const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash));
+  let shown = -1;
+  const mark = () => {
+    // The last year whose top has scrolled up past the bar.
+    const i = sections.findLastIndex((s) => s && s.getBoundingClientRect().top < 160);
+    if (i === shown) return;
+    shown = i;
+    links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    const list = nav?.querySelector('ul');
+    const link = links[i];
+    if (list) list.scrollTo({ left: link ? link.offsetLeft - list.clientWidth / 2 + link.offsetWidth / 2 : 0 });
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>

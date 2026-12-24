@@ -41,7 +41,7 @@ Programmers use Git and GitHub to work on code together. It's important to know 
 - **Git** is a free and open source version control system that keeps track of your code's history and lets many people work on the same code.
 - **GitHub** is a website that hosts Git repositories, so a whole team can share them, review changes and run automatic builds.
 
-[This slide deck](https://docs.google.com/presentation/d/1MNZY5AGBjoUL_nHSWLreXEC06QkSJMxzhAiljMVCe2g/edit?usp=sharing) explains the basics of Git. GitHub's free [Introduction to GitHub](https://github.com/skills/introduction-to-github) course lets you practice branches, commits and pull requests hands-on, and the [Pro Git book](https://git-scm.com/book/en/v2) covers everything in depth.
+[This Git slide deck](https://docs.google.com/presentation/d/1MNZY5AGBjoUL_nHSWLreXEC06QkSJMxzhAiljMVCe2g/edit?usp=sharing) explains the basics of Git. GitHub's free [Introduction to GitHub](https://github.com/skills/introduction-to-github) course lets you practice branches, commits and pull requests hands-on, and the [Pro Git book](https://git-scm.com/book/en/v2) covers everything in depth.
 
 To practice, put your Java project in a new GitHub repository. Then make a change on a new branch, commit it, push it, and open a pull request to merge it back. That's the same workflow FRC teams use every day.
 
@@ -75,6 +75,6 @@ To explore it yourself, clone the repository and open it in WPILib VS Code.
 
 ## Lectures to watch
 
-- [This short video](https://www.youtube.com/watch?v=pTuPhJ0DJB8) will help you understand PID control. WPILib and Phoenix 6 can do PID for you, but understanding how it works will help you tune your constants and debug issues.
-- [This one](https://www.youtube.com/watch?v=wqJ4tY0u6IQ) explains trajectory tracking using WPILib.
-- [This one](https://www.youtube.com/watch?v=wW_djLkD1B8) explains a robot project's general structure. All the info is in the WPILib docs, but this is another way to learn it.
+- [A short introduction to PID control](https://www.youtube.com/watch?v=pTuPhJ0DJB8). WPILib and Phoenix 6 can do PID for you, but understanding how it works will help you tune your constants and debug issues.
+- [Trajectory tracking with WPILib](https://www.youtube.com/watch?v=wqJ4tY0u6IQ).
+- [How a robot project is structured](https://www.youtube.com/watch?v=wW_djLkD1B8). All the info is in the WPILib docs, but this is another way to learn it.
