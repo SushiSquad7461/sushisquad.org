@@ -13,7 +13,7 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
   <nav class="container-page flex h-16 items-center justify-between gap-6" aria-label="Main">
     <a href="/" class="group flex items-center gap-4">
       <img src="/tamago.svg" alt="" width="60" height="30" class="h-8 w-auto transition group-hover:-rotate-6" />
-      <span class="font-brand text-2xl leading-none">Sushi Squad 7461</span>
+      <span class="font-brand text-[min(1.5rem,6.2vw)] leading-none whitespace-nowrap">Sushi Squad 7461</span>
     </a>
 
     <ul class="hidden items-center gap-5 lg:flex xl:gap-7">
@@ -85,6 +85,8 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
       menu.classList.toggle('hidden', !open);
+      // Keep the page behind the menu still.
+      document.documentElement.classList.toggle('overflow-hidden', open);
       const label = toggle.querySelector('[data-menu-label]');
       if (label) label.textContent = open ? 'Close menu' : 'Open menu';
       toggle.querySelector('.menu-open')?.classList.toggle('hidden', open);
@@ -100,6 +102,10 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
     // A tap outside the menu closes it.
     document.addEventListener('click', (e) => {
       if (e.target instanceof Node && !toggle.contains(e.target) && !menu.contains(e.target)) setOpen(false);
+    });
+    // So does tabbing past its last link.
+    menu.addEventListener('focusout', (e) => {
+      if (e.relatedTarget instanceof Node && !toggle.contains(e.relatedTarget) && !menu.contains(e.relatedTarget)) setOpen(false);
     });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   }

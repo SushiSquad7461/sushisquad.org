@@ -3,12 +3,16 @@
 interface Props {
   items: { value: string | number; label: string }[];
   accent?: string;
+  /** When to go from two columns to four. */
+  layout?: 'wide' | 'half' | 'narrow';
   class?: string;
 }
-const { items, accent = '', class: className } = Astro.props;
+// `wide`: the full page width. `half`: beside something else on large screens. `narrow`: beside a photo from tablets up.
+const columns = { wide: 'sm:grid-cols-4', half: 'sm:max-lg:grid-cols-4', narrow: 'sm:max-md:grid-cols-4 lg:grid-cols-4' };
+const { items, accent = '', layout = 'wide', class: className } = Astro.props;
 ---
 
-<dl class:list={['grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4', className]}>
+<dl class:list={['grid grid-cols-2 gap-x-6 gap-y-6', columns[layout], className]}>
   {
     items.map((s) => (
       <div class="flex flex-col-reverse justify-end">

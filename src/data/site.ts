@@ -38,14 +38,14 @@ export const site = {
         'Dues were $750 for the 2025–26 season, with $100 off for every $1,000 a member helps raise. Financial aid is there for families who need it.',
     },
     {
-      question: 'How much time is it?',
+      question: "What's the time commitment?",
       answer:
         'Up to five meetings a week in season (January to April), about five hours a week in summer, and about three meetings a week in the fall.',
     },
     {
       question: 'Do I need experience?',
       answer:
-        'New members learn the skills they need in summer training. The application asks about any experience you do have, so tell us, especially if you want to program.',
+        'New members learn the skills they need in summer training. The application asks what you have done before, so mention anything you have tried.',
     },
     {
       question: 'Where do you meet?',

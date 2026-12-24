@@ -16,23 +16,23 @@ import pitRepair from '../assets/photos/2026-pit-repair.jpg';
 import matchWide from '../assets/photos/2026-match-wide.jpg';
 import presenting from '../assets/photos/presenting.jpg';
 import teamDinner from '../assets/photos/team-dinner.jpg';
-import pitCode from '../assets/photos/2026-pit-code.jpg';
+import rocketEngine from '../assets/photos/2026-team-rocket-engine.jpg';
 import team2022 from '../assets/photos/2022-champs-team.jpg';
 
 // What the team does, each shown with a photo. The first one is the big one. Keep these short.
 const work = [
   {
     title: 'We build',
-    text: "Every season we design, build and program a new robot from scratch for that year's game.",
+    text: 'A new robot every year, usually named after sushi. Shiro Saba, our 2026 robot, has side panels painted by hand and uses two cameras to work out where it is on the field.',
     src: pitRepair,
     alt: 'Team members working on Shiro Saba in the pit',
     position: '50% 40%',
     color: 'bg-salmon',
-    link: { label: 'Meet Shiro Saba, our 2026 robot', href: '/history#y2026' },
+    link: { label: 'Meet Shiro Saba', href: '/history#y2026' },
   },
   {
     title: 'We compete',
-    text: 'We play at district events across Washington in the spring, and usually at two more competitions in the offseason.',
+    text: 'In 2023 we won the Sammamish district event with our robot Temaki, and went on to the FIRST Championship in Houston.',
     src: stands,
     alt: 'Team members in white Sushi Squad hoodies watching matches from the stands',
     position: '60% 55%',
@@ -41,7 +41,7 @@ const work = [
   },
   {
     title: 'We share',
-    text: 'We bring our robots to community events and talk to younger students about robotics, so more kids get into STEM.',
+    text: 'We talk to younger students about robotics, have reviewed designs with a team from California, and put our robot code online for anyone to use.',
     src: presenting,
     alt: 'Three team members explaining the FIRST Robotics Competition to younger students',
     position: '50% 30%',
@@ -66,7 +66,7 @@ const awards = [
 const photos = [
   { year: 2020, src: kaiten, alt: 'Kaiten, with red bumpers, during a match', caption: 'Kaiten on the field', position: '50% 75%' },
   { year: 2022, src: team2022, alt: 'More than thirty team members around Tsunami, our 2022 robot', caption: 'The team at the district championship', position: '52% 60%' },
-  { year: 2026, src: pitCode, alt: 'Team members working around the robot and laptops in our pit', caption: 'Working in our pit', position: '60% 50%' },
+  { year: 2026, src: rocketEngine, alt: 'Our team and members of Team 1983 with both robots, in front of a rocket engine', caption: 'With Team 1983 and a rocket engine', position: '50% 100%' },
 ];
 
 const contacts = [
@@ -84,8 +84,8 @@ const contacts = [
         A student-led FIRST Robotics Competition team from Redmond, Washington.
       </p>
       <div class="mt-6 flex shrink-0 flex-wrap gap-4 lg:mt-0">
-        <a href="#about" class="btn-solid">Meet the team</a>
-        <a href={site.links.donate} target="_blank" rel="noopener" class="btn">Donate</a>
+        <a href="/join" class="btn-solid">How to join</a>
+        <a href="/sponsors" class="btn">Sponsor us</a>
         {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-solid">Join us!</a>}
       </div>
     </div>
@@ -124,13 +124,13 @@ const contacts = [
       <div class="container-page">
         <div class="mt-9 grid gap-x-16 gap-y-6 sm:mt-12 lg:grid-cols-[1.35fr_1fr]">
           <p class="text-[1.35rem] leading-snug sm:text-3xl sm:leading-[1.3]">
-            FRC Team 7461 is a high school robotics team based in Redmond, Washington. Each year we compete in the FIRST
-            Robotics Competition, where teams of 10 to 100 students build a robot for a game that changes every season.
+            We started in 2019 with 16 students and very little mentorship, and made it to the FIRST Championship in our very
+            first season. We've been building robots together ever since.
           </p>
           <div>
             <p class="text-xl leading-snug text-white/85">
-              The team is student led and runs on donations and sponsorships. Students design, build and program the robot,
-              and handle the budget, branding and outreach too.
+              Sushi Squad is Team 7461 in the FIRST Robotics Competition. Every January a new game is revealed, and high school
+              teams all over the world design and build a robot to play it. Students run our team, from the code to the budget.
             </p>
             <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a href="/join" class="btn-solid">How to join</a>
@@ -153,7 +153,8 @@ const contacts = [
         <NextCompetition />
 
         <!-- What we do: one wide card, then two side by side -->
-        <ul class="mt-5 grid gap-5 sm:grid-cols-2">
+        <h3 class="mt-16 text-5xl sm:mt-24 sm:text-6xl">What we do</h3>
+        <ul class="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-2">
           {
             work.map((w, i) => (
               <li
@@ -173,7 +174,7 @@ const contacts = [
                   class="aspect-[16/10] h-full w-full object-cover"
                 />
                 <div class:list={['p-6 sm:p-8', i === 0 && 'lg:self-center']}>
-                  <h3 class:list={[i === 0 ? 'text-4xl sm:text-6xl' : 'text-4xl sm:text-[2.75rem]']}>{w.title}</h3>
+                  <h4 class:list={['font-brand leading-tight', i === 0 ? 'text-4xl sm:text-5xl' : 'text-4xl sm:text-[2.75rem]']}>{w.title}</h4>
                   <p class:list={['mt-3 leading-snug', i === 0 ? 'max-w-[40ch] text-xl sm:text-2xl' : 'text-xl']}>{w.text}</p>
                   {w.link && (
                     <a href={w.link.href} class="mt-5 inline-block text-xl underline underline-offset-4 hover:no-underline">{w.link.label}</a>
@@ -306,7 +307,7 @@ const contacts = [
         <div class="mb-10 grid items-end gap-x-14 gap-y-6 sm:mb-14 lg:grid-cols-[1.35fr_1fr]">
           <h2 class="section-title [--edge:var(--color-salmon)]">Sponsors</h2>
           <p class="text-[1.35rem] leading-snug sm:text-[1.6rem]">
-            We build a new robot from scratch every season. These are the people who make that possible.
+            Robots are expensive. These companies and organizations help us build ours.
           </p>
         </div>
         <Sponsors />

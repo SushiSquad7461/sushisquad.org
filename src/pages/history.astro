@@ -8,6 +8,7 @@ import Icon from '../components/Icon.astro';
 import Results from '../components/Results.astro';
 import Stats from '../components/Stats.astro';
 import VideoLink from '../components/VideoLink.astro';
+import { site } from '../data/site';
 import { stats } from '../data/stats';
 import match2026 from '../assets/photos/2026-match.jpg';
 import robotDisplay from '../assets/photos/2026-robot-display.jpg';
@@ -41,6 +42,14 @@ const videos: Record<number, { src: ImageMetadata; title: string; href: string; 
   2019: { src: video2019, title: 'our Peak Performance recap', href: 'https://www.youtube.com/watch?v=rrlLeT-qW1c' },
 };
 
+// Videos about us by other people.
+const coverage: Record<number, { label: string; href: string }[]> = {
+  2023: [
+    { label: 'Temaki on Behind the Bumpers', href: 'https://www.youtube.com/watch?v=9CTZw7Um5bI' },
+    { label: 'Temaki on The Open Alliance Show', href: 'https://www.youtube.com/watch?v=5_8ETQdwoNU' },
+  ],
+};
+
 const entries = await getCollection('history');
 const years = [...new Set(entries.map((e) => e.data.year))]
   .sort((a, b) => b - a)
@@ -63,7 +72,8 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
     photo={{ src: match2026, alt: 'Shiro Saba, our 2026 robot, picking up yellow balls during a match', position: '50% 82%' }}
   >
     <Stats
-      class="mt-7 max-w-xl md:max-lg:grid-cols-2"
+      layout="narrow"
+      class="mt-7 max-w-xl"
       items={[
         { value: stats.seasons, label: 'seasons' },
         { value: stats.awards, label: 'awards and honors' },
@@ -75,7 +85,7 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
 
   {/* Stays under the header while you scroll, and marks the year you're reading. */}
   <nav class="sticky top-16 z-40 mt-6 bg-black sm:mt-8" aria-label="Jump to a year" data-years>
-    <ul class="container-page relative flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
+    <ul class="container-page relative flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,#000_82%,transparent)] max-sm:pr-16">
       {
         years.map((y) => (
           <li class="shrink-0">
@@ -150,6 +160,7 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
                         <span class:list={['block', e.data.robot ? 'font-sans text-xl' : 'text-4xl sm:text-5xl']}>{e.data.robot ? 'Robot' : 'A season from home'}</span>
                         {e.data.robot && <span class="mt-1 block text-4xl sm:text-5xl">{e.data.robot}</span>}
                       </h3>
+                      {e.data.meaning && <p class="mt-1 text-xl leading-snug">{e.data.meaning}</p>}
                       {e.data.highlight && <p class="mt-3 text-2xl leading-tight font-bold sm:text-3xl">{e.data.highlight}</p>}
                       {e.data.awards.length > 0 && (
                         <ul class="mt-4 space-y-1.5">
@@ -165,6 +176,15 @@ const won = (e: (typeof entries)[number]) => e.data.results.some((r) => r.result
                     <div class="bg-white p-6 sm:p-8">
                       {e.data.body && <p class="max-w-[70ch] text-xl leading-snug">{e.data.body}</p>}
                       <Results results={e.data.results} />
+                      {(e.data.code || coverage[y.year]) && (
+                        <ul class="mt-6 flex flex-wrap gap-x-7 gap-y-2 text-xl">
+                          {[...(e.data.code ? [{ label: `${e.data.robot ?? 'Robot'} code on GitHub`, href: `${site.links.github}/${e.data.code}` }] : []), ...(coverage[y.year] ?? [])].map((l) => (
+                            <li>
+                              <a href={l.href} target="_blank" rel="noopener" class="text-sky-ink underline underline-offset-4 hover:no-underline">{l.label} <Icon name="external" size={16} class="inline align-[-2px]" /></a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </article>
                 ),
