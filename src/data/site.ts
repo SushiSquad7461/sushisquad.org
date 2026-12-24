@@ -112,6 +112,7 @@ export const nav = [
   { label: 'History', href: '/history' },
   { label: 'Calendar', href: '/calendar' },
   { label: 'Resources', href: '/resources' },
+  { label: 'Scouting', href: '/scout' },
   { label: 'Contact', href: '/#contact' },
   { label: 'Sponsors', href: '/#sponsors' },
 ];
