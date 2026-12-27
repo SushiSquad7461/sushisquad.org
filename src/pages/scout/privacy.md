@@ -179,7 +179,7 @@ We don’t make automatic decisions about you.
 
 ## Children
 
-SushiScout is made for high school robotics teams: students aged 14 to 18, and their mentors. It isn’t meant for children under 13, so please don’t make an account if you are under 13.
+SushiScout is made for robotics teams with students aged 14 to 18, and their mentors. It isn’t meant for children under 13, so please don’t make an account if you are under 13.
 
 The app doesn’t ask how old you are, so we can’t tell. If you’re a parent or mentor and a child under 13 has an account, email us and we’ll delete it.
 
