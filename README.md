@@ -23,6 +23,7 @@ npm run preview  # serve the built dist/ folder to double-check before pushing
 | Add, remove or re-tier a sponsor   | `src/data/sponsors.yaml` (put the logo in `src/assets/sponsors/`)                     |
 | Add a season to the history page   | `src/data/history.yaml`                                                               |
 | Edit the onboarding or PPE guides  | `src/pages/programming-onboarding.md`, `src/pages/ppe-resources.md` (plain Markdown)  |
+| Edit the SushiScout privacy policy | `src/pages/scout/privacy.md`. Google Play links to it, so keep the address and `#delete-account` |
 | Change home page text or photos    | `src/pages/index.astro` (photos live in `src/assets/photos/`)                         |
 | Change the nav links               | `nav` in `src/data/site.ts`                                                           |
 
