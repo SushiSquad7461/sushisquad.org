@@ -7,7 +7,7 @@ contents: true
 
 > **Draft.** Our mentors haven’t reviewed this policy yet, so it can change before it’s final.
 
-This is the privacy policy for **SushiScout**, the FRC and FTC scouting app made by Sushi Squad, FRC Team 7461. **Redmond Robotics**, the nonprofit behind Sushi Squad, is responsible for the app and for this policy. “We” means Redmond Robotics and Sushi Squad. This policy covers the Android, Windows and web versions of the app. It does not cover the rest of this website.
+This is the privacy policy for **SushiScout**, the FRC and FTC scouting app made by Sushi Squad, FRC Team 7461. **Redmond Robotics**, the Washington State nonprofit behind Sushi Squad, is responsible for the app and for this policy. “We” means Redmond Robotics and Sushi Squad. This policy covers the Android, Windows and web versions of the app. It does not cover the rest of this website.
 
 Last updated: December 27, 2026
 
