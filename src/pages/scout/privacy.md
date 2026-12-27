@@ -7,7 +7,7 @@ contents: true
 
 > **Draft.** Our mentors haven’t reviewed this policy yet, so it can change before it’s final.
 
-This is the privacy policy for **SushiScout**, the FRC and FTC scouting app made by Sushi Squad, FRC Team 7461. It covers the Android, Windows and web versions of the app. It does not cover the rest of this website.
+This is the privacy policy for **SushiScout**, the FRC and FTC scouting app made by Sushi Squad, FRC Team 7461. **Redmond Robotics**, the nonprofit behind Sushi Squad, is responsible for the app and for this policy. “We” means Redmond Robotics and Sushi Squad. This policy covers the Android, Windows and web versions of the app. It does not cover the rest of this website.
 
 Last updated: December 27, 2026
 
@@ -170,7 +170,7 @@ It’s free, and we’ll answer within one month.
 
 Teams around the world can use SushiScout. If you’re in the European Union, the United Kingdom or another place with a similar privacy law, this also applies to you:
 
-- **Who is responsible.** Sushi Squad, FRC Team 7461, decides how the app uses your data. The law calls this the “controller”. Our email address is at the bottom of this page.
+- **Who is responsible.** Redmond Robotics decides how the app uses your data. The law calls this the “controller”. Our email address is at the bottom of this page.
 - **Our legal reason.** We rely on “legitimate interests”. We need your account and your team’s reports to run the app that your team chose to use. We need crash reports and logs to keep it working and safe. **You can object to this at any time.**
 - **Where your data goes.** We and our main services are in the United States. Google and Sentry say they protect data from these places with the EU-U.S. Data Privacy Framework or standard contract terms approved by the European Commission.
 - **Complaints.** You can complain to the data protection authority where you live. We’d like the chance to fix it first, so please email us.
@@ -189,4 +189,4 @@ If we change this policy, we’ll update this page and the date at the top.
 
 ## Contact
 
-Questions about your data? Email Sushi Squad at [team@sushisquad.org](mailto:team@sushisquad.org).
+Questions about your data? Email Redmond Robotics and Sushi Squad at [team@sushisquad.org](mailto:team@sushisquad.org).
