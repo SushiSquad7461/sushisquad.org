@@ -7,7 +7,7 @@ contents: true
 
 > **Draft.** Our mentors haven’t reviewed this policy yet, so it can change before it’s final.
 
-This is the privacy policy for **SushiScout**, the FRC and FTC scouting app made by Sushi Squad, FRC Team 7461. **Redmond Robotics**, the Washington State nonprofit behind Sushi Squad, is responsible for the app and for this policy. “We” means Redmond Robotics and Sushi Squad. This policy covers the Android, Windows and web versions of the app. It does not cover the rest of this website.
+This is the privacy policy for **SushiScout**, the FRC and FTC scouting app made by Sushi Squad, FRC Team 7461. **Redmond Robotics**, the Washington State nonprofit behind Sushi Squad, is responsible for the app and for this policy. “We” means Redmond Robotics and Sushi Squad. This policy covers the Android, iOS, Windows and web versions of the app. It does not cover the rest of this website.
 
 Last updated: December 27, 2026
 
@@ -54,7 +54,7 @@ Transfer the team to another member first, or delete the team. The app won’t d
 - **Google’s backups of the sign-in service.** Google can take up to 180 days to remove your sign-in account from them.
 - **Crash reports**, until Sentry deletes them. They don’t have your name or email address.
 - **Copies outside our database.** These are files that someone exported, older versions of a Google Sheet, and sheets your team has disconnected.
-- **Data on your own device.** Clear the app’s data, uninstall it, or clear the site data in your browser to remove it.
+- **Data on your own device.** Clear the app’s data, uninstall it, or clear the site data in your browser to remove it. On an iPhone or iPad, sign out, then delete the app.
 
 ### Names the app can miss
 
@@ -138,13 +138,13 @@ These can include:
 - the device model, the system or browser version, and the screen size
 - the state of the device, such as memory, storage, battery and type of connection
 - your language and time zone
-- on Android, a random ID for that installation of the app
+- on Android and iOS, a random ID for that installation of the app
 
-We set this up to leave out your name, email address, account and scouting data, and to tell Sentry not to save your IP address. The app also removes the text of an error before it sends a report. If Android itself reports a crash, that last step doesn’t run.
+We set this up to leave out your name, email address, account and scouting data, and to tell Sentry not to save your IP address. The app also removes the text of an error before it sends a report. If Android or iOS itself reports a crash, that last step doesn’t run.
 
 ## On your device
 
-The app keeps a copy of your team’s data on your device, so you can scout without a connection. It also saves your settings, such as your scouter name. Signing out doesn’t remove this copy. If you share a device, clear the app’s data when you’re done with it.
+The app keeps a copy of your team’s data on your device, so you can scout without a connection. It also saves your settings, such as your scouter name. Signing out doesn’t remove this copy. If you share a device, clear the app’s data when you’re done with it. iPhones and iPads don’t have a button for that, so sign out, then delete the app. If you only delete it, the device can keep you signed in.
 
 ## How long we keep it
 
