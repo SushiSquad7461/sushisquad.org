@@ -62,8 +62,7 @@ Reports don’t record which account made them. The app looks for the name and e
 
 - a nickname or another spelling
 - your name in the comments of a report
-- your name on reports of a team that removed you
-- your name on a report made after you left that team
+- your name on a report made after you left a team, or after the team removed you
 
 If two scouts in a team use the same name, both names are removed. If your name is still on a report, email us and we’ll remove it.
 
