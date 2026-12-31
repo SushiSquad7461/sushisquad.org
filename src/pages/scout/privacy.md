@@ -58,9 +58,9 @@ Transfer the team to another member first, or delete the team. The app won’t d
 
 ### Names the app can miss
 
-Reports don’t record which account made them. The app looks for the name and email address of your account, and for the scouter name saved on the device you use. So it can miss:
+Reports don’t record which account made them. The app looks for the name and email address of your account, for the scouter name saved on the device you use, and for any other names you enter when you delete your account. It only looks in teams that you are in or were in. So it can miss:
 
-- a nickname or another spelling
+- a nickname or another spelling that you didn’t enter
 - your name in the comments of a report
 - your name on a report made after you left a team, or after the team removed you
 
