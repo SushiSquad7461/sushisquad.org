@@ -1,0 +1,27 @@
+---
+/**
+ * Plays the scroll animations: anything with `data-reveal` starts hidden and animates in when scrolled to.
+ * Styles are in global.css. Without JavaScript, or with reduced motion on, everything is simply visible.
+ */
+---
+
+<script is:inline>
+  (() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-in');
+          seen.unobserve(e.target);
+        }
+      },
+      // The huge top margin counts everything above the screen as seen, so jumping down the page leaves no gaps.
+      { rootMargin: '1000000px 0px -12% 0px' },
+    );
+    for (const el of document.querySelectorAll('[data-reveal]')) {
+      el.classList.add('will-reveal');
+      seen.observe(el);
+    }
+  })();
+</script>

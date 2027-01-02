@@ -1,8 +1,7 @@
 ---
 /**
  * The pink hero from the original site, with a thick sky-blue curve sweeping across the bottom.
- * `full` (home page) sets the title huge, one line per `titleLines` entry.
- *   The `beside` slot sits next to the last title line; the default slot sits under the title.
+ * `full` (home page) centers the title on one line, with the default slot under it.
  * `compact` (inner pages) puts the title, subtitle and default slot on the left and a photo on the right.
  */
 import { Image } from 'astro:assets';
@@ -12,12 +11,10 @@ interface Props {
   title: string;
   subtitle?: string;
   size?: 'full' | 'compact';
-  /** Full size only: break the title onto these lines. */
-  titleLines?: string[];
   /** Compact size only: a photo for the right side. */
   photo?: { src: ImageMetadata; alt: string; position?: string };
 }
-const { title, subtitle, size = 'compact', titleLines, photo } = Astro.props;
+const { title, subtitle, size = 'compact', photo } = Astro.props;
 const full = size === 'full';
 // Short titles can be set bigger without running into the photo.
 const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
@@ -26,20 +23,12 @@ const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
 <section class:list={['hero-curve bg-salmon', full ? 'is-full' : 'is-compact']}>
   {
     full ? (
-      <div class="container-page pt-10 sm:pt-12 lg:pt-8">
-        <div class="relative">
-          <h1 class="title-full text-white uppercase" aria-label={title}>
-            {(titleLines ?? [title]).map((line) => (
-              <span class="block" aria-hidden="true">
-                {line}
-              </span>
-            ))}
-          </h1>
-          {/* Sits beside the last (short) title line on large screens, under the title on small ones. */}
-          <div class="mt-8 lg:absolute lg:right-0 lg:bottom-2 lg:mt-0 lg:w-[62%]">
-            <slot name="beside" />
-          </div>
-        </div>
+      <div class="container-page pt-10 sm:pt-14">
+        <h1 class="title-full text-center text-white uppercase" aria-label={title}>
+          <span aria-hidden="true">
+            {[...title].map((c, i) => (c === ' ' ? ' ' : <span class="letter" style={`--i: ${i}`}>{c}</span>))}
+          </span>
+        </h1>
         <slot />
       </div>
     ) : (
@@ -67,10 +56,29 @@ const longWord = Math.max(...title.split(' ').map((w) => w.length)) > 9;
 </section>
 
 <style>
-  /* Big enough that "Sushi Squad" nearly fills the line at every width. */
+  /* Big enough that "Sushi Squad 7461" nearly fills one line at every width. */
   .title-full {
-    font-size: clamp(2.75rem, 13.6vw, 10.9rem);
-    line-height: 0.9;
+    font-size: min(10.1vw, 7.6rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .letter {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .letter {
+      animation: drop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 0.035s) backwards;
+    }
+    .letter:hover {
+      animation: none;
+      translate: 0 -0.08em;
+    }
+    @keyframes drop {
+      from {
+        opacity: 0;
+        transform: translateY(-0.6em) rotate(-12deg);
+      }
+    }
   }
   /* The home page photo sits on top of the curve, so the sky band shows beside and under it. */
   .is-full > div {

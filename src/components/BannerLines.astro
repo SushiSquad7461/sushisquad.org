@@ -1,0 +1,20 @@
+---
+/** The crossing colored lines from our pit banner. Decorative. They draw themselves in when scrolled to. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const lines = [
+  { d: 'M40 600 L330 0', c: 'sky' },
+  { d: 'M120 600 L470 0', c: 'mint' },
+  { d: 'M560 600 L250 0', c: 'salmon' },
+  { d: 'M700 600 L90 120', c: 'sky' },
+  { d: 'M420 600 L690 60', c: 'sakura' },
+  { d: 'M0 430 L700 170', c: 'salmon' },
+  { d: 'M0 250 L640 600', c: 'mint' },
+];
+---
+
+<svg viewBox="0 0 700 600" fill="none" aria-hidden="true" class:list={['banner-lines pointer-events-none absolute', className]} data-reveal="lines">
+  {lines.map((l, i) => <path d={l.d} pathLength="1" stroke={`var(--color-${l.c})`} stroke-width="7" style={`--i: ${i}`} />)}
+</svg>

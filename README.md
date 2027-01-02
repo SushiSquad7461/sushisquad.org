@@ -18,7 +18,7 @@ npm run preview  # serve the built dist/ folder to double-check before pushing
 
 | I want to…                         | Edit this                                                                             |
 | ---------------------------------- | ------------------------------------------------------------------------------------- |
-| Open or close recruiting           | `src/data/site.ts`: set `recruiting.open` to `true`/`false`, update `closedMessage`   |
+| Open or close recruiting           | `src/data/site.ts`: set `recruiting.open` to `true`/`false`, update `reopens`         |
 | Change emails, donate/shop links   | `src/data/site.ts`                                                                    |
 | Add, remove or re-tier a sponsor   | `src/data/sponsors.yaml` (put the logo in `src/assets/sponsors/`)                     |
 | Add a season to the history page   | `src/data/history.yaml`                                                               |
