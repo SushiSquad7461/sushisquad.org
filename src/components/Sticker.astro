@@ -1,0 +1,22 @@
+---
+/** One of our mascots as a die-cut sticker. Purely decorative. Place it with `class` inside a `relative` parent. */
+import { Image } from 'astro:assets';
+import nori from '../assets/stickers/nori.png';
+import sparkie from '../assets/stickers/sparkie.png';
+import peepo from '../assets/stickers/peepo.png';
+import daimler from '../assets/stickers/daimler.png';
+
+interface Props {
+  name: 'nori' | 'sparkie' | 'peepo' | 'daimler';
+  /** Resting angle in degrees. */
+  tilt?: number;
+  /** Position and width, e.g. `-top-8 right-4 w-24`. */
+  class?: string;
+}
+const { name, tilt = 0, class: className } = Astro.props;
+const src = { nori, sparkie, peepo, daimler }[name];
+---
+
+<div class:list={['pointer-events-none absolute z-10', className]} aria-hidden="true" data-reveal="pop">
+  <Image src={src} alt="" width={360} widths={[160, 360]} sizes="160px" loading="lazy" class="sticker h-auto w-full" style={`--tilt: ${tilt}deg`} />
+</div>

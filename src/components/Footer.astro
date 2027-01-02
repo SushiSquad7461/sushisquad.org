@@ -15,7 +15,7 @@ const links = [
 <footer class="border-t-4 border-sky bg-black text-white">
   <div class="container-page flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
     <div class="flex shrink-0 items-center gap-4">
-      <img src="/tamago.svg" alt="" width="60" height="30" class="h-8 w-auto" />
+      <img src="/tamago-pink.svg" alt="" width="60" height="30" class="h-8 w-auto" />
       <p class="leading-snug text-white/80">© {year} Sushi Squad<br />{site.team}</p>
     </div>
 
@@ -31,11 +31,10 @@ const links = [
       }
     </ul>
 
-    <div class="flex shrink-0 items-center gap-5">
+    <div class="flex shrink-0 items-center gap-5 text-salmon">
       <a href={`mailto:${site.email.general}`} class="hover:text-sky" aria-label="Email us"><Icon name="mail" size={24} /></a>
       <a href={site.links.instagram} target="_blank" rel="noopener" class="hover:text-sky" aria-label="Instagram"><Icon name="instagram" size={24} /></a>
       <a href={site.links.github} target="_blank" rel="noopener" class="hover:text-sky" aria-label="GitHub"><Icon name="github" size={24} /></a>
-      <span class="ml-2 font-brand text-xl text-salmon">See you at worlds!</span>
     </div>
   </div>
 </footer>

@@ -14,20 +14,14 @@ export const site = {
     open: false,
     /** Application form, used when `open` is true. */
     formUrl: 'https://forms.gle/YCLe6WxAX2Y9mdBk6',
-    /** Shown on the home page while `open` is false. */
-    closedMessage: 'Applications are currently closed and will reopen in June 2027.',
+    /** When applications open next. Shown on the home page while `open` is false. */
+    reopens: 'June 2027',
   },
 
-  /** The subteams on our application form. Shown in the Join section. */
+  /** Shown under "Pick a subteam" in the Join section. Each one needs a photo in src/pages/index.astro. */
   subteams: [
-    { name: 'Mechanical', text: 'Making parts and putting the robot together' },
-    { name: 'Programming', text: 'Robot code in Java, and our own team apps' },
-    { name: 'Imagery', text: 'Branding, merch and social media' },
-    { name: 'Outreach', text: 'Community events and talks' },
-    { name: 'Electrical', text: 'Wiring, motors and pneumatics' },
-    { name: 'Design', text: 'Working out the robot in CAD' },
-    { name: 'Business', text: 'Budget, grants and sponsorships' },
-    { name: 'Strategy', text: 'Scouting other teams and planning matches' },
+    { name: 'Mechanical', text: 'Make the parts and put the robot together.' },
+    { name: 'Programming', text: 'Write the robot code and our own team apps.' },
   ],
 
   /** What a year on the team looks like. From the mentor hub FAQ. */
@@ -35,17 +29,17 @@ export const site = {
     {
       months: 'January to April',
       name: 'Season',
-      text: 'The new game is revealed. We design and build our robot, then compete. Up to five meetings\u00a0a\u00a0week.',
+      text: 'We design, build and compete. Up to five meetings\u00a0a\u00a0week.',
     },
     {
       months: 'May to August',
       name: 'Training',
-      text: 'New members learn the skills they need and new leaders settle in. About five hours a week.',
+      text: 'New members learn the skills. About five hours a\u00a0week.',
     },
     {
       months: 'August to December',
       name: 'Offseason',
-      text: 'We build and practice together, and usually go to two offseason competitions. About three meetings\u00a0a\u00a0week.',
+      text: 'Practice, and usually two more competitions. About three meetings\u00a0a\u00a0week.',
     },
   ],
 

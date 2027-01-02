@@ -97,7 +97,7 @@
 
 /* Big capitals with a hard offset shadow, for the section headings on the home page. Set the shadow color with `[--edge:...]`. */
 @utility section-title {
-  font-size: clamp(2.6rem, 11.4vw, 7.25rem);
+  font-size: clamp(2.6rem, 10vw, 5.5rem);
   line-height: 0.95;
   text-transform: uppercase;
   text-shadow: max(2.5px, 0.035em) max(2.5px, 0.035em) 0 var(--edge, #000);
@@ -111,6 +111,134 @@
 /* Sky-filled variant, for the one action that matters most in a section. */
 @utility btn-solid {
   @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-sky bg-sky px-8 py-3 text-xl text-black transition duration-300 hover:border-black hover:bg-black hover:text-sky;
+}
+
+/* The call to action that should stand out most: pink with a hard shadow, and a small hop now and then. */
+@utility btn-pop {
+  @apply inline-flex items-center justify-center rounded-full border-3 border-black bg-salmon px-7 py-4 font-brand whitespace-nowrap text-2xl leading-none text-black transition duration-200 sm:px-11 sm:py-5 sm:text-3xl;
+  box-shadow: 6px 6px 0 #000;
+  &:hover {
+    background: var(--color-sky);
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 #000;
+  }
+}
+
+/* Black outline that lifts off the page on hover, for the cards at the bottom of the home page. */
+@utility card-outline {
+  @apply border-3 border-black transition duration-200;
+  &:hover {
+    transform: translate(-5px, -5px);
+    box-shadow: 8px 8px 0 #000;
+  }
+}
+
+/* Small white sushi behind a section (`--tile` swaps the image). Set the strength with `[--sushi:...]`. The section's content needs `relative`. */
+@utility sushi-tile {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--tile, url('/images/maki-tile.webp')) 0 0 / 300px auto;
+    opacity: var(--sushi, 0.25);
+    pointer-events: none;
+  }
+}
+
+.sticker {
+  rotate: var(--tilt, 0deg);
+}
+
+/* Scroll animations. The classes are added by components/Reveal.astro. */
+@media (prefers-reduced-motion: no-preference) {
+  .will-reveal {
+    transition:
+      opacity 0.6s ease-out,
+      translate 0.75s cubic-bezier(0.2, 0.9, 0.3, 1),
+      scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1),
+      rotate 0.75s cubic-bezier(0.2, 0.9, 0.3, 1),
+      clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+    transition-delay: var(--delay, 0s);
+  }
+  .will-reveal[data-reveal='up']:not(.is-in) {
+    opacity: 0;
+    translate: 0 48px;
+  }
+  .will-reveal[data-reveal='left']:not(.is-in) {
+    opacity: 0;
+    translate: -90px 0;
+    rotate: -2deg;
+  }
+  .will-reveal[data-reveal='right']:not(.is-in) {
+    opacity: 0;
+    translate: 90px 0;
+    rotate: 2deg;
+  }
+  .will-reveal[data-reveal='pop']:not(.is-in) {
+    opacity: 0;
+    scale: 0.3;
+  }
+  /* Photos slide open from the left while settling back to their normal size. */
+  .will-reveal[data-reveal='wipe'] {
+    clip-path: inset(0 0 0 0 round var(--radius-card));
+  }
+  .will-reveal[data-reveal='wipe']:not(.is-in) {
+    clip-path: inset(0 100% 0 0 round var(--radius-card));
+  }
+  .will-reveal[data-reveal='wipe'] img {
+    transition: scale 1.4s cubic-bezier(0.2, 0.8, 0.3, 1) var(--delay, 0s);
+  }
+  .will-reveal[data-reveal='wipe']:not(.is-in) img {
+    scale: 1.25;
+  }
+  .will-reveal[data-reveal='lines'] path {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 0.9s ease-in-out calc(var(--i) * 0.09s);
+  }
+  .will-reveal[data-reveal='lines']:not(.is-in) path {
+    stroke-dashoffset: 1;
+  }
+
+  .sticker {
+    animation: bob 5s ease-in-out infinite;
+  }
+  .btn-pop {
+    animation: hop 4s ease-in-out 1.5s infinite;
+  }
+  .btn-pop:hover {
+    animation: none;
+  }
+  @keyframes bob {
+    50% {
+      translate: 0 -7px;
+      rotate: calc(var(--tilt, 0deg) + 5deg);
+    }
+  }
+  @keyframes hop {
+    0%,
+    82%,
+    100% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+    87% {
+      translate: 0 -9px;
+      rotate: -2deg;
+    }
+    92% {
+      translate: 0 0;
+      rotate: 1.5deg;
+    }
+  }
+}
+@media print {
+  .will-reveal {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
