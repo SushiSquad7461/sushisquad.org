@@ -115,7 +115,7 @@
 
 /* The call to action that should stand out most: pink with a hard shadow, and a small hop now and then. */
 @utility btn-pop {
-  @apply inline-flex items-center justify-center rounded-full border-3 border-black bg-salmon px-9 py-4 font-brand text-2xl leading-none text-black transition duration-200 sm:px-11 sm:py-5 sm:text-3xl;
+  @apply inline-flex items-center justify-center rounded-full border-3 border-black bg-salmon px-7 py-4 font-brand whitespace-nowrap text-2xl leading-none text-black transition duration-200 sm:px-11 sm:py-5 sm:text-3xl;
   box-shadow: 6px 6px 0 #000;
   &:hover {
     background: var(--color-sky);
